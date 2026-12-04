@@ -1,28 +1,43 @@
 import type { Metadata } from "next";
-import { Bodoni_Moda, Inter, Noto_Serif_KR } from "next/font/google";
+import { Bodoni_Moda, Libre_Baskerville, Noto_Serif_KR } from "next/font/google";
+import localFont from "next/font/local";
 import SmoothScroll from "@/components/ui/SmoothScroll";
 import RightClickGuard from "@/components/ui/RightClickGuard";
 import "./globals.css";
 
 const bodoni = Bodoni_Moda({
-  variable: "--font-bodoni",
+  variable: "--font-bodoni-moda",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700", "800", "900"],
   display: "swap",
 });
 
-const inter = Inter({
-  variable: "--font-inter",
+// Editorial display serif (nav, headings)
+const baskerville = Libre_Baskerville({
+  variable: "--font-baskerville",
   subsets: ["latin"],
+  weight: ["400", "700"],
+  display: "swap",
+});
+
+// Body / UI text (Korean + Latin)
+const pretendard = localFont({
+  src: "../node_modules/pretendard/dist/web/variable/woff2/PretendardVariable.woff2",
+  variable: "--font-pretendard",
+  weight: "45 920",
   display: "swap",
 });
 
 const notoSerifKR = Noto_Serif_KR({
   variable: "--font-noto",
   subsets: ["latin"],
-  weight: ["200", "300", "400", "500"],
+  weight: ["400", "500", "600"],
   display: "swap",
 });
+
+export const viewport = {
+  themeColor: "#F2F1ED",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://gourmevel.com"),
@@ -60,9 +75,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="ko">
+    <html
+      lang="ko"
+      className={`${bodoni.variable} ${baskerville.variable} ${pretendard.variable} ${notoSerifKR.variable}`}
+    >
       <body
-        className={`${bodoni.variable} ${inter.variable} ${notoSerifKR.variable} antialiased bg-white text-black overflow-x-hidden`}
+        className="antialiased bg-paper text-ink overflow-x-hidden"
       >
         <RightClickGuard />
         <SmoothScroll />

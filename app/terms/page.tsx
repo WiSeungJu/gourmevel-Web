@@ -6,7 +6,7 @@ import Footer from "@/components/layout/Footer";
 
 export default function TermsPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-brand-beige selection:bg-brand-primary selection:text-brand-secondary">
+    <div className="min-h-screen flex flex-col bg-brand-beige ">
       <Header />
 
       <main className="flex-grow pt-40 pb-32 px-6">

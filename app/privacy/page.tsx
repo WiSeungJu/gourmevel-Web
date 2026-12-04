@@ -6,7 +6,7 @@ import Footer from "@/components/layout/Footer";
 
 export default function PrivacyPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-brand-beige selection:bg-brand-primary selection:text-brand-secondary">
+    <div className="min-h-screen flex flex-col bg-brand-beige ">
       <Header />
 
       <main className="flex-grow pt-40 pb-32 px-6">
@@ -92,7 +92,7 @@ export default function PrivacyPage() {
                 <p className="text-base leading-relaxed">
                   회사는 개인정보 처리에 관한 업무를 총괄해서 책임지고, 개인정보 처리와 관련한 정보주체의 불만처리 및 피해구제 등을 위하여 아래와 같이 개인정보 보호책임자를 지정하고 있습니다.
                 </p>
-                <div className="mt-4 p-6 bg-white border border-brand-primary/10">
+                <div className="mt-4 p-6 bg-ink/[0.03] border border-brand-primary/10">
                   <p className="font-bold text-brand-primary mb-2">개인정보 보호 담당 부서</p>
                   <p className="text-sm">이메일: sean@gourmevel.com</p>
                 </div>

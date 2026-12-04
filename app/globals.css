@@ -1,33 +1,46 @@
 @import "tailwindcss";
 
+/*
+ * Gourmevel — calm editorial system
+ * Three colors: Paper (brand cream) · Ink · Green (brand, accent only)
+ */
 @theme {
   /* Fonts */
-  --font-display: var(--font-bodoni), serif;
-  --font-sans: var(--font-inter), sans-serif;
+  --font-display: var(--font-baskerville), var(--font-noto), serif;
+  --font-bodoni: var(--font-bodoni-moda), serif; /* media kit only */
+  --font-sans: var(--font-pretendard), "Apple SD Gothic Neo", sans-serif;
   --font-serif: var(--font-noto), serif;
 
-  /* Colors - Deep & Muted Editorial Palette */
-  /* Surfaces */
-  --color-brand-paper: #F2F1ED;   /* primary page surface (cream) */
-  --color-brand-beige: #F2F1ED;   /* alias used across content pages */
-  --color-brand-stone: #D8D4CA;   /* warm neutral for borders / inputs */
+  /* Palette */
+  --color-paper: #F2F1ED;
+  --color-ink: #222220;
+  --color-green: #23422B;
 
-  /* Ink */
-  --color-brand-primary: #1A1A18; /* main ink — text & dark buttons */
-  --color-brand-black: #111111;
-  --color-brand-gray: #888888;
+  /* Legacy aliases → same palette */
+  --color-brand-paper: #F2F1ED;
+  --color-brand-beige: #F2F1ED;
+  --color-brand-stone: #E2E0D9;
+  --color-brand-primary: #222220;
+  --color-brand-black: #222220;
+  --color-brand-gray: #8C8B86;
+  --color-brand-secondary: #23422B;
 
-  /* Accent — restrained wine tone (fine-dining), never purple */
-  --color-brand-secondary: #7A2E38;
+  /* Motion */
+  --ease-calm: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @layer base {
+  html { background-color: var(--color-paper); }
+
   body {
-    background-color: var(--color-brand-paper);
-    color: var(--color-brand-black);
+    background-color: var(--color-paper);
+    color: var(--color-ink);
     font-family: var(--font-sans);
+    font-size: 16px;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
 
     /* 콘텐츠 보호 - 드래그 및 우클릭 방지 */
     -webkit-user-select: none;
@@ -35,6 +48,8 @@
     -ms-user-select: none;
     user-select: none;
   }
+
+  img { -webkit-user-drag: none; }
 
   /* 입력 가능한 요소는 선택 허용 */
   input, textarea, [contenteditable="true"] {
@@ -44,30 +59,20 @@
     user-select: text;
   }
 
-  /* Selection - Invert */
   ::selection {
-    background-color: var(--color-brand-black);
-    color: var(--color-brand-paper);
+    background-color: var(--color-green);
+    color: var(--color-paper);
   }
 
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-display);
-    letter-spacing: -0.02em;
     font-weight: 400;
+    letter-spacing: -0.005em;
   }
-  
-  /* Noise Texture for Texture/Quality feeling */
-  body::before {
-    content: "";
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.04'/%3E%3C/svg%3E");
-    pointer-events: none;
-    z-index: 9999;
-    mix-blend-mode: multiply;
+
+  :focus-visible {
+    outline: 1px solid var(--color-green);
+    outline-offset: 3px;
   }
 
   /* Lenis Scroll */
@@ -78,23 +83,76 @@
   .lenis.lenis-scrolling iframe { pointer-events: none; }
 }
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
+@layer components {
+  /* Small label */
+  .kicker {
+    font-family: var(--font-sans);
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  /* Serif nav / section label, as in print mastheads */
+  .nav-serif {
+    font-family: var(--font-display);
+    font-size: 14px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  /* Quiet underline that grows from the left */
+  .u-line {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    padding-bottom: 2px;
+    transition: background-size 0.7s var(--ease-soft), color 0.5s var(--ease-calm);
+  }
+  .u-line:hover,
+  .group:hover .u-line,
+  .u-line[aria-current="page"] {
+    background-size: 100% 1px;
+  }
+
+  /* Slow image drift on hover */
+  .img-soft {
+    transition: transform 1.6s var(--ease-soft);
+  }
+  .group:hover .img-soft {
+    transform: scale(1.04);
+  }
+
+  /* Brand wordmark rendered from the logo, colored by currentColor */
+  .wordmark {
+    display: block;
+    background-color: currentColor;
+    -webkit-mask: url("/logo.png") center / contain no-repeat;
+    mask: url("/logo.png") center / contain no-repeat;
+    aspect-ratio: 4500 / 627;
   }
 }
 
-/* Print: force exact colors so dark backgrounds are not lightened (ink-saving),
-   and drop the fixed noise overlay which can wash out printed pages. */
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+  .text-pretty { text-wrap: pretty; }
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Print: force exact colors so dark backgrounds are not lightened (ink-saving) */
 @media print {
-  *,
-  *::before,
-  *::after {
+  *, *::before, *::after {
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
-  }
-
-  body::before {
-    display: none !important;
   }
 }

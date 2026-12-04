@@ -4,6 +4,7 @@ import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import ArticleContent from "@/components/article/ArticleContent";
 import Image from "next/image";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 
 export const revalidate = 3600;
@@ -22,8 +23,6 @@ export default async function ArticlePage({ params }: PageProps) {
     title,
     subtitle,
     mainImage,
-    categories,
-    publishedAt,
     categories,
     publishedAt,
     content,
@@ -83,69 +82,50 @@ export default async function ArticlePage({ params }: PageProps) {
     return urlFor(image).width(1920).url();
   };
 
+  const date = data.publishedAt ? new Date(data.publishedAt) : null;
+  const dateLabel =
+    date && !isNaN(date.getTime())
+      ? `${date.getFullYear()}.${String(date.getMonth() + 1).padStart(2, "0")}.${String(date.getDate()).padStart(2, "0")}`
+      : "";
+
   return (
-    <div className="min-h-screen bg-[#F2F1ED] selection:bg-brand-primary selection:text-brand-secondary">
+    <div className="min-h-screen bg-paper text-ink">
       <Header />
 
       <main>
-        {/* Hero Section */}
-        <header className="relative w-full h-[70vh] md:h-[80vh] flex items-end">
-          <div className="absolute inset-0">
-             <Image
-                src={getImageUrl(data.mainImage)}
-                alt={data.title}
-                fill
-                className="object-cover brightness-[0.7]"
-                priority
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-          </div>
-
-          <div className="relative z-10 w-full max-w-screen-xl mx-auto px-6 md:px-12 pb-20 md:pb-32 text-white">
-            <div className="flex items-center gap-4 mb-8 opacity-80">
-              <span className="font-sans text-[10px] tracking-[0.3em] uppercase border border-white/40 px-3 py-1 backdrop-blur-sm">
-                {data.categories?.[0] || "Story"}
-              </span>
-              <div className="h-[1px] w-8 bg-white/40" />
-              <span className="font-sans text-[10px] tracking-[0.2em] uppercase">
-                {new Date(data.publishedAt).toLocaleDateString()}
-              </span>
-            </div>
-            
-            <h1 className="font-display text-4xl md:text-6xl lg:text-7xl leading-tight mb-6 max-w-4xl">
-              {data.title}
-            </h1>
-            
-            {data.subtitle && (
-              <p className="font-serif text-lg md:text-2xl text-white/80 max-w-2xl leading-relaxed">
-                {data.subtitle}
-              </p>
-            )}
-          </div>
+        <header className="px-6 pt-40 md:pt-48 pb-14 md:pb-16 text-center">
+          <p className="kicker text-ink/60 tabular-nums">
+            <span className="text-green mr-3">{data.categories?.[0] || "Story"}</span>
+            {dateLabel}
+          </p>
+          <h1 className="font-display text-[36px] md:text-[54px] leading-[1.25] max-w-3xl mx-auto mt-6 text-balance break-keep">
+            {data.title}
+          </h1>
+          {data.subtitle && (
+            <p className="font-serif text-[17px] md:text-lg text-ink/65 leading-[1.9] max-w-xl mx-auto mt-6 break-keep">
+              {data.subtitle}
+            </p>
+          )}
+          <p className="kicker text-ink/55 mt-10">By {data.author || "Gourmevel Editor"}</p>
         </header>
 
-        {/* Article Body */}
-        <article className="max-w-screen-md mx-auto px-6 py-24 md:py-32">
-          {/* Author Info */}
-          <div className="flex justify-between items-end border-b border-black/10 pb-12 mb-20">
-             <div className="flex flex-col gap-2">
-               <span className="font-sans text-[10px] tracking-widest uppercase text-black/40">Written by</span>
-               <span className="font-display text-xl text-black">{data.author || "Gourmevel Editor"}</span>
-             </div>
-             <div className="flex gap-4">
-               {/* Share Buttons could go here */}
-             </div>
+        <figure className="px-6 md:px-10">
+          <div className="relative max-w-screen-xl mx-auto aspect-[4/5] md:aspect-[16/8] overflow-hidden bg-ink/[0.05]">
+            <Image src={getImageUrl(data.mainImage)} alt={data.title} fill sizes="(max-width: 1280px) 100vw, 1280px" className="object-cover" priority />
           </div>
+        </figure>
 
-          {/* Content */}
+        <article className="max-w-[680px] mx-auto px-6 py-20 md:py-28">
           <ArticleContent content={data.content || data.body} />
-          
-          {/* Article Footer */}
-          <div className="mt-32 pt-12 border-t border-black/10 text-center">
-             <p className="font-serif italic text-black/40 text-lg mb-8">Thanks for reading.</p>
-             <a href="/stories" className="font-sans text-xs tracking-[0.2em] uppercase border border-black/20 px-8 py-4 hover:bg-black hover:text-white transition-all">
-               Back to Stories
-             </a>
+
+          <div className="mt-24 pt-10 border-t border-ink/10 text-center">
+            <p className="nav-serif text-ink/60 mb-8">Thanks for reading</p>
+            <Link
+              href="/stories"
+              className="inline-block nav-serif !text-[12px] border border-ink/25 px-9 py-4 hover:bg-ink hover:text-paper hover:border-ink transition-colors duration-700 ease-calm"
+            >
+              Back to Stories
+            </Link>
           </div>
         </article>
       </main>
@@ -154,4 +134,3 @@ export default async function ArticlePage({ params }: PageProps) {
     </div>
   );
 }
-

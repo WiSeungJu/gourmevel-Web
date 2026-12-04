@@ -9,6 +9,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticRoutes = [
     '',
     '/about',
+    '/gourmet',
+    '/gourmet/omakase',
+    '/gourmet/fine-dining',
+    '/gourmet/restaurant',
+    '/wine',
     '/stories',
     '/reviews',
     '/photography',

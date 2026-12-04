@@ -8,22 +8,22 @@ import Image from "next/image";
 const components: PortableTextComponents = {
   block: {
     normal: ({ children }) => (
-      <p className="font-serif text-lg md:text-xl leading-relaxed text-black/80 mb-8 break-keep">
+      <p className="font-serif text-[17px] md:text-[19px] leading-[2.05] text-ink/80 mb-8 break-keep">
         {children}
       </p>
     ),
     h2: ({ children }) => (
-      <h2 className="font-display text-3xl md:text-4xl text-black mt-16 mb-8">
+      <h2 className="font-serif font-medium text-2xl md:text-[32px] leading-[1.5] mt-16 mb-6">
         {children}
       </h2>
     ),
     h3: ({ children }) => (
-      <h3 className="font-display text-2xl md:text-3xl text-black mt-12 mb-6">
+      <h3 className="font-serif font-medium text-xl md:text-2xl leading-[1.5] mt-12 mb-5">
         {children}
       </h3>
     ),
     blockquote: ({ children }) => (
-      <blockquote className="border-l-2 border-black pl-6 my-12 italic font-serif text-xl md:text-2xl text-black/60">
+      <blockquote className="my-14 py-2 text-center font-serif text-xl md:text-2xl leading-[1.8] text-green break-keep">
         {children}
       </blockquote>
     ),
@@ -31,7 +31,7 @@ const components: PortableTextComponents = {
   types: {
     image: ({ value }) => {
       return (
-        <div className="relative w-full aspect-[16/10] my-12 bg-gray-100">
+        <div className="relative w-full aspect-[16/10] my-14 bg-ink/[0.05]">
           <Image
             src={urlFor(value).url()}
             alt={value.alt || "Article Image"}
@@ -39,7 +39,7 @@ const components: PortableTextComponents = {
             className="object-cover"
           />
           {value.caption && (
-            <p className="absolute -bottom-8 left-0 w-full text-center text-xs text-black/40 font-sans tracking-widest uppercase">
+            <p className="absolute -bottom-8 left-0 w-full text-center kicker text-ink/55">
               {value.caption}
             </p>
           )}
@@ -54,7 +54,7 @@ const components: PortableTextComponents = {
         <a 
           href={value.href} 
           rel={rel} 
-          className="text-brand-primary underline underline-offset-4 hover:opacity-70 transition-opacity"
+          className="text-green underline underline-offset-4 decoration-green/40 hover:decoration-green transition-colors"
         >
           {children}
         </a>
@@ -71,7 +71,7 @@ export default function ArticleContent({ content }: { content: any }) {
 
   if (isLegacyBody) {
     return (
-      <div className="prose prose-lg max-w-none">
+      <div className="max-w-none">
         <PortableText value={content} components={components} />
       </div>
     );
@@ -86,7 +86,7 @@ export default function ArticleContent({ content }: { content: any }) {
           <section key={section._key} className="flex flex-col gap-8">
             {/* 이미지 영역 */}
             {section.image && (
-              <figure className="relative w-full aspect-[16/10] bg-gray-100 overflow-hidden">
+              <figure className="relative w-full aspect-[16/10] bg-ink/[0.05] overflow-hidden">
                 <Image
                   src={urlFor(section.image).url()}
                   alt={section.image.alt || ""}
@@ -98,7 +98,7 @@ export default function ArticleContent({ content }: { content: any }) {
             
             {/* 텍스트 영역 */}
             {section.text && (
-              <div className="prose prose-lg max-w-none">
+              <div className="max-w-none">
                 <PortableText value={section.text} components={components} />
               </div>
             )}

@@ -74,7 +74,7 @@ export default function MediaKitPage() {
                     <div className="relative z-20 w-full mt-auto">
                         <div className="border-t border-white/20 pt-8 flex justify-between items-end opacity-70">
                             <p className="font-sans text-xs tracking-[0.3em] uppercase">Media Kit</p>
-                            <p className="font-display text-xl">2026 Collaboration Proposal</p>
+                            <p className="font-bodoni text-xl">2026 Collaboration Proposal</p>
                         </div>
                     </div>
                 </section>
@@ -90,7 +90,7 @@ export default function MediaKitPage() {
                     {/* Right Side: Content List (50%) */}
                     <div className="w-1/2 bg-[#E5E5E5] p-16 flex flex-col relative justify-center">
                         {/* Header */}
-                        <h2 className="font-display text-8xl mb-16 tracking-tight text-[#111]">CONTENT</h2>
+                        <h2 className="font-bodoni text-8xl mb-16 tracking-tight text-[#111]">CONTENT</h2>
 
                         {/* List */}
                         <ul className="w-full flex flex-col h-[50%] justify-between">
@@ -136,7 +136,7 @@ export default function MediaKitPage() {
                     <div className="flex justify-between items-end mb-8 border-b border-white/10 pb-6">
                         <div>
                             <span className="font-sans text-xs tracking-[0.3em] opacity-40 block mb-2">01. BRAND PHILOSOPHY</span>
-                            <h2 className="font-display text-4xl">
+                            <h2 className="font-bodoni text-4xl">
                                 향유하고 사유하는 미식 문화
                             </h2>
                         </div>
@@ -164,7 +164,7 @@ export default function MediaKitPage() {
                             </div>
                             {/* Text Area */}
                             <div>
-                                <h3 className="font-display text-3xl mb-2">RESONANCE</h3>
+                                <h3 className="font-bodoni text-3xl mb-2">RESONANCE</h3>
                                 <span className="font-serif text-sm opacity-50 block mb-4">맛의 공명</span>
                                 <p className="font-sans text-xs leading-relaxed opacity-60 break-keep">
                                     맛이 주는 깊은 여운에 주목합니다. 공간과 사람, 시간이 빚어내는 총체적 경험이 내면에 공명하는 순간을 기록합니다.
@@ -187,7 +187,7 @@ export default function MediaKitPage() {
                             </div>
                             {/* Text Area */}
                             <div>
-                                <h3 className="font-display text-3xl mb-2">HARMONY</h3>
+                                <h3 className="font-bodoni text-3xl mb-2">HARMONY</h3>
                                 <span className="font-serif text-sm opacity-50 block mb-4">문화의 융합</span>
                                 <p className="font-sans text-xs leading-relaxed opacity-60 break-keep">
                                     식탁은 서로 다른 문화가 만나는 가장 평화로운 장소입니다. 로컬 식재료와 셰프의 철학이 만나 새로운 가치를 만드는 융합의 순간을 포착합니다.
@@ -203,7 +203,7 @@ export default function MediaKitPage() {
                             </div>
                             {/* Text Area */}
                             <div>
-                                <h3 className="font-display text-3xl mb-2">ESSENCE</h3>
+                                <h3 className="font-bodoni text-3xl mb-2">ESSENCE</h3>
                                 <span className="font-serif text-sm opacity-50 block mb-4">본질의 탐구</span>
                                 <p className="font-sans text-xs leading-relaxed opacity-60 break-keep">
                                     트렌드에 휩쓸리지 않고, 요리의 본질에 집중합니다. 화려한 연출보다 재료 본연의 맛과 진정성 있는 이야기를 전달합니다.
@@ -224,7 +224,7 @@ export default function MediaKitPage() {
                     <div className="w-7/12 p-16 flex flex-col justify-center">
                         <span className="font-sans text-xs tracking-[0.3em] opacity-40 block mb-8">02. EDITOR’S NOTE</span>
 
-                        <h3 className="font-display text-4xl mb-8 leading-tight">
+                        <h3 className="font-bodoni text-4xl mb-8 leading-tight">
                             미식은 오감으로 즐기는<br />가장 고차원적인 예술입니다.
                         </h3>
 
@@ -243,7 +243,7 @@ export default function MediaKitPage() {
 
                         <div className="mt-12 pt-6 border-t border-black/10 flex justify-between items-end">
                             <div>
-                                <p className="font-display text-xl mb-1">Seungju Wi</p>
+                                <p className="font-bodoni text-xl mb-1">Seungju Wi</p>
                                 <p className="font-sans text-[10px] tracking-widest uppercase opacity-50">Director & Editor</p>
                             </div>
                             <p className="font-serif italic text-base">Taste the extraordinary, Gourmevel</p>
@@ -257,7 +257,7 @@ export default function MediaKitPage() {
                     <div className="flex justify-between items-end border-b border-black/10 pb-12 mb-20">
                         <div>
                             <span className="font-sans text-xs tracking-[0.3em] opacity-40 block mb-6">03. AUDIENCE INSIGHT</span>
-                            <h2 className="font-display text-8xl mb-2">10,800</h2>
+                            <h2 className="font-bodoni text-8xl mb-2">10,800</h2>
                             <p className="font-serif text-3xl italic">Opinion Leaders</p>
                         </div>
                         <p className="font-sans text-base opacity-60 max-w-md text-right pb-2">
@@ -267,9 +267,9 @@ export default function MediaKitPage() {
 
                     <div className="grid grid-cols-3 gap-16">
                         <div className="space-y-6">
-                            <div className="w-16 h-16 rounded-full border border-black/10 flex items-center justify-center font-display text-2xl">01</div>
+                            <div className="w-16 h-16 rounded-full border border-black/10 flex items-center justify-center font-bodoni text-2xl">01</div>
                             <div>
-                                <h3 className="font-display text-3xl mb-3">High Loyalty</h3>
+                                <h3 className="font-bodoni text-3xl mb-3">High Loyalty</h3>
                                 <p className="font-serif text-lg opacity-50 mb-4">압도적인 신뢰도</p>
                                 <p className="font-sans text-xs leading-relaxed opacity-60">
                                     자극적인 숏폼 없이 긴 호흡의 글로 오가닉하게 성장했습니다.
@@ -279,9 +279,9 @@ export default function MediaKitPage() {
                         </div>
 
                         <div className="space-y-6">
-                            <div className="w-16 h-16 rounded-full border border-black/10 flex items-center justify-center font-display text-2xl">02</div>
+                            <div className="w-16 h-16 rounded-full border border-black/10 flex items-center justify-center font-bodoni text-2xl">02</div>
                             <div>
-                                <h3 className="font-display text-3xl mb-3">Opinion Leaders</h3>
+                                <h3 className="font-bodoni text-3xl mb-3">Opinion Leaders</h3>
                                 <p className="font-serif text-lg opacity-50 mb-4">업계가 주목하는 채널</p>
                                 <p className="font-sans text-xs leading-relaxed opacity-60">
                                     팔로워의 상당수가 현직 셰프, 소믈리에, F&B 관계자로 구성되어 있습니다.
@@ -291,9 +291,9 @@ export default function MediaKitPage() {
                         </div>
 
                         <div className="space-y-6">
-                            <div className="w-16 h-16 rounded-full border border-black/10 flex items-center justify-center font-display text-2xl">03</div>
+                            <div className="w-16 h-16 rounded-full border border-black/10 flex items-center justify-center font-bodoni text-2xl">03</div>
                             <div>
-                                <h3 className="font-display text-3xl mb-3">Genuine Taste</h3>
+                                <h3 className="font-bodoni text-3xl mb-3">Genuine Taste</h3>
                                 <p className="font-serif text-lg opacity-50 mb-4">진정성 있는 소통</p>
                                 <p className="font-sans text-xs leading-relaxed opacity-60">
                                     광고성 콘텐츠조차 에디터의 '큐레이션'으로 받아들이며,
@@ -311,7 +311,7 @@ export default function MediaKitPage() {
                     </div>
                     <div className="w-7/12 p-16 flex flex-col justify-center">
                         <span className="font-sans text-xs tracking-[0.3em] opacity-40 block mb-6">04. DINING ARCHIVE</span>
-                        <h2 className="font-display text-6xl mb-6">The Taste</h2>
+                        <h2 className="font-bodoni text-6xl mb-6">The Taste</h2>
                         <p className="font-serif italic text-2xl opacity-60 mb-12">접시 위의 철학</p>
 
                         <div className="space-y-8 max-w-lg">
@@ -330,7 +330,7 @@ export default function MediaKitPage() {
                 <section className="relative w-full aspect-[297/210] bg-[#F2F1ED] text-[#111] flex shadow-2xl">
                     <div className="w-7/12 p-16 flex flex-col justify-center items-end text-right">
                         <span className="font-sans text-xs tracking-[0.3em] opacity-40 block mb-6">05. SPACE ARCHIVE</span>
-                        <h2 className="font-display text-6xl mb-6">The Atmosphere</h2>
+                        <h2 className="font-bodoni text-6xl mb-6">The Atmosphere</h2>
                         <p className="font-serif italic text-2xl opacity-60 mb-12">공간이 건네는 위로</p>
 
                         <div className="space-y-8 max-w-lg">
@@ -353,7 +353,7 @@ export default function MediaKitPage() {
                     <div className="flex justify-between items-center mb-16">
                         <div>
                             <span className="font-sans text-xs tracking-[0.3em] opacity-40 block mb-4">06. PARTNERSHIP PROPOSAL</span>
-                            <h2 className="font-display text-5xl">Collaboration Types</h2>
+                            <h2 className="font-bodoni text-5xl">Collaboration Types</h2>
                         </div>
                         <div className="text-right opacity-60 text-sm font-sans">
                             <p>예산 및 진행 범위에 따라 견적 협의 가능</p>
@@ -367,8 +367,8 @@ export default function MediaKitPage() {
                             <div>
                                 <div className="mb-8 border-b border-black/10 pb-6">
                                     <div className="flex justify-between items-baseline mb-2">
-                                        <h3 className="font-display text-4xl">Type A</h3>
-                                        <span className="font-display text-2xl opacity-40">₩ 150,000</span>
+                                        <h3 className="font-bodoni text-4xl">Type A</h3>
+                                        <span className="font-bodoni text-2xl opacity-40">₩ 150,000</span>
                                     </div>
                                     <p className="font-serif text-xl opacity-60 mb-1">Brand Essay</p>
                                     <p className="font-sans text-xs opacity-40 uppercase tracking-widest">브랜드 에세이</p>
@@ -400,8 +400,8 @@ export default function MediaKitPage() {
                             <div>
                                 <div className="mb-8 border-b border-white/20 pb-6">
                                     <div className="flex justify-between items-baseline mb-2">
-                                        <h3 className="font-display text-4xl">Type B</h3>
-                                        <span className="font-display text-2xl opacity-40">₩ 200,000</span>
+                                        <h3 className="font-bodoni text-4xl">Type B</h3>
+                                        <span className="font-bodoni text-2xl opacity-40">₩ 200,000</span>
                                     </div>
                                     <p className="font-serif text-xl opacity-80 mb-1">Director's Feature</p>
                                     <p className="font-sans text-xs opacity-40 uppercase tracking-widest">기획 취재</p>
@@ -437,7 +437,7 @@ export default function MediaKitPage() {
                     <div className="flex justify-between items-center mb-16">
                         <div>
                             <span className="font-sans text-xs tracking-[0.3em] opacity-40 block mb-4">07. REELS</span>
-                            <h2 className="font-display text-5xl">Reels Production</h2>
+                            <h2 className="font-bodoni text-5xl">Reels Production</h2>
                         </div>
                         <div className="text-right opacity-60 text-sm font-sans">
                             <p>기계음이 아닌, 진짜 목소리로 브랜드를 이야기합니다.</p>
@@ -448,7 +448,7 @@ export default function MediaKitPage() {
                         {/* Left: Description */}
                         <div className="w-1/2 space-y-12">
                             <div>
-                                <h3 className="font-display text-3xl mb-4">Story In Motion</h3>
+                                <h3 className="font-bodoni text-3xl mb-4">Story In Motion</h3>
                                 <p className="font-serif text-xl leading-relaxed opacity-80 break-keep">
                                     &quot;짧은 호흡 안에서도, 브랜드의 결을 잃지 않는 영상을 만듭니다.&quot;
                                 </p>
@@ -459,9 +459,9 @@ export default function MediaKitPage() {
 
                             <div className="border border-black/10 bg-white p-8">
                                 <div className="flex justify-between items-baseline mb-6 border-b border-black/10 pb-4">
-                                    <h4 className="font-display text-2xl">Type C</h4>
+                                    <h4 className="font-bodoni text-2xl">Type C</h4>
                                     <div className="text-right">
-                                        <span className="font-display text-2xl">₩ 300,000</span>
+                                        <span className="font-bodoni text-2xl">₩ 300,000</span>
                                         <span className="font-sans text-xs opacity-50 block mt-1">+ 출장비 별도</span>
                                     </div>
                                 </div>
@@ -497,7 +497,7 @@ export default function MediaKitPage() {
                 <section className="relative w-full aspect-[297/210] bg-[#111] text-[#F2F1ED] flex flex-col items-center justify-center shadow-2xl">
                     <div className="text-center">
 
-                        <p className="font-display text-6xl mb-8 leading-tight">
+                        <p className="font-bodoni text-6xl mb-8 leading-tight">
                             Let’s create<br />something extraordinary.
                         </p>
                         <p className="font-serif text-2xl opacity-60 mb-16">

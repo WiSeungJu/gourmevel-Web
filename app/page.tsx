@@ -1,6 +1,7 @@
 import { client } from "@/sanity/lib/client";
 import { projectId } from "@/sanity/env";
-import { fetchNaverPosts } from "@/sanity/lib/naver";
+import { fetchAllNaverPosts, fetchNaverCategories } from "@/sanity/lib/naver";
+import { GOURMET, WINE, monthlyPosts, postsInSection, postsInSub } from "@/lib/categories";
 import HomeClient from "@/components/home/HomeClient";
 
 // Revalidate data every hour
@@ -88,8 +89,14 @@ export default async function Home() {
     }
   }
 
-  // 네이버 블로그 최신 리뷰 (Sanity와 무관하게 RSS로)
-  const naverPosts = await fetchNaverPosts(3);
+  // 네이버 블로그: 이번 달 새 글 + 카테고리 커버
+  const [naverAll, naverCategories] = await Promise.all([fetchAllNaverPosts(), fetchNaverCategories()]);
+  const monthly = monthlyPosts(naverAll);
+  const coverOf = (posts: typeof naverAll) => posts.find((p) => p.thumbnail)?.thumbnail;
+  const covers: Record<string, string | undefined> = {
+    ...Object.fromEntries(GOURMET.subs.map((sub) => [sub.slug, coverOf(postsInSub(naverAll, sub))])),
+    wine: coverOf(postsInSection(naverAll, WINE, naverCategories)),
+  };
 
   return (
     <HomeClient
@@ -97,7 +104,8 @@ export default async function Home() {
       topArticles={topArticles}
       allArticles={allArticles}
       instaPosts={instaPosts}
-      naverPosts={naverPosts}
+      monthly={monthly}
+      covers={covers}
       photos={photos}
     />
   );
