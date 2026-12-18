@@ -9,7 +9,6 @@ import { NaverPost } from "@/sanity/lib/naver";
 import { Article, imageUrl } from "@/components/article/shared";
 import NumberedStories from "@/components/article/NumberedStories";
 import NaverCard from "@/components/reviews/NaverCard";
-import HeroSlider, { Slide, toSlides } from "@/components/home/HeroSlider";
 import { FadeIn, SectionTitle, pad2 } from "@/components/ui/editorial";
 import { GOURMET, subHref } from "@/lib/categories";
 
@@ -37,12 +36,6 @@ interface HomeClientProps {
   photos?: Photo[];
 }
 
-// Sanity 데이터가 없을 때 보여줄 커버 (보유 이미지)
-const FALLBACK_SLIDES: Slide[] = [
-  { key: "fb1", kicker: "Gourmevel", title: "Journey of Taste", src: "/Dining.jpg" },
-  { key: "fb2", kicker: "The Atmosphere", title: "공간이 건네는 위로", src: "/place.jpg" },
-];
-
 export default function HomeClient({
   recentArticle = null,
   topArticles = [],
@@ -51,8 +44,11 @@ export default function HomeClient({
   monthly = null,
   covers = {},
 }: HomeClientProps) {
-  const featured = [recentArticle, ...topArticles].filter(Boolean) as Article[];
-  const slides = toSlides(featured);
+  // 커버 슬라이더가 빠졌으니 최신·추천 글도 목차에 함께 싣는다 (최신순, 최대 10개)
+  const stories = [recentArticle, ...topArticles, ...allArticles]
+    .filter((a, i, all): a is Article => !!a && all.findIndex((b) => b?._id === a._id) === i)
+    .sort((a, b) => (b.publishedAt ?? "").localeCompare(a.publishedAt ?? ""))
+    .slice(0, 10);
 
   const categories = [
     ...GOURMET.subs.map((sub) => ({
@@ -67,20 +63,13 @@ export default function HomeClient({
     <div className="bg-paper text-ink min-h-screen">
       <Header />
 
-      <main className="pt-24 md:pt-28 pb-32 md:pb-40">
-        {/* Cover slider */}
-        <section className="px-6 md:px-10">
-          <FadeIn immediate className="max-w-screen-xl mx-auto" y={0}>
-            <HeroSlider slides={slides.length > 0 ? slides : FALLBACK_SLIDES} />
-          </FadeIn>
-        </section>
-
+      <main className="pt-24 md:pt-28 pb-32 md:pb-40 [&>section:first-of-type]:pt-12 md:[&>section:first-of-type]:pt-16">
         {/* Latest stories — numbered contents */}
-        {allArticles.length > 0 && (
+        {stories.length > 0 && (
           <section className="px-6 md:px-10 pt-28 md:pt-36">
             <div className="max-w-[1200px] mx-auto">
               <SectionTitle kicker="Contents" title="Latest Stories" href="/stories" hrefLabel="View all" />
-              <NumberedStories articles={allArticles} />
+              <NumberedStories articles={stories} />
             </div>
           </section>
         )}

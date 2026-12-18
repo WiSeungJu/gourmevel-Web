@@ -96,9 +96,10 @@
 
   /* Serif nav / section label, as in print mastheads */
   .nav-serif {
-    font-family: var(--font-display);
+    font-family: var(--font-cormorant), var(--font-noto), serif;
     font-size: 14px;
-    letter-spacing: 0.06em;
+    font-weight: 500;
+    letter-spacing: 0.2em;
     text-transform: uppercase;
   }
 

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Bodoni_Moda, Libre_Baskerville, Noto_Serif_KR } from "next/font/google";
+import { Bodoni_Moda, Cormorant_Garamond, Libre_Baskerville, Noto_Serif_KR } from "next/font/google";
 import localFont from "next/font/local";
 import SmoothScroll from "@/components/ui/SmoothScroll";
 import RightClickGuard from "@/components/ui/RightClickGuard";
@@ -20,6 +20,14 @@ const baskerville = Libre_Baskerville({
   variable: "--font-baskerville",
   subsets: ["latin"],
   weight: ["400", "700"],
+  display: "swap",
+});
+
+// Nav / small labels: fine serif caps
+const cormorant = Cormorant_Garamond({
+  variable: "--font-cormorant",
+  subsets: ["latin"],
+  weight: ["500", "600"],
   display: "swap",
 });
 
@@ -81,7 +89,7 @@ export default function RootLayout({
     <html
       lang="ko"
       suppressHydrationWarning
-      className={`${bodoni.variable} ${baskerville.variable} ${pretendard.variable} ${notoSerifKR.variable}`}
+      className={`${bodoni.variable} ${baskerville.variable} ${cormorant.variable} ${pretendard.variable} ${notoSerifKR.variable}`}
     >
       <body
         className="antialiased bg-paper text-ink overflow-x-hidden"
