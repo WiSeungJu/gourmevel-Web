@@ -19,7 +19,7 @@ const CLIP_OF: Record<Exclude<Phase, "done">, Clip> = {
   opening: "open",
 };
 /** open 클립의 fps. 트래킹 데이터와 프레임을 맞추는 기준 */
-const FPS = 36;
+const FPS = 30;
 /** 렌더링된 속지의 세로/가로 비율 */
 const PAGE_RATIO = 2.273 / 1.57;
 /** 이 지점부터 속지가 화면 전체로 이어짐 (펼침 영상 진행률) */
