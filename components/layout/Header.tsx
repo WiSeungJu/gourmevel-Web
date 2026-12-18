@@ -63,10 +63,15 @@ export default function Header() {
           <nav aria-label="주요 메뉴">
             <button
               onClick={() => setIsMenuOpen(true)}
-              className="lg:hidden nav-serif text-ink/80 py-2"
+              className="lg:hidden -ml-2 p-2 text-ink/80 hover:text-ink transition-colors duration-500"
               aria-label="메뉴 열기"
+              aria-expanded={isMenuOpen}
             >
-              Menu
+              <span aria-hidden className="flex flex-col gap-[5px] w-[22px]">
+                <span className="h-px bg-current" />
+                <span className="h-px bg-current" />
+                <span className="h-px bg-current w-[15px]" />
+              </span>
             </button>
             <ul className="hidden lg:flex items-center gap-9">
               {MENU.map((item) => (
@@ -137,7 +142,7 @@ export default function Header() {
             <Link
               href="/contact"
               aria-current={current("/contact")}
-              className={`nav-serif u-line transition-colors duration-500 ${
+              className={`hidden lg:inline nav-serif u-line transition-colors duration-500 ${
                 current("/contact") ? "text-green" : "text-ink/80 hover:text-ink"
               }`}
             >
@@ -147,70 +152,98 @@ export default function Header() {
         </div>
       </header>
 
-      {/* Mobile menu */}
+      {/* Mobile side menu */}
       <AnimatePresence>
         {isMenuOpen && (
-          <motion.div
-            data-lenis-prevent
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.6, ease: EASE }}
-            className="fixed inset-0 z-50 bg-paper flex flex-col"
-          >
-            <div className="px-6 h-20 grid grid-cols-[1fr_auto_1fr] items-center border-b border-ink/10">
-              <span />
-              <span className="wordmark w-32 text-green" />
-              <button onClick={() => setIsMenuOpen(false)} className="justify-self-end nav-serif text-ink/80 py-2">
-                Close
-              </button>
-            </div>
-
-            <nav className="flex-1 flex flex-col items-center justify-center gap-7">
-              {[...MENU, { label: "About", href: "/about" } as MenuItem, { label: "Contact", href: "/contact" } as MenuItem].map((item, i) => (
-                <motion.div
-                  key={item.href}
-                  className="text-center"
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.8, delay: 0.1 + i * 0.05, ease: EASE }}
+          <div className="lg:hidden fixed inset-0 z-50" data-lenis-prevent>
+            <motion.div
+              aria-hidden
+              onClick={() => setIsMenuOpen(false)}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.5, ease: EASE }}
+              className="absolute inset-0 bg-ink/35"
+            />
+            <motion.aside
+              role="dialog"
+              aria-modal="true"
+              aria-label="메뉴"
+              initial={{ x: "-100%" }}
+              animate={{ x: 0 }}
+              exit={{ x: "-100%" }}
+              transition={{ duration: 0.6, ease: EASE }}
+              className="absolute inset-y-0 left-0 w-[80vw] max-w-[320px] bg-paper flex flex-col shadow-[8px_0_40px_rgba(0,0,0,0.12)]"
+            >
+              <div className="px-6 h-20 flex items-center justify-between border-b border-ink/10">
+                <span className="wordmark w-28 text-green" />
+                <button
+                  onClick={() => setIsMenuOpen(false)}
+                  className="-mr-2 p-2 text-ink/70 hover:text-ink transition-colors duration-500"
+                  aria-label="메뉴 닫기"
                 >
-                  <Link
-                    href={item.href}
-                    onClick={() => setIsMenuOpen(false)}
-                    className={`font-display text-3xl ${pathname === item.href ? "text-green" : "text-ink"}`}
-                  >
-                    {item.label}
-                  </Link>
-                  {item.children && (
-                    <div className="flex justify-center gap-5 mt-3">
-                      {item.children.map((c) => (
-                        <Link
-                          key={c.href}
-                          href={c.href}
-                          onClick={() => setIsMenuOpen(false)}
-                          className={`nav-serif !text-[12px] ${current(c.href) ? "text-green" : "text-ink/60"}`}
-                        >
-                          {c.label}
-                        </Link>
-                      ))}
-                    </div>
-                  )}
-                </motion.div>
-              ))}
-            </nav>
+                  <span aria-hidden className="relative block w-[18px] h-[18px]">
+                    <span className="absolute left-0 top-1/2 w-full h-px bg-current rotate-45" />
+                    <span className="absolute left-0 top-1/2 w-full h-px bg-current -rotate-45" />
+                  </span>
+                </button>
+              </div>
 
-            <div className="py-8 text-center">
-              <a
-                href="https://www.instagram.com/gourmevel/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="kicker text-ink/60"
-              >
-                Instagram — @gourmevel
-              </a>
-            </div>
-          </motion.div>
+              <nav className="flex-1 overflow-y-auto px-6 py-8">
+                <ul className="space-y-6">
+                  {[...MENU, { label: "About", href: "/about" } as MenuItem, { label: "Contact", href: "/contact" } as MenuItem].map((item, i) => (
+                    <motion.li
+                      key={item.href}
+                      initial={{ opacity: 0, x: -8 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ duration: 0.6, delay: 0.15 + i * 0.04, ease: EASE }}
+                    >
+                      <Link
+                        href={item.href}
+                        onClick={() => setIsMenuOpen(false)}
+                        aria-current={current(item.href)}
+                        className={`nav-serif !text-[15px] ${current(item.href) ? "text-green" : "text-ink"}`}
+                      >
+                        {item.label}
+                      </Link>
+                      {item.children && (
+                        <ul className="mt-3 ml-px pl-4 border-l border-ink/10 space-y-2.5">
+                          {item.children.map((c) => (
+                            <li key={c.href}>
+                              <Link
+                                href={c.href}
+                                onClick={() => setIsMenuOpen(false)}
+                                aria-current={current(c.href)}
+                                className={`nav-serif !text-[12px] ${current(c.href) ? "text-green" : "text-ink/60"}`}
+                              >
+                                {c.label}
+                              </Link>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </motion.li>
+                  ))}
+                </ul>
+              </nav>
+
+              <div className="px-6 py-6 border-t border-ink/10">
+                <a
+                  href="https://www.instagram.com/gourmevel/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-center gap-2.5 w-full border border-ink/30 py-3.5 text-[13px] font-medium tracking-[0.02em] text-ink hover:bg-ink hover:text-paper hover:border-ink transition-colors duration-500"
+                >
+                  <svg aria-hidden viewBox="0 0 24 24" className="w-[17px] h-[17px]" fill="none" stroke="currentColor" strokeWidth="1.5">
+                    <rect x="3" y="3" width="18" height="18" rx="5" />
+                    <circle cx="12" cy="12" r="4" />
+                    <circle cx="17.5" cy="6.5" r="0.9" fill="currentColor" stroke="none" />
+                  </svg>
+                  @gourmevel
+                </a>
+              </div>
+            </motion.aside>
+          </div>
         )}
       </AnimatePresence>
     </>
