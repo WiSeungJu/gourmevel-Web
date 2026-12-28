@@ -19,6 +19,8 @@ export default function SmoothScroll() {
     });
 
     lenisRef.current = lenis;
+    // 목차 등에서 부드럽게 이동할 때 사용
+    (window as unknown as { __lenis?: Lenis }).__lenis = lenis;
 
     function raf(time: number) {
       lenis.raf(time);
@@ -30,6 +32,7 @@ export default function SmoothScroll() {
     return () => {
       lenis.destroy();
       lenisRef.current = null;
+      delete (window as unknown as { __lenis?: Lenis }).__lenis;
     };
   }, []);
 

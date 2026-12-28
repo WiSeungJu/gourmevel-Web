@@ -20,17 +20,23 @@ const MENU: MenuItem[] = [
   { label: "Photography", href: "/photography" },
 ];
 
-export default function Header() {
+/** overlay: 글 첫 화면처럼 사진 위에 얹힐 때. 사진 구간에서는 투명 배경 + 밝은 글씨 */
+export default function Header({ overlay = false }: { overlay?: boolean }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [overHero, setOverHero] = useState(overlay);
   const pathname = usePathname();
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 24);
+      if (overlay) setOverHero(window.scrollY < window.innerHeight - 80);
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  }, [overlay]);
+  const clear = overlay && overHero && !isMenuOpen;
 
   useEffect(() => {
     document.body.style.overflow = isMenuOpen ? "hidden" : "";
@@ -50,8 +56,9 @@ export default function Header() {
   return (
     <>
       <header
-        className={`fixed top-0 inset-x-0 z-40 bg-paper/95 backdrop-blur-sm border-b transition-colors duration-700 ease-calm ${
-          scrolled ? "border-ink/10" : "border-transparent"
+        data-clear={clear || undefined}
+        className={`site-header fixed top-0 inset-x-0 z-40 border-b transition-colors duration-700 ease-calm ${
+          clear ? "bg-transparent border-transparent" : `bg-paper/95 backdrop-blur-sm ${scrolled ? "border-ink/10" : "border-transparent"}`
         }`}
       >
         <div

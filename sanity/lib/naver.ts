@@ -30,6 +30,12 @@ export interface NaverCategory {
   postCount: number;
 }
 
+/** 사이트 안 글 주소. 블로그 글 번호를 못 찾으면 블로그 원문으로 */
+export function naverPostHref(post: Pick<NaverPost, "link">): string {
+  const m = post.link.match(/\/(\d{6,})(?:[?#]|$)/);
+  return m ? `/reviews/${m[1]}` : post.link;
+}
+
 function clean(s: string): string {
   return s
     .replace(/<!\[CDATA\[/g, "")

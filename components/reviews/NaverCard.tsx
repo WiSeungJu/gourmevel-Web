@@ -2,7 +2,8 @@
 "use client";
 
 import { useState } from "react";
-import { NaverPost } from "@/sanity/lib/naver";
+import Link from "next/link";
+import { NaverPost, naverPostHref } from "@/sanity/lib/naver";
 import { FadeIn, ImagePlaceholder, fmtDate } from "@/components/ui/editorial";
 
 export default function NaverCard({
@@ -17,7 +18,7 @@ export default function NaverCard({
   const [failed, setFailed] = useState(false);
   return (
     <FadeIn delay={delay}>
-      <a href={post.link} target="_blank" rel="noopener noreferrer" className="group block">
+      <Link href={naverPostHref(post)} className="group block">
         <div className="relative aspect-[4/3] overflow-hidden bg-ink/[0.05]">
           {post.thumbnail && !failed ? (
             <img
@@ -44,7 +45,7 @@ export default function NaverCard({
             <p className="text-[15px] text-ink/60 mt-2 leading-[1.8] line-clamp-2 break-keep">{post.excerpt}</p>
           )}
         </div>
-      </a>
+      </Link>
     </FadeIn>
   );
 }

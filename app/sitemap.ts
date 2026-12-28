@@ -1,6 +1,7 @@
 import { MetadataRoute } from 'next';
 import { client } from '@/sanity/lib/client';
 import { groq } from 'next-sanity';
+import { fetchAllNaverPosts, naverPostHref } from '@/sanity/lib/naver';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = 'https://gourmevel.com';
@@ -40,5 +41,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.7,
   }));
 
-  return [...staticRoutes, ...articleRoutes];
+  // 3. 네이버 블로그 글 → 사이트 안 글 페이지 (/reviews/글번호)
+  const naverPosts = await fetchAllNaverPosts().catch(() => []);
+  const naverRoutes = naverPosts
+    .map((post) => ({ post, href: naverPostHref(post) }))
+    .filter(({ href }) => href.startsWith('/reviews/'))
+    .map(({ post, href }) => ({
+      url: `${baseUrl}${href}`,
+      lastModified: post.pubDate ? new Date(post.pubDate) : new Date(),
+      changeFrequency: 'monthly' as const,
+      priority: 0.7,
+    }));
+
+  return [...staticRoutes, ...articleRoutes, ...naverRoutes];
 }
