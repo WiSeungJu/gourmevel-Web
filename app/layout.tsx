@@ -3,10 +3,7 @@ import { Bodoni_Moda, Cormorant_Garamond, Libre_Baskerville, Noto_Serif_KR } fro
 import localFont from "next/font/local";
 import SmoothScroll from "@/components/ui/SmoothScroll";
 import RightClickGuard from "@/components/ui/RightClickGuard";
-import TableIntro from "@/components/intro/TableIntro";
-import { INTRO_SCRIPT } from "@/components/intro/introScript";
 import "./globals.css";
-import "@/components/intro/intro.css";
 
 const bodoni = Bodoni_Moda({
   variable: "--font-bodoni-moda",
@@ -88,16 +85,14 @@ export default function RootLayout({
   return (
     <html
       lang="ko"
-      suppressHydrationWarning
       className={`${bodoni.variable} ${baskerville.variable} ${cormorant.variable} ${pretendard.variable} ${notoSerifKR.variable}`}
     >
       <body
         className="antialiased bg-paper text-ink overflow-x-hidden"
       >
-        <script dangerouslySetInnerHTML={{ __html: INTRO_SCRIPT }} />
         <RightClickGuard />
         <SmoothScroll />
-        <TableIntro>{children}</TableIntro>
+        {children}
       </body>
     </html>
   );
