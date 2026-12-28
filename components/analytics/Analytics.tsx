@@ -10,19 +10,22 @@ import { useEffect } from "react";
 
 export const GA_ID = "G-XL52DY4R0Y";
 const LIVE_HOST = "gourmevel.com";
+// 실제 사이트이고, 어드민 화면이 아니고, 대표님 브라우저(어드민 로그인 기록)가 아닐 때만 집계
+const live = () =>
+  location.hostname === LIVE_HOST && !location.pathname.startsWith("/admin") && !/(?:^|; )gv_owner=1/.test(document.cookie);
 
 type Gtag = (...args: unknown[]) => void;
 const gtag = (): Gtag | undefined => (window as unknown as { gtag?: Gtag }).gtag;
 
 /** 코드에서 직접 이벤트를 보낼 때 */
 export function track(name: string, params: Record<string, string | number | undefined> = {}) {
-  if (typeof window === "undefined" || location.hostname !== LIVE_HOST) return;
+  if (typeof window === "undefined" || !live()) return;
   gtag()?.("event", name, params);
 }
 
 export default function Analytics() {
   useEffect(() => {
-    if (location.hostname !== LIVE_HOST) return;
+    if (!live()) return;
     const onClick = (e: MouseEvent) => {
       const el = (e.target as Element | null)?.closest<HTMLElement>("[data-ga]");
       if (!el) return;
@@ -43,7 +46,7 @@ export default function Analytics() {
     <>
       <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="afterInteractive" />
       <Script id="ga-init" strategy="afterInteractive">
-        {`if (location.hostname === "${LIVE_HOST}") {
+        {`if (location.hostname === "${LIVE_HOST}" && !location.pathname.startsWith("/admin") && !/(?:^|; )gv_owner=1/.test(document.cookie)) {
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   window.gtag = gtag;
