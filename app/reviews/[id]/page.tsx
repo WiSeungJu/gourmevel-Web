@@ -7,7 +7,7 @@ import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import ReviewHero from "@/components/reviews/ReviewHero";
 import "@/components/reviews/review-hero.css";
-import ReviewToc, { type TocItem } from "@/components/reviews/ReviewToc";
+import ReviewToc, { ReviewTocSheet, type TocItem } from "@/components/reviews/ReviewToc";
 import {
   fetchNaverArticle,
   naverLarge,
@@ -153,7 +153,7 @@ function Paragraphs({ lines, compact }: { lines: Run[][]; compact?: boolean }) {
 
 function Photo({ img, alt, wide }: { img: Img; alt: string; wide?: boolean }) {
   return (
-    <figure className={wide ? "my-12 md:-mx-24" : "my-4"}>
+    <figure className={wide ? "my-10 md:my-12 -mx-6 md:-mx-24" : "my-4"}>
       <img
         src={img.src}
         alt={img.caption || alt}
@@ -197,7 +197,7 @@ function DishCard({
       id={id}
       className="scroll-mt-28 my-14 md:my-20 md:-mx-40 min-[1400px]:-mx-32 grid md:grid-cols-2 gap-7 md:gap-14 md:items-center"
     >
-      <div className={flip ? "md:order-2" : undefined}>
+      <div className={`-mx-6 md:mx-0 ${flip ? "md:order-2" : ""}`}>
         <img
           src={main.src}
           alt={alt}
@@ -269,7 +269,7 @@ function SpecCard({ b, title }: { b: Extract<Block, { type: "spec" }>; title: st
           loading="lazy"
           decoding="async"
           referrerPolicy="no-referrer"
-          className="w-full aspect-[4/5] object-cover bg-ink/[0.05]"
+          className="-mx-6 md:mx-0 w-[calc(100%+3rem)] max-w-none md:w-full md:max-w-full aspect-[4/5] object-cover bg-ink/[0.05]"
         />
       )}
       <div className={b.image ? undefined : "md:col-span-2"}>
@@ -420,7 +420,7 @@ function Body({ a }: { a: NaverArticle }) {
             return (
               <div
                 key={i}
-                className="my-12 md:-mx-24 grid grid-cols-2 gap-2 md:gap-3"
+                className="my-10 md:my-12 -mx-6 md:-mx-24 grid grid-cols-2 gap-1 md:gap-3"
               >
                 {b.images.map((img, j) => (
                   <Photo key={j} img={img} alt={a.title} />
@@ -533,10 +533,13 @@ export default async function NaverReviewPage({ params }: Props) {
           <aside className="hidden min-[1400px]:block pt-20 pb-28 pr-6">
             {toc.length > 0 && <ReviewToc items={toc} />}
           </aside>
+          <aside className="min-[1400px]:hidden">
+            <ReviewTocSheet items={toc} />
+          </aside>
           <article className="max-w-[680px] w-full mx-auto px-6 pt-16 md:pt-20 pb-20 md:pb-28">
             <Body a={a} />
 
-            <div className="mt-24 pt-10 border-t border-ink/10 flex flex-col sm:flex-row items-center justify-center gap-4">
+            <div data-review-end className="mt-24 pt-10 border-t border-ink/10 flex flex-col sm:flex-row items-center justify-center gap-4">
               <a
                 href={a.naverUrl}
                 target="_blank"
