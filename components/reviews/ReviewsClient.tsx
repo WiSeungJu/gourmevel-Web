@@ -47,7 +47,7 @@ export default function ReviewsClient({
         <PageHeader
           kicker="Dining Journal"
           title="Reviews"
-          description="엄선된 다이닝 공간에서의 미식 경험. 대표 리뷰는 이곳에서 무드와 함께, 심도 있는 전문은 네이버 블로그에서 만나보실 수 있습니다."
+          description="엄선된 다이닝 공간에서의 미식 경험. 공간과 코스, 페어링까지 한 편의 기록으로 담았습니다."
         />
 
         {/* Featured */}
