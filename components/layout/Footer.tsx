@@ -43,7 +43,7 @@ export default function Footer() {
             <span className="wordmark w-40 text-paper" aria-label="Gourmevel" />
             <p className="nav-label text-paper/80 mt-8">Taste the Extraordinary</p>
             <p className="text-[14px] text-paper/65 mt-3 leading-relaxed break-keep">
-              평범한 일상 속 특별한 미식 경험을 찾는 당신을 위한 가이드.
+              평범한 일상 속 특별한 미식 경험을 찾는 당신을 위한 가이드
             </p>
           </div>
 
