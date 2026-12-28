@@ -1,5 +1,6 @@
-// 구글 데이터 가져오기 (읽기 전용 서비스 계정)
-//   GOOGLE_SERVICE_ACCOUNT_JSON : 서비스 계정 키 JSON 전체 (Vercel 환경 변수)
+// 구글 데이터 가져오기 (읽기 전용)
+//   GOOGLE_OAUTH_JSON           : 사이트 주인 구글 계정 연결 값 {client_id, client_secret, refresh_token} (우선 사용)
+//   GOOGLE_SERVICE_ACCOUNT_JSON : 서비스 계정 키 JSON 전체 (대안)
 //   GA_PROPERTY_ID              : GA4 속성 번호 (숫자)
 //   GSC_SITE                    : Search Console 속성 (기본 sc-domain:gourmevel.com)
 import "server-only";
@@ -19,10 +20,26 @@ function account(): ServiceAccount | null {
   }
 }
 
+type OAuthCreds = { client_id: string; client_secret: string; refresh_token: string };
+
+function oauth(): OAuthCreds | null {
+  const raw = process.env.GOOGLE_OAUTH_JSON;
+  if (!raw) return null;
+  try {
+    const json = raw.trim().startsWith("{") ? raw : Buffer.from(raw.trim(), "base64").toString("utf8");
+    const o = JSON.parse(json) as OAuthCreds;
+    return o.client_id && o.client_secret && o.refresh_token ? o : null;
+  } catch {
+    return null;
+  }
+}
+
+const hasAuth = () => !!oauth() || !!account();
+
 export const googleConfigured = () => ({
-  account: !!account(),
-  ga: !!account() && !!process.env.GA_PROPERTY_ID,
-  gsc: !!account(),
+  account: hasAuth(),
+  ga: hasAuth() && !!process.env.GA_PROPERTY_ID,
+  gsc: hasAuth(),
 });
 
 const SCOPES = [
@@ -34,6 +51,19 @@ let cached: { token: string; exp: number } | null = null;
 
 async function accessToken(): Promise<string> {
   if (cached && cached.exp > Date.now() + 60_000) return cached.token;
+  const o = oauth();
+  if (o) {
+    const res = await fetch("https://oauth2.googleapis.com/token", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({ grant_type: "refresh_token", ...o }),
+      cache: "no-store",
+    });
+    const j = await res.json();
+    if (!res.ok) throw new Error(`구글 인증 실패: ${j.error_description || j.error || res.status}`);
+    cached = { token: j.access_token, exp: Date.now() + j.expires_in * 1000 };
+    return cached.token;
+  }
   const sa = account();
   if (!sa) throw new Error("서비스 계정이 설정되지 않았습니다");
   const now = Math.floor(Date.now() / 1000);
@@ -138,7 +168,16 @@ export async function gsc(dimensions: string[], start: string, end: string, rowL
   const site = process.env.GSC_SITE || "sc-domain:gourmevel.com";
   const r = await call<{ rows?: GscRow[] }>(
     `https://www.googleapis.com/webmasters/v3/sites/${encodeURIComponent(site)}/searchAnalytics/query`,
-    { startDate: start, endDate: end, dimensions, rowLimit },
+    {
+      startDate: start,
+      endDate: end,
+      dimensions,
+      rowLimit,
+      // 도메인 속성에는 portfolio.gourmevel.com 같은 하위 도메인도 섞여 있어 본 사이트만 본다
+      dimensionFilterGroups: [
+        { filters: [{ dimension: "page", operator: "includingRegex", expression: "^https://(www\\.)?gourmevel\\.com/" }] },
+      ],
+    },
   );
   return r.rows ?? [];
 }

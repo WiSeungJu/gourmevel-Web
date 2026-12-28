@@ -123,7 +123,7 @@ const Empty = () => <p className="text-[13px] text-ink/40">아직 데이터가 �
 function Setup({ data }: { data: Dashboard }) {
   const items = [
     ["어드민 비밀번호 (ADMIN_PASSWORD)", true],
-    ["구글 서비스 계정 키 (GOOGLE_SERVICE_ACCOUNT_JSON)", data.cfg.account],
+    ["구글 계정 연결 (GOOGLE_OAUTH_JSON)", data.cfg.account],
     ["GA4 속성 번호 (GA_PROPERTY_ID)", data.cfg.ga],
   ] as const;
   return (
