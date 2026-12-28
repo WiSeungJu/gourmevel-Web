@@ -18,7 +18,7 @@ export default function NaverCard({
   const [failed, setFailed] = useState(false);
   return (
     <FadeIn delay={delay}>
-      <Link href={naverPostHref(post)} className="group block">
+      <Link href={naverPostHref(post)} className="group block" data-ga="post_click" data-ga-post-title={post.title}>
         <div className="relative aspect-[4/3] overflow-hidden bg-ink/[0.05]">
           {post.thumbnail && !failed ? (
             <img

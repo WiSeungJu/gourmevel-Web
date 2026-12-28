@@ -6,6 +6,7 @@ import { NAVER_BLOG_URL } from "@/sanity/lib/naver";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import ReviewHero from "@/components/reviews/ReviewHero";
+import ReadComplete from "@/components/analytics/ReadComplete";
 import "@/components/reviews/review-hero.css";
 import ReviewToc, { ReviewTocSheet, type TocItem } from "@/components/reviews/ReviewToc";
 import {
@@ -378,6 +379,9 @@ function PlaceCard({ a, ui }: { a: NaverArticle; ui: UiText }) {
         {p.placeUrl && (
           <a
             href={p.placeUrl}
+            data-ga="map_click"
+            data-ga-type="naver"
+            data-ga-post-id={a.id}
             target="_blank"
             rel="noopener noreferrer"
             className="u-line text-ink/80 hover:text-ink"
@@ -387,6 +391,9 @@ function PlaceCard({ a, ui }: { a: NaverArticle; ui: UiText }) {
         )}
         <a
           href={`https://www.google.com/maps/search/?api=1&query=${q}`}
+          data-ga="map_click"
+          data-ga-type="google"
+          data-ga-post-id={a.id}
           target="_blank"
           rel="noopener noreferrer"
           className="u-line text-ink/80 hover:text-ink"
@@ -396,6 +403,8 @@ function PlaceCard({ a, ui }: { a: NaverArticle; ui: UiText }) {
         {p.bookingUrl && (
           <a
             href={p.bookingUrl}
+            data-ga="booking_click"
+            data-ga-post-id={a.id}
             target="_blank"
             rel="noopener noreferrer"
             className="u-line text-ink/80 hover:text-ink"
@@ -573,9 +582,12 @@ export default async function ReviewArticle({ id, lang }: { id: string; lang: An
             {langs.length > 0 && <LangSwitch id={id} lang={lang} langs={langs} note={ui.note} />}
             <Body a={a} ui={ui} />
 
+            <ReadComplete postId={id} lang={lang} title={a.title} />
             <div data-review-end className="mt-24 pt-10 border-t border-ink/10 flex flex-col sm:flex-row items-center justify-center gap-4">
               <a
                 href={a.naverUrl}
+                data-ga="blog_click"
+                data-ga-post-id={a.id}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="nav-label !text-[13px] border border-ink/25 px-8 py-4 hover:bg-ink hover:text-paper hover:border-ink transition-colors duration-700 ease-calm"
@@ -608,6 +620,10 @@ function LangSwitch({ id, lang, langs, note }: { id: string; lang: AnyLocale; la
           <Link
             key={l}
             href={reviewPath(id, l)}
+            data-ga="lang_switch"
+            data-ga-from={lang}
+            data-ga-to={l}
+            data-ga-post-id={id}
             hrefLang={LOCALE_INFO[l].html}
             lang={LOCALE_INFO[l].html}
             aria-current={l === lang ? "page" : undefined}

@@ -97,6 +97,8 @@ function TocList({
               href={`#${t.id}`}
               title={t.label}
               data-toc={t.id}
+              data-ga="toc_click"
+              data-ga-label={t.label}
               onClick={(e) => onPick(e, t.id)}
               aria-current={on ? "location" : undefined}
               className={[
@@ -228,6 +230,7 @@ export function ReviewTocSheet({ items, lang = "ko" }: { items: TocItem[]; lang?
       <button
         type="button"
         onClick={() => setOpen(true)}
+        data-ga="toc_open"
         aria-haspopup="dialog"
         aria-expanded={open}
         aria-label={current ? `${tx.open} (${tx.now}: ${current.label})` : tx.open}

@@ -88,7 +88,19 @@ export default function PrivacyPage() {
               </section>
 
               <section>
-                <h3 className="font-sans text-sm font-bold tracking-widest uppercase text-brand-primary mb-4">6. 개인정보 보호책임자</h3>
+                <h3 className="font-sans text-sm font-bold tracking-widest uppercase text-brand-primary mb-4">6. 웹사이트 이용 통계 (구글 애널리틱스)</h3>
+                <p className="text-base leading-relaxed mb-4">
+                  회사는 서비스 개선을 위해 Google LLC의 Google Analytics를 이용해 웹사이트 이용 통계를 수집합니다. 이름·이메일 등 개인을 식별할 수 있는 정보는 수집하지 않으며, 통계 목적으로만 이용합니다.
+                </p>
+                <ul className="list-disc pl-5 space-y-2 text-base">
+                  <li><strong>수집 항목:</strong> 방문 페이지, 이용 시간, 접속 국가·지역, 기기·브라우저 종류, 유입 경로, 페이지 내 버튼 클릭 등 이용 기록 (IP 주소는 익명화 처리)</li>
+                  <li><strong>수집 방법:</strong> 쿠키 등 자동 수집 장치</li>
+                  <li><strong>거부 방법:</strong> 브라우저 설정에서 쿠키 저장을 거부하거나, Google에서 제공하는 <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer" className="underline">Google Analytics 차단 브라우저 부가기능</a>을 설치할 수 있습니다.</li>
+                </ul>
+              </section>
+
+              <section>
+                <h3 className="font-sans text-sm font-bold tracking-widest uppercase text-brand-primary mb-4">7. 개인정보 보호책임자</h3>
                 <p className="text-base leading-relaxed">
                   회사는 개인정보 처리에 관한 업무를 총괄해서 책임지고, 개인정보 처리와 관련한 정보주체의 불만처리 및 피해구제 등을 위하여 아래와 같이 개인정보 보호책임자를 지정하고 있습니다.
                 </p>
@@ -100,7 +112,7 @@ export default function PrivacyPage() {
 
               <div className="pt-12 border-t border-brand-primary/10">
                 <p className="text-sm text-brand-primary/60">
-                  본 개인정보 처리방침은 2024년 1월 1일부터 적용됩니다.
+                  본 개인정보 처리방침은 2026년 12월 28일부터 적용됩니다. (이전 방침: 2024년 1월 1일 시행)
                 </p>
               </div>
             </div>

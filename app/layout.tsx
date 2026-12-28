@@ -4,6 +4,7 @@ import localFont from "next/font/local";
 import SmoothScroll from "@/components/ui/SmoothScroll";
 import RightClickGuard from "@/components/ui/RightClickGuard";
 import "./globals.css";
+import Analytics from "@/components/analytics/Analytics";
 
 const bodoni = Bodoni_Moda({
   variable: "--font-bodoni-moda",
@@ -73,6 +74,7 @@ export default function RootLayout({
       >
         <RightClickGuard />
         <SmoothScroll />
+        <Analytics />
         {children}
       </body>
     </html>
