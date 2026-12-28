@@ -100,7 +100,7 @@ export default function ReviewsClient({
                       key={f.no ?? "all"}
                       onClick={() => setActiveCategory(f.no)}
                       aria-pressed={active}
-                      className={`nav-serif !text-[13px] u-line transition-colors duration-500 ${
+                      className={`nav-label !text-[13px] u-line transition-colors duration-500 ${
                         active ? "text-green !bg-[length:100%_1px]" : "text-ink/60 hover:text-ink"
                       }`}
                     >
@@ -133,7 +133,7 @@ export default function ReviewsClient({
                   href={NAVER_BLOG_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-block nav-serif !text-[12px] border border-ink/25 px-9 py-4 hover:bg-ink hover:text-paper hover:border-ink transition-colors duration-700 ease-calm"
+                  className="inline-block nav-label !text-[12px] border border-ink/25 px-9 py-4 hover:bg-ink hover:text-paper hover:border-ink transition-colors duration-700 ease-calm"
                 >
                   Visit Naver Blog
                 </a>

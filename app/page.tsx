@@ -3,6 +3,8 @@ import { projectId } from "@/sanity/env";
 import { fetchAllNaverPosts, fetchNaverCategories } from "@/sanity/lib/naver";
 import { GOURMET, WINE, monthlyPosts, postsInSection, postsInSub } from "@/lib/categories";
 import HomeClient from "@/components/home/HomeClient";
+import Landing from "@/components/home/Landing";
+import { LANDING_SCRIPT } from "@/components/home/landingScript";
 
 // Revalidate data every hour
 export const revalidate = 3600;
@@ -98,8 +100,14 @@ export default async function Home() {
     wine: coverOf(postsInSection(naverAll, WINE, naverCategories)),
   };
 
+  // 첫 화면 사진 벽: 그동안 올린 포스트 썸네일
+  const wall = naverAll.flatMap((p) => (p.thumbnail ? [p.thumbnail] : [])).slice(0, 42);
+
   return (
-    <HomeClient
+    <>
+      <script dangerouslySetInnerHTML={{ __html: LANDING_SCRIPT }} />
+      {wall.length > 0 && <Landing images={wall} />}
+      <HomeClient
       recentArticle={recentArticle}
       topArticles={topArticles}
       allArticles={allArticles}
@@ -108,5 +116,6 @@ export default async function Home() {
       covers={covers}
       photos={photos}
     />
+    </>
   );
 }

@@ -98,7 +98,7 @@ export default function ContactPage() {
                     <p className="text-[16px] text-ink/65 leading-[1.9] mt-4 break-keep">
                       관심 가져주셔서 감사합니다. 메시지를 확인하는 대로 곧 답변 드리겠습니다.
                     </p>
-                    <button onClick={() => setFormStatus('idle')} className="mt-10 nav-serif !text-[12px] u-line text-ink/70 hover:text-ink">
+                    <button onClick={() => setFormStatus('idle')} className="mt-10 nav-label !text-[12px] u-line text-ink/70 hover:text-ink">
                       다른 메시지 보내기
                     </button>
                   </motion.div>
@@ -170,7 +170,7 @@ export default function ContactPage() {
                       <button
                         type="submit"
                         disabled={formStatus === 'submitting'}
-                        className="inline-flex items-center gap-3 nav-serif !text-[12px] bg-ink text-paper px-10 py-4 hover:bg-green transition-colors duration-700 ease-calm disabled:opacity-50 disabled:cursor-not-allowed"
+                        className="inline-flex items-center gap-3 nav-label !text-[12px] bg-ink text-paper px-10 py-4 hover:bg-green transition-colors duration-700 ease-calm disabled:opacity-50 disabled:cursor-not-allowed"
                       >
                         {formStatus === 'submitting' ? (
                           <>

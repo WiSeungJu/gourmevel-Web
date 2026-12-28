@@ -60,7 +60,7 @@ export default function HomeClient({
   ];
 
   return (
-    <div className="bg-paper text-ink min-h-screen">
+    <div data-home className="bg-paper text-ink min-h-screen">
       <Header />
 
       <main className="pt-24 md:pt-28 pb-32 md:pb-40 [&>section:first-of-type]:pt-12 md:[&>section:first-of-type]:pt-16">

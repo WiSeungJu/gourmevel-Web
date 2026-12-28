@@ -52,7 +52,7 @@ export default function CategoryClient({
                       href={t.href}
                       scroll={false}
                       aria-current={t.active ? "page" : undefined}
-                      className={`nav-serif !text-[13px] u-line transition-colors duration-500 ${
+                      className={`nav-label !text-[13px] u-line transition-colors duration-500 ${
                         t.active ? "text-green" : "text-ink/60 hover:text-ink"
                       }`}
                     >
@@ -82,7 +82,7 @@ export default function CategoryClient({
               {shown < posts.length ? (
                 <button
                   onClick={() => setShown((n) => n + PAGE)}
-                  className="nav-serif !text-[12px] border border-ink/25 px-10 py-4 hover:bg-ink hover:text-paper hover:border-ink transition-colors duration-700 ease-calm"
+                  className="nav-label !text-[12px] border border-ink/25 px-10 py-4 hover:bg-ink hover:text-paper hover:border-ink transition-colors duration-700 ease-calm"
                 >
                   Load More
                 </button>

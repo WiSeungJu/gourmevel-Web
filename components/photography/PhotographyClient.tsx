@@ -132,7 +132,7 @@ export default function PhotographyClient({ photos = [] }: PhotographyClientProp
             </p>
             <Link
               href="/contact"
-              className="inline-block mt-10 nav-serif !text-[12px] border border-ink/25 px-9 py-4 hover:bg-ink hover:text-paper hover:border-ink transition-colors duration-700 ease-calm"
+              className="inline-block mt-10 nav-label !text-[12px] border border-ink/25 px-9 py-4 hover:bg-ink hover:text-paper hover:border-ink transition-colors duration-700 ease-calm"
             >
               촬영 문의하기
             </Link>
@@ -157,7 +157,7 @@ export default function PhotographyClient({ photos = [] }: PhotographyClientProp
               <span className="kicker text-ink/60 tabular-nums">
                 {pad2(activeIdx + 1)} / {pad2(items.length)}
               </span>
-              <button onClick={close} className="nav-serif !text-[13px] text-ink/70 hover:text-ink u-line">
+              <button onClick={close} className="nav-label !text-[13px] text-ink/70 hover:text-ink u-line">
                 Close
               </button>
             </div>
@@ -185,14 +185,14 @@ export default function PhotographyClient({ photos = [] }: PhotographyClientProp
             </div>
 
             <div className="px-6 md:px-10 pb-8 grid grid-cols-3 items-center">
-              <button onClick={() => step(-1)} className="justify-self-start nav-serif !text-[13px] text-ink/70 hover:text-ink u-line">
+              <button onClick={() => step(-1)} className="justify-self-start nav-label !text-[13px] text-ink/70 hover:text-ink u-line">
                 Prev
               </button>
               <div className="text-center">
                 {active.place && <p className="font-display text-lg">{active.place}</p>}
                 {active.caption && <p className="text-[13px] text-ink/60 mt-1">{active.caption}</p>}
               </div>
-              <button onClick={() => step(1)} className="justify-self-end nav-serif !text-[13px] text-ink/70 hover:text-ink u-line">
+              <button onClick={() => step(1)} className="justify-self-end nav-label !text-[13px] text-ink/70 hover:text-ink u-line">
                 Next
               </button>
             </div>

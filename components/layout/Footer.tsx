@@ -41,7 +41,7 @@ export default function Footer() {
         <div className="grid grid-cols-2 md:grid-cols-12 gap-x-6 gap-y-14">
           <div className="col-span-2 md:col-span-4">
             <span className="wordmark w-40 text-paper" aria-label="Gourmevel" />
-            <p className="nav-serif text-paper/80 mt-8">Taste the Extraordinary</p>
+            <p className="nav-label text-paper/80 mt-8">Taste the Extraordinary</p>
             <p className="text-[14px] text-paper/65 mt-3 leading-relaxed break-keep">
               평범한 일상 속 특별한 미식 경험을 찾는 당신을 위한 가이드.
             </p>
@@ -49,7 +49,7 @@ export default function Footer() {
 
           {COLS.map((col) => (
             <div key={col.title} className="md:col-span-2">
-              <p className="nav-serif !text-[12px] text-paper/60 mb-5">{col.title}</p>
+              <p className="nav-label !text-[12px] text-paper/60 mb-5">{col.title}</p>
               <ul className="space-y-2.5 text-[15px] text-paper/85">
                 {col.links.map((l) => (
                   <li key={l.label}>

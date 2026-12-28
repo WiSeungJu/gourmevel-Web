@@ -6,10 +6,11 @@
  */
 @theme {
   /* Fonts */
-  --font-display: var(--font-baskerville), var(--font-noto), serif;
+  /* One clean sans across the site (Pretendard covers Latin + Korean) */
+  --font-display: var(--font-pretendard), "Apple SD Gothic Neo", sans-serif;
   --font-bodoni: var(--font-bodoni-moda), serif; /* media kit only */
   --font-sans: var(--font-pretendard), "Apple SD Gothic Neo", sans-serif;
-  --font-serif: var(--font-noto), serif;
+  --font-serif: var(--font-pretendard), "Apple SD Gothic Neo", sans-serif;
 
   /* Palette */
   --color-paper: #F2F1ED;
@@ -64,10 +65,16 @@
     color: var(--color-paper);
   }
 
-  h1, h2, h3, h4, h5, h6 {
+  h1, h2, h3, h4, h5, h6, .font-display {
     font-family: var(--font-display);
-    font-weight: 400;
-    letter-spacing: -0.005em;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+  }
+
+  /* Card titles, lead copy: a touch heavier than body, lighter than headings */
+  .font-serif {
+    font-weight: 500;
+    letter-spacing: -0.015em;
   }
 
   :focus-visible {
@@ -94,13 +101,12 @@
     text-transform: uppercase;
   }
 
-  /* Serif nav / section label, as in print mastheads */
-  .nav-serif {
-    font-family: var(--font-cormorant), var(--font-noto), serif;
+  /* Nav / button label */
+  .nav-label {
+    font-family: var(--font-sans);
     font-size: 14px;
     font-weight: 500;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
+    letter-spacing: 0;
   }
 
   /* Quiet underline that grows from the left */

@@ -79,7 +79,7 @@ export default function Header() {
                   <Link
                     href={item.href}
                     aria-current={current(item.href)}
-                    className={`nav-serif u-line transition-colors duration-500 ${
+                    className={`nav-label u-line transition-colors duration-500 ${
                       current(item.href) ? "text-green" : "text-ink/80 hover:text-ink"
                     }`}
                   >
@@ -93,7 +93,7 @@ export default function Header() {
                             <Link
                               href={c.href}
                               aria-current={current(c.href)}
-                              className={`nav-serif !text-[13px] u-line whitespace-nowrap transition-colors duration-500 ${
+                              className={`nav-label !text-[13px] u-line whitespace-nowrap transition-colors duration-500 ${
                                 current(c.href) ? "text-green" : "text-ink/70 hover:text-ink"
                               }`}
                             >
@@ -125,7 +125,7 @@ export default function Header() {
             <Link
               href="/about"
               aria-current={current("/about")}
-              className={`hidden lg:inline nav-serif u-line transition-colors duration-500 ${
+              className={`hidden lg:inline nav-label u-line transition-colors duration-500 ${
                 current("/about") ? "text-green" : "text-ink/80 hover:text-ink"
               }`}
             >
@@ -135,14 +135,14 @@ export default function Header() {
               href="https://www.instagram.com/gourmevel/"
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden lg:inline nav-serif u-line text-ink/80 hover:text-ink transition-colors duration-500"
+              className="hidden lg:inline nav-label u-line text-ink/80 hover:text-ink transition-colors duration-500"
             >
               Instagram
             </a>
             <Link
               href="/contact"
               aria-current={current("/contact")}
-              className={`hidden lg:inline nav-serif u-line transition-colors duration-500 ${
+              className={`hidden lg:inline nav-label u-line transition-colors duration-500 ${
                 current("/contact") ? "text-green" : "text-ink/80 hover:text-ink"
               }`}
             >
@@ -202,7 +202,7 @@ export default function Header() {
                         href={item.href}
                         onClick={() => setIsMenuOpen(false)}
                         aria-current={current(item.href)}
-                        className={`nav-serif !text-[15px] ${current(item.href) ? "text-green" : "text-ink"}`}
+                        className={`nav-label !text-[15px] ${current(item.href) ? "text-green" : "text-ink"}`}
                       >
                         {item.label}
                       </Link>
@@ -214,7 +214,7 @@ export default function Header() {
                                 href={c.href}
                                 onClick={() => setIsMenuOpen(false)}
                                 aria-current={current(c.href)}
-                                className={`nav-serif !text-[12px] ${current(c.href) ? "text-green" : "text-ink/60"}`}
+                                className={`nav-label !text-[12px] ${current(c.href) ? "text-green" : "text-ink/60"}`}
                               >
                                 {c.label}
                               </Link>

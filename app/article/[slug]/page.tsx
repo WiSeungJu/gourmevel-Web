@@ -119,10 +119,10 @@ export default async function ArticlePage({ params }: PageProps) {
           <ArticleContent content={data.content || data.body} />
 
           <div className="mt-24 pt-10 border-t border-ink/10 text-center">
-            <p className="nav-serif text-ink/60 mb-8">Thanks for reading</p>
+            <p className="nav-label text-ink/60 mb-8">Thanks for reading</p>
             <Link
               href="/stories"
-              className="inline-block nav-serif !text-[12px] border border-ink/25 px-9 py-4 hover:bg-ink hover:text-paper hover:border-ink transition-colors duration-700 ease-calm"
+              className="inline-block nav-label !text-[12px] border border-ink/25 px-9 py-4 hover:bg-ink hover:text-paper hover:border-ink transition-colors duration-700 ease-calm"
             >
               Back to Stories
             </Link>

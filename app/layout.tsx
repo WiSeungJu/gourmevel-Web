@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Bodoni_Moda, Cormorant_Garamond, Libre_Baskerville, Noto_Serif_KR } from "next/font/google";
+import { Bodoni_Moda } from "next/font/google";
 import localFont from "next/font/local";
 import SmoothScroll from "@/components/ui/SmoothScroll";
 import RightClickGuard from "@/components/ui/RightClickGuard";
@@ -12,21 +12,7 @@ const bodoni = Bodoni_Moda({
   display: "swap",
 });
 
-// Editorial display serif (nav, headings)
-const baskerville = Libre_Baskerville({
-  variable: "--font-baskerville",
-  subsets: ["latin"],
-  weight: ["400", "700"],
-  display: "swap",
-});
 
-// Nav / small labels: fine serif caps
-const cormorant = Cormorant_Garamond({
-  variable: "--font-cormorant",
-  subsets: ["latin"],
-  weight: ["500", "600"],
-  display: "swap",
-});
 
 // Body / UI text (Korean + Latin)
 const pretendard = localFont({
@@ -36,12 +22,6 @@ const pretendard = localFont({
   display: "swap",
 });
 
-const notoSerifKR = Noto_Serif_KR({
-  variable: "--font-noto",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  display: "swap",
-});
 
 export const viewport = {
   themeColor: "#F2F1ED",
@@ -85,7 +65,8 @@ export default function RootLayout({
   return (
     <html
       lang="ko"
-      className={`${bodoni.variable} ${baskerville.variable} ${cormorant.variable} ${pretendard.variable} ${notoSerifKR.variable}`}
+      suppressHydrationWarning
+      className={`${bodoni.variable} ${pretendard.variable}`}
     >
       <body
         className="antialiased bg-paper text-ink overflow-x-hidden"
