@@ -3,6 +3,8 @@ import Link from "next/link";
 import { adminConfigured, isAdmin } from "@/lib/admin/auth";
 import { CUSTOM_EVENTS, loadDashboard, type Dashboard, type Row, type Section } from "@/lib/admin/dashboard";
 import LoginForm from "./LoginForm";
+import { Card, Empty, Missing, n, pct } from "./ui";
+import { TrendSections, Summary } from "./Trends";
 import { logout } from "./actions";
 
 export const dynamic = "force-dynamic";
@@ -11,8 +13,6 @@ export const metadata: Metadata = { title: "Admin | Gourmevel", robots: { index:
 const PERIODS = [7, 28, 90];
 const LANG_LABEL: Record<string, string> = { ko: "한국어", en: "English", ja: "日本語", zh: "中文" };
 
-const n = (v: number) => Math.round(v).toLocaleString("ko-KR");
-const pct = (v: number) => `${(v * 100).toFixed(1)}%`;
 const mins = (sec: number) => (sec >= 60 ? `${Math.floor(sec / 60)}분 ${Math.round(sec % 60)}초` : `${Math.round(sec)}초`);
 
 export default async function AdminPage({ searchParams }: { searchParams: Promise<{ d?: string }> }) {
@@ -47,6 +47,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
       <main className="max-w-[1280px] mx-auto px-5 md:px-8 py-8 md:py-10 space-y-6">
         {!data.cfg.ga && <Setup data={data} />}
         <Overview data={data} />
+        <Summary data={data} />
         <div className="grid lg:grid-cols-3 gap-6">
           <Card title="일별 방문자" className="lg:col-span-2">
             <Daily s={data.daily} />
@@ -88,6 +89,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
             </Card>
           </div>
         </div>
+        <TrendSections data={data} />
         <Card title="번역 현황">
           <Translations data={data} />
         </Card>
@@ -98,25 +100,6 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
 
 /* ---------- 틀 ---------- */
 
-function Card({ title, note, className = "", children }: { title: string; note?: string; className?: string; children: React.ReactNode }) {
-  return (
-    <section className={`bg-white/70 border border-ink/10 rounded-xl p-5 md:p-6 ${className}`}>
-      <div className="flex items-baseline justify-between gap-3 mb-4">
-        <h2 className="text-[15px] font-medium">{title}</h2>
-        {note && <p className="text-[12px] text-ink/45">{note}</p>}
-      </div>
-      {children}
-    </section>
-  );
-}
-
-function Missing<T>({ s, children }: { s: Section<T> | null; children: (d: T) => React.ReactNode }) {
-  if (!s) return <p className="text-[13px] text-ink/40">구글 연결 후 표시됩니다</p>;
-  if (!s.ok) return <p className="text-[13px] text-red-700 break-words">불러오지 못했어요: {s.error}</p>;
-  return <>{children(s.data)}</>;
-}
-
-const Empty = () => <p className="text-[13px] text-ink/40">아직 데이터가 없어요</p>;
 
 /* ---------- 섹션 ---------- */
 
