@@ -119,7 +119,7 @@ export default function ReviewsClient({
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.5, ease: EASE }}
-                  className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-14"
+                  className="grid grid-cols-2 lg:grid-cols-3 gap-x-3 gap-y-10 md:gap-x-8 md:gap-y-14"
                 >
                   {posts.map((post, i) => (
                     <NaverCard key={post.id} post={post} delay={(i % 3) * 0.08} showExcerpt />

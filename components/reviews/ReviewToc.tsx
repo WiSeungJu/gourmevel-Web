@@ -216,44 +216,51 @@ export function ReviewTocSheet({ items }: { items: TocItem[] }) {
   if (!items.length || !mounted) return null;
   return createPortal(
     <>
+      {/* 오른쪽 아래 작은 버튼 */}
       <button
         type="button"
         onClick={() => setOpen(true)}
         aria-haspopup="dialog"
         aria-expanded={open}
-        className={`fixed z-30 left-1/2 bottom-[calc(16px+env(safe-area-inset-bottom))] -translate-x-1/2 flex items-center gap-3 max-w-[calc(100vw-48px)] pl-4 pr-5 h-11 rounded-full bg-ink/90 text-paper backdrop-blur-sm shadow-[0_6px_24px_rgba(0,0,0,0.18)] transition-[opacity,transform] duration-500 ease-calm ${
-          shown && !open ? "opacity-100 translate-y-0" : "opacity-0 translate-y-3 pointer-events-none"
+        aria-label={current ? `목차 열기 (지금: ${current.label})` : "목차 열기"}
+        className={`fixed z-30 right-5 bottom-[calc(20px+env(safe-area-inset-bottom))] flex items-center gap-2 h-10 pl-3.5 pr-4 rounded-full bg-paper/95 text-ink border border-ink/15 backdrop-blur-sm shadow-[0_4px_18px_rgba(0,0,0,0.10)] transition-[opacity,transform] duration-500 ease-calm ${
+          shown && !open ? "opacity-100 translate-y-0" : "opacity-0 translate-y-2 pointer-events-none"
         }`}
       >
-        <span aria-hidden className="flex flex-col gap-[3px] w-3.5 shrink-0">
+        <span aria-hidden className="flex flex-col gap-[3px] w-3 shrink-0">
           <span className="h-px bg-current" />
           <span className="h-px bg-current" />
-          <span className="h-px bg-current w-2.5" />
+          <span className="h-px bg-current w-2" />
         </span>
-        <span className="text-[13px] font-medium shrink-0">목차</span>
-        {current && <span className="text-[13px] text-paper/60 truncate min-w-0">{current.label}</span>}
+        <span className="text-[12px] font-medium">목차</span>
       </button>
 
+      {/* 가운데 뜨는 작은 팝업 */}
       <div
-        className={`fixed inset-0 z-50 transition-opacity duration-500 ease-calm ${open ? "opacity-100" : "opacity-0 pointer-events-none"}`}
+        className={`fixed inset-0 z-50 flex items-center justify-center px-6 transition-opacity duration-300 ease-calm ${
+          open ? "opacity-100" : "opacity-0 pointer-events-none"
+        }`}
         aria-hidden={!open}
       >
-        <button type="button" aria-label="목차 닫기" onClick={() => setOpen(false)} className="absolute inset-0 bg-ink/35" tabIndex={-1} />
+        <button type="button" aria-label="목차 닫기" onClick={() => setOpen(false)} className="absolute inset-0 bg-ink/40" tabIndex={-1} />
         <div
           role="dialog"
           aria-modal="true"
           aria-label="목차"
-          className={`absolute inset-x-0 bottom-0 bg-paper rounded-t-2xl pb-[env(safe-area-inset-bottom)] transition-transform duration-500 ease-soft ${
-            open ? "translate-y-0" : "translate-y-full"
+          className={`relative w-full max-w-[360px] bg-paper rounded-2xl shadow-[0_20px_60px_rgba(0,0,0,0.25)] transition-[transform,opacity] duration-300 ease-soft ${
+            open ? "scale-100 translate-y-0" : "scale-[0.96] translate-y-2"
           }`}
         >
-          <div className="flex items-center justify-between px-6 pt-5 pb-3">
+          <div className="flex items-center justify-between pl-6 pr-3 pt-4 pb-2 border-b border-ink/10">
             <p className="kicker text-ink/45">Contents</p>
-            <button type="button" onClick={() => setOpen(false)} className="-mr-2 p-2 text-ink/60 text-[13px]">
-              닫기
+            <button type="button" onClick={() => setOpen(false)} aria-label="닫기" className="p-3 text-ink/55">
+              <span aria-hidden className="relative block w-3.5 h-3.5">
+                <span className="absolute left-0 top-1/2 w-full h-px bg-current rotate-45" />
+                <span className="absolute left-0 top-1/2 w-full h-px bg-current -rotate-45" />
+              </span>
             </button>
           </div>
-          <ol data-toc-sheet data-lenis-prevent className="relative max-h-[65vh] overflow-y-auto px-6 pb-8">
+          <ol data-toc-sheet data-lenis-prevent className="relative max-h-[60vh] overflow-y-auto px-6 py-5">
             <TocList items={items} active={active} onPick={pick} big />
           </ol>
         </div>

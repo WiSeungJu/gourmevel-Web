@@ -69,7 +69,7 @@ export default function CategoryClient({
             </p>
 
             {visible.length > 0 ? (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-14">
+              <div className="grid grid-cols-2 lg:grid-cols-3 gap-x-3 gap-y-10 md:gap-x-8 md:gap-y-14">
                 {visible.map((post, i) => (
                   <NaverCard key={post.id} post={post} delay={(i % 3) * 0.08} showExcerpt />
                 ))}
