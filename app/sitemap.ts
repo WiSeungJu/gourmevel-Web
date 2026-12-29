@@ -17,9 +17,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/gourmet/fine-dining',
     '/gourmet/restaurant',
     '/wine',
-    '/stories',
     '/reviews',
-    '/photography',
     '/contact',
   ].map((route) => ({
     url: `${baseUrl}${route}`,

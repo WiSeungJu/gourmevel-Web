@@ -20,12 +20,6 @@ interface InstaPost {
   postedAt?: string;
 }
 
-interface Photo {
-  _id: string;
-  place?: string;
-  image?: any;
-}
-
 interface HomeClientProps {
   recentArticle?: Article | null;
   topArticles?: Article[];
@@ -33,7 +27,6 @@ interface HomeClientProps {
   instaPosts?: InstaPost[];
   monthly?: { label: string; year: string; posts: NaverPost[] } | null;
   covers?: Record<string, string | undefined>;
-  photos?: Photo[];
 }
 
 const FULL_MONTH: Record<string, string> = {
@@ -73,7 +66,7 @@ export default function HomeClient({
         {stories.length > 0 && (
           <section className="px-6 md:px-10 pt-20 md:pt-36">
             <div className="max-w-screen-xl mx-auto">
-              <SectionTitle kicker="Contents" title="Latest Stories" href="/stories" hrefLabel="View all" />
+              <SectionTitle kicker="Contents" title="Latest" href="/reviews" hrefLabel="View all" />
               <NumberedStories articles={stories} />
             </div>
           </section>

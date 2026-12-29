@@ -16,9 +16,10 @@ const MENU: MenuItem[] = [
     children: GOURMET.subs.map((s) => ({ label: s.label, href: subHref(GOURMET, s) })),
   },
   { label: "Wine", href: "/wine" },
-  { label: "Stories", href: "/stories" },
-  { label: "Photography", href: "/photography" },
 ];
+
+/** 데스크톱: 하위 카테고리를 드롭다운 없이 한 줄로 펼친다 (모바일 서랍은 MENU 그대로) */
+const TOP_MENU = MENU.flatMap((m) => m.children ?? [m]);
 
 /** overlay: 글 첫 화면처럼 사진 위에 얹힐 때. 사진 구간에서는 투명 배경 + 밝은 글씨 */
 export default function Header({ overlay = false }: { overlay?: boolean }) {
@@ -80,37 +81,18 @@ export default function Header({ overlay = false }: { overlay?: boolean }) {
                 <span className="h-px bg-current w-[15px]" />
               </span>
             </button>
-            <ul className="hidden lg:flex items-center gap-9">
-              {MENU.map((item) => (
-                <li key={item.href} className="group/menu relative">
+            <ul className="hidden lg:flex items-center gap-7 xl:gap-9">
+              {TOP_MENU.map((item) => (
+                <li key={item.href}>
                   <Link
                     href={item.href}
                     aria-current={current(item.href)}
-                    className={`nav-label u-line transition-colors duration-500 ${
+                    className={`nav-label u-line whitespace-nowrap transition-colors duration-500 ${
                       current(item.href) ? "text-green" : "text-ink/80 hover:text-ink"
                     }`}
                   >
                     {item.label}
                   </Link>
-                  {item.children && (
-                    <div className="absolute left-1/2 -translate-x-1/2 top-full pt-5 invisible opacity-0 translate-y-1 group-hover/menu:visible group-hover/menu:opacity-100 group-hover/menu:translate-y-0 group-focus-within/menu:visible group-focus-within/menu:opacity-100 transition-[opacity,transform,visibility] duration-500 ease-calm">
-                      <ul className="bg-paper border border-ink/10 px-8 py-6 space-y-4 min-w-[190px] text-center">
-                        {item.children.map((c) => (
-                          <li key={c.href}>
-                            <Link
-                              href={c.href}
-                              aria-current={current(c.href)}
-                              className={`nav-label !text-[13px] u-line whitespace-nowrap transition-colors duration-500 ${
-                                current(c.href) ? "text-green" : "text-ink/70 hover:text-ink"
-                              }`}
-                            >
-                              {c.label}
-                            </Link>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  )}
                 </li>
               ))}
             </ul>

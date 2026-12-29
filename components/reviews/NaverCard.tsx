@@ -9,11 +9,9 @@ import { FadeIn, ImagePlaceholder, fmtDate } from "@/components/ui/editorial";
 export default function NaverCard({
   post,
   delay = 0,
-  showExcerpt = false,
 }: {
   post: NaverPost;
   delay?: number;
-  showExcerpt?: boolean;
 }) {
   const [failed, setFailed] = useState(false);
   return (
@@ -41,9 +39,6 @@ export default function NaverCard({
           <h3 className="font-serif font-medium text-[14.5px] md:text-[19px] leading-[1.5] md:leading-[1.55] mt-2 md:mt-3 line-clamp-2 break-keep transition-colors duration-500 group-hover:text-green">
             {post.title}
           </h3>
-          {showExcerpt && post.excerpt && (
-            <p className="hidden md:block text-[15px] text-ink/60 mt-2 leading-[1.8] line-clamp-2 break-keep">{post.excerpt}</p>
-          )}
         </div>
       </Link>
     </FadeIn>

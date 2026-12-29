@@ -14,7 +14,6 @@ export default async function Home() {
   let topArticles = [];
   let allArticles = [];
   let instaPosts = [];
-  let photos = [];
 
   if (projectId) {
     try {
@@ -75,17 +74,6 @@ export default async function Home() {
       }`;
       instaPosts = await client.fetch(instaQuery);
 
-      // 5. Photography (최신/대표 8개)
-      const photosQuery = `*[_type == "photo"] | order(isFeatured desc, publishedAt desc)[0...8] {
-        _id,
-        place,
-        caption,
-        category,
-        orientation,
-        image
-      }`;
-      photos = await client.fetch(photosQuery);
-
     } catch (error) {
       console.warn("Failed to fetch data from Sanity:", error);
     }
@@ -114,7 +102,6 @@ export default async function Home() {
       instaPosts={instaPosts}
       monthly={monthly}
       covers={covers}
-      photos={photos}
     />
     </>
   );

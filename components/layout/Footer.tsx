@@ -29,8 +29,6 @@ const COLS = [
     links: [
       { label: "Gourmet", href: "/gourmet" },
       { label: "Wine", href: "/wine" },
-      { label: "Stories", href: "/stories" },
-      { label: "Photography", href: "/photography" },
       { label: "About", href: "/about" },
     ],
   },
