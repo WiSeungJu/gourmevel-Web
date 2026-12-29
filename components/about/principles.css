@@ -1,0 +1,58 @@
+/* 세 원칙 — 화면에 고정된 채 한 번 스크롤에 한 단계씩. 동작은 Principles.tsx */
+.principles { position: relative; height: 150svh; margin-block: 0 64px; }
+.principles-stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: 560px;
+  overflow: hidden;
+  padding: 88px 24px 28px;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+.principles-head { text-align: center; }
+.principles-dots { width: calc(100% + 48px); margin-inline: -24px; height: 100%; display: block; min-height: 0; }
+.principles-texts { display: grid; text-align: center; max-width: 440px; margin-inline: auto; padding-bottom: 36px; }
+.principles-text {
+  grid-area: 1 / 1;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(28px);
+  transition: opacity .35s var(--ease-calm), transform .45s var(--ease-calm), visibility 0s .45s;
+}
+.principles-text[data-past] { transform: translateY(-28px); }
+.principles-text[data-on] {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity .7s var(--ease-soft) .4s, transform .9s var(--ease-soft) .4s, visibility 0s .4s;
+}
+.principles-nav { position: absolute; left: 0; right: 0; bottom: 14px; display: flex; justify-content: center; }
+.principles-dot { padding: 10px 6px; cursor: pointer; }
+.principles-dot::before {
+  content: "";
+  display: block;
+  width: 6px;
+  height: 6px;
+  border-radius: 99px;
+  background: var(--color-ink);
+  opacity: .2;
+  transition: width .6s var(--ease-soft), opacity .4s, background-color .4s;
+}
+.principles-dot[aria-current]::before { width: 24px; opacity: 1; background: var(--color-green); }
+
+@media (min-width: 900px) {
+  .principles { margin-block: 0 96px; }
+  .principles-stage {
+    padding: 112px 40px 56px;
+    grid-template-rows: auto minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    column-gap: 40px;
+    max-width: 1360px;
+    margin-inline: auto;
+  }
+  .principles-head { grid-column: 1 / -1; }
+  .principles-dots { width: 100%; margin: 0; }
+  .principles-texts { align-items: center; text-align: left; margin: 0; padding: 0 0 48px; max-width: 420px; }
+  .principles-nav { bottom: 28px; }
+}
