@@ -5,26 +5,28 @@
 import "server-only";
 import { randomUUID } from "crypto";
 import { del, get, list, put } from "@vercel/blob";
+import { RESTAURANT_TYPES, type Block, type DraftPhoto, type Kind } from "./template";
 
 export const blobConfigured = () => !!(process.env.BLOB_READ_WRITE_TOKEN || process.env.BLOB_STORE_ID);
 
-export const CATEGORIES = [
-  { value: "fine-dining", label: "파인다이닝" },
-  { value: "omakase", label: "오마카세" },
-  { value: "restaurant", label: "레스토랑" },
-  { value: "wine", label: "와인" },
-  { value: "etc", label: "기타" },
-];
+export const CATEGORIES = [...RESTAURANT_TYPES, { value: "wine", label: "와인" }];
 export const categoryLabel = (v: string) => CATEGORIES.find((c) => c.value === v)?.label ?? v;
 
 export type DraftInput = {
+  kind: Kind;
   title: string;
   location: string;
   visitedAt: string;
   category: string;
+  /** 정보 칸 (원어 상호, 주소, 빈티지 …) */
+  info: Record<string, string>;
+  /** 템플릿 순서대로의 칸. 맛 리뷰 접시는 key "dish" */
+  blocks: Block[];
+  /** blocks 를 블로그 순서로 이어 붙인 글 (복사용) */
   text: string;
   note: string;
-  photos: { path: string; caption: string }[];
+  /** 모든 사진, 글 순서대로 (내려받기·삭제용) */
+  photos: DraftPhoto[];
 };
 
 export type Draft = DraftInput & {
@@ -46,10 +48,12 @@ export async function savePhoto(file: Blob, contentType: string) {
 }
 
 export async function createDraft(input: DraftInput, contributor: string) {
+  const ok = (p: DraftPhoto) => typeof p?.path === "string" && p.path.startsWith(PHOTO_PREFIX);
   const draft: Draft = {
     ...input,
     title: input.title.trim(),
-    photos: input.photos.filter((p) => p.path.startsWith(PHOTO_PREFIX)),
+    photos: input.photos.filter(ok),
+    blocks: (input.blocks ?? []).map((b) => ({ ...b, photos: b.photos.filter(ok) })),
     id: randomUUID(),
     contributor,
     createdAt: new Date().toISOString(),

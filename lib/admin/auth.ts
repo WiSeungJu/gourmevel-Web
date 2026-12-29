@@ -43,7 +43,7 @@ export async function isAdmin() {
 
 export const SESSION_MAX_AGE = MAX_AGE;
 
-// ---------- 기고자(우석이 형님 등): 초안 제출 화면만 들어갈 수 있다 ----------
+// ---------- 기고자(우석님 등): 초안 제출 화면만 들어갈 수 있다 ----------
 //   CONTRIBUTOR_PASSWORD : 기고자 비밀번호 (12자 이상, 대표님 비밀번호와 달라야 함)
 //   CONTRIBUTOR_NAME     : 초안에 남을 이름 (기본 "우석")
 export const CONTRIB_COOKIE = "gv_contrib";

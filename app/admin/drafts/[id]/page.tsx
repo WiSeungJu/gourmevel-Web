@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { whoami } from "@/lib/admin/auth";
 import { categoryLabel, getDraft } from "@/lib/admin/drafts";
+import { TEMPLATES } from "@/lib/admin/template";
 import AdminNav from "../../AdminNav";
 import { CopyButton, StatusControls } from "./Controls";
 
@@ -19,18 +20,12 @@ export default async function DraftPage({ params }: { params: Promise<{ id: stri
   const d = await getDraft(id);
   if (!d) notFound();
 
-  const base = d.title.replace(/[\\/:*?"<>|\s]+/g, "_").slice(0, 40) || "photo";
-  // 블로그 쓸 때 붙여넣기 좋게: 본문 → 사진 순서대로 사진 설명
-  const all = [
-    `${d.title}${d.location ? ` (${d.location})` : ""}`,
-    d.visitedAt ? `방문일: ${d.visitedAt}` : "",
-    "",
-    d.text.trim(),
-    "",
-    ...d.photos.map((p, i) => (p.caption.trim() ? `[사진 ${i + 1}] ${p.caption.trim()}` : "")).filter(Boolean),
-  ]
-    .filter((l, i, a) => !(l === "" && a[i - 1] === ""))
-    .join("\n");
+  const tpl = TEMPLATES[d.kind ?? "restaurant"];
+  const info = tpl.info.filter((f) => d.info?.[f.key]).map((f) => [f.label, d.info[f.key]] as const);
+  const base0 = d.title.replace(/[\\/:*?"<>|\s]+/g, "_").slice(0, 40) || "photo";
+  const base = base0;
+  // 내려받을 때 파일 이름: 제목_01.jpg … (글 순서)
+  const names = new Map(d.photos.map((p, i) => [p.path, `${base}_${String(i + 1).padStart(2, "0")}.${p.path.split(".").pop()}`]));
 
   return (
     <div className="min-h-screen bg-paper text-ink">
@@ -65,41 +60,79 @@ export default async function DraftPage({ params }: { params: Promise<{ id: stri
           <div className="flex items-center justify-between gap-3 mb-3">
             <h2 className="text-[15px] font-medium">본문</h2>
             <div className="flex gap-2">
-              <CopyButton text={d.text} label="본문 복사" />
-              <CopyButton text={all} label="전체 복사" />
+              <CopyButton text={d.text} label="전체 복사" />
             </div>
           </div>
-          <div className="bg-white/70 border border-ink/10 rounded-xl p-6 text-[15px] leading-[1.9] whitespace-pre-wrap break-keep">
-            {d.text.trim() || <span className="text-ink/40">본문 없음</span>}
-          </div>
+          {d.blocks?.length ? (
+            <article className="bg-white/70 border border-ink/10 rounded-2xl px-6 md:px-12 py-10 max-w-[860px]">
+              {info.length > 0 && (
+                <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-1.5 text-[14px] pb-8 mb-8 border-b border-ink/10">
+                  {info.map(([k, v]) => (
+                    <div key={k} className="contents">
+                      <dt className="text-ink/45">{k}</dt>
+                      <dd>{v}</dd>
+                    </div>
+                  ))}
+                </dl>
+              )}
+              {d.blocks.map((blk, i) => {
+                const empty = !blk.text.trim() && !blk.photos.length && !(blk.key === "dish" && blk.title);
+                if (empty) return null;
+                const firstDish = blk.key === "dish" && d.blocks[i - 1]?.key !== "dish";
+                return (
+                  <div key={i} className={blk.key === "dish" ? "mt-8" : "mt-12 first:mt-0"}>
+                    {firstDish && <h3 className="text-[20px] font-medium mb-6">맛 리뷰</h3>}
+                    {blk.key !== "dish" && blk.key !== "intro" && <h3 className="text-[20px] font-medium mb-4">{blk.title}</h3>}
+                    {blk.photos.length > 0 && (
+                      <div className={`grid gap-2.5 mb-3 ${blk.photos.length > 1 ? "grid-cols-2 md:grid-cols-3" : "max-w-[560px]"}`}>
+                        {blk.photos.map((p) => (
+                          <Photo key={p.path} path={p.path} name={names.get(p.path)!} />
+                        ))}
+                      </div>
+                    )}
+                    {blk.key === "dish" && (blk.title || blk.tag) && (
+                      <p className="text-[16px] font-medium">
+                        {blk.tag && <span className="mr-2 align-middle inline-block px-2 py-0.5 rounded-full border border-ink/15 text-[11px] font-normal text-ink/55">{blk.tag}</span>}
+                        {blk.title}
+                      </p>
+                    )}
+                    {blk.text.trim() && <p className="text-[15.5px] leading-[1.9] whitespace-pre-wrap break-keep mt-1">{blk.text}</p>}
+                  </div>
+                );
+              })}
+            </article>
+          ) : (
+            <div className="bg-white/70 border border-ink/10 rounded-xl p-6 text-[15px] leading-[1.9] whitespace-pre-wrap break-keep">
+              {d.text.trim() || <span className="text-ink/40">본문 없음</span>}
+            </div>
+          )}
         </section>
 
-        <section>
-          <h2 className="text-[15px] font-medium mb-3">사진 {d.photos.length}장</h2>
-          <ol className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {d.photos.map((p, i) => {
-              const name = `${base}_${String(i + 1).padStart(2, "0")}.${p.path.split(".").pop()}`;
-              return (
-                <li key={p.path} className="bg-white/70 border border-ink/10 rounded-xl overflow-hidden">
-                  <a href={photoUrl(p.path)} target="_blank">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={photoUrl(p.path)} alt="" loading="lazy" className="w-full aspect-[4/3] object-cover bg-ink/5" />
-                  </a>
-                  <div className="p-3.5">
-                    <div className="flex items-center justify-between text-[12px] text-ink/50">
-                      <span>{i === 0 ? "1 · 대표" : i + 1}</span>
-                      <a href={photoUrl(p.path, name)} className="hover:text-ink u-line">
-                        내려받기
-                      </a>
-                    </div>
-                    {p.caption.trim() && <p className="text-[14px] mt-2 whitespace-pre-wrap leading-relaxed">{p.caption}</p>}
-                  </div>
-                </li>
-              );
-            })}
-          </ol>
-        </section>
+        {!d.blocks?.length && d.photos.length > 0 && (
+          <section className="grid grid-cols-2 md:grid-cols-4 gap-3">
+            {d.photos.map((p) => (
+              <Photo key={p.path} path={p.path} name={names.get(p.path)!} />
+            ))}
+          </section>
+        )}
       </main>
     </div>
+  );
+}
+
+function Photo({ path, name }: { path: string; name: string }) {
+  return (
+    <figure className="group relative rounded-lg overflow-hidden bg-ink/5">
+      <a href={photoUrl(path)} target="_blank">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={photoUrl(path)} alt="" loading="lazy" className="w-full aspect-[4/3] object-cover" />
+      </a>
+      <a
+        href={photoUrl(path, name)}
+        className="absolute right-2 bottom-2 px-2.5 py-1 rounded-full bg-paper/90 text-[11px] shadow opacity-0 group-hover:opacity-100 transition-opacity"
+      >
+        내려받기
+      </a>
+    </figure>
   );
 }

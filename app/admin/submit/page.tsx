@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { contributorName, whoami } from "@/lib/admin/auth";
-import { CATEGORIES, blobConfigured, categoryLabel, listDrafts, type Draft } from "@/lib/admin/drafts";
+import { blobConfigured, categoryLabel, listDrafts, type Draft } from "@/lib/admin/drafts";
 import AdminNav from "../AdminNav";
 import SubmitForm from "./SubmitForm";
 
@@ -11,7 +11,7 @@ export const metadata: Metadata = { title: "초안 | Gourmevel", robots: { index
 
 const STATUS = { new: "검토 중", done: "완료" } as const;
 
-export default async function DraftsTab() {
+export default async function DraftsTab({ searchParams }: { searchParams: Promise<{ v?: string }> }) {
   const who = await whoami();
   if (!who) redirect("/admin");
   const admin = who === "admin";
@@ -19,44 +19,48 @@ export default async function DraftsTab() {
   const drafts = await listDrafts(admin ? undefined : name).catch(() => [] as Draft[]);
   const waiting = drafts.filter((d) => d.status === "new");
 
-  const form = blobConfigured() ? (
-    <div className="max-w-[880px]">
-      <SubmitForm categories={CATEGORIES} />
-    </div>
-  ) : (
-    <p className="mt-6 max-w-[880px] border border-amber-300 bg-amber-50 rounded-xl p-5 text-[14px]">
-      사진 저장소 미연결
-    </p>
-  );
+  // 대표: 받은 초안이 기본 · 우석님: 새 초안이 기본
+  const { v } = await searchParams;
+  const views = admin
+    ? ([
+        { key: "list", label: "받은 초안", count: drafts.length },
+        { key: "new", label: "새 초안" },
+      ] as const)
+    : ([
+        { key: "new", label: "새 초안" },
+        { key: "list", label: "보낸 초안", count: drafts.length },
+      ] as const);
+  const view = views.some((x) => x.key === v) ? v : views[0].key;
 
   return (
     <div className="min-h-screen bg-paper text-ink">
       <AdminNav who={who} active="drafts" waiting={admin ? waiting.length : 0} />
 
       <main className="max-w-[1280px] mx-auto px-5 md:px-8 py-8 md:py-10">
-        {admin ? (
-          <>
-            <div className="flex flex-wrap items-center justify-between gap-3 min-h-[42px]">
-              <h1 className="font-display text-[26px] md:text-[30px]">초안</h1>
-            </div>
-            <DraftList drafts={drafts} admin />
-            <details className="mt-14 group">
-              <summary className="cursor-pointer text-[14px] text-ink/60 hover:text-ink list-none">
-                <span className="group-open:hidden">＋ 새 초안 작성</span>
-                <span className="hidden group-open:inline">－ 닫기</span>
-              </summary>
-              {form}
-            </details>
-          </>
+        <div className="flex flex-wrap items-center justify-between gap-3 min-h-[42px]">
+          <h1 className="font-display text-[26px] md:text-[30px]">{admin ? "초안" : "초안 보내기"}</h1>
+          <div className="flex items-center gap-1 text-[13px] bg-white/70 border border-ink/10 rounded-full p-1">
+            {views.map((x) => (
+              <Link
+                key={x.key}
+                href={`/admin/submit?v=${x.key}`}
+                className={`px-4 py-1.5 rounded-full ${view === x.key ? "bg-ink text-paper" : "text-ink/60 hover:text-ink"}`}
+              >
+                {x.label}
+                {"count" in x && x.count > 0 && <span className="ml-1.5 tabular-nums opacity-60">{x.count}</span>}
+              </Link>
+            ))}
+          </div>
+        </div>
+
+        {view === "new" ? (
+          blobConfigured() ? (
+            <SubmitForm />
+          ) : (
+            <p className="mt-8 border border-amber-300 bg-amber-50 rounded-xl p-5 text-[14px]">사진 저장소 미연결</p>
+          )
         ) : (
-          <>
-            <div className="flex flex-wrap items-center justify-between gap-3 min-h-[42px]">
-              <h1 className="font-display text-[26px] md:text-[30px]">초안 보내기</h1>
-            </div>
-            {form}
-            <h2 className="text-[15px] font-medium mt-16">보낸 초안</h2>
-            <DraftList drafts={drafts} />
-          </>
+          <DraftList drafts={drafts} admin={admin} />
         )}
       </main>
     </div>
@@ -64,9 +68,12 @@ export default async function DraftsTab() {
 }
 
 function DraftList({ drafts, admin = false }: { drafts: Draft[]; admin?: boolean }) {
-  if (!drafts.length) return <p className="mt-6 text-[14px] text-ink/40">초안 없음</p>;
+  if (!drafts.length)
+    return (
+      <div className="mt-8 rounded-2xl border border-dashed border-ink/15 py-24 text-center text-[14px] text-ink/40">초안 없음</div>
+    );
   return (
-    <ul className="mt-6 grid sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+    <ul className="mt-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
       {drafts.map((d) => {
         const cover = d.photos[0]?.path;
         const inner = (
