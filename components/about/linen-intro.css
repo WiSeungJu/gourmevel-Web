@@ -5,7 +5,7 @@
   display: grid;
   place-items: center;
   overflow: hidden;
-  padding: 96px 24px 56px;
+  padding: 96px 24px 108px;
   background: #eeece6;
 }
 .linen-cloth { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -42,6 +42,20 @@
   .linen-title { font-size: clamp(52px, 5.5vw, 92px); margin-top: 26px; }
   .linen-title > span:last-child { min-height: 1.25em; }
 }
+
+/* 다음 화면으로 이어지는 실 */
+.linen-tail {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  z-index: 1;
+  width: 20px;
+  height: 88px;
+  transform: translateX(-50%);
+  pointer-events: none;
+  filter: drop-shadow(0 1px .6px rgba(34, 32, 22, .45)) drop-shadow(1px 2px 2px rgba(50, 45, 32, .18));
+}
+@media (min-width: 768px) { .linen-tail { height: 112px; } }
 
 /* 소개글: 천에 인쇄된 글씨 */
 .linen-kicker, .linen-ko, .linen-en { mix-blend-mode: multiply; }

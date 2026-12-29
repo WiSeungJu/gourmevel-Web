@@ -2,7 +2,6 @@
 export type Point = { x: number; y: number };
 
 const BEAT = 1 / 20; // 바늘이 내려오는 가장 짧은 간격(초)
-const WAIT = 0.6; // 화면이 뜬 뒤 시작하기까지(초)
 
 /** 땀마다 박히는 시각. 처음은 한 땀씩, 점점 빨라졌다가 끝에서 다시 느려진다 */
 function schedule(points: Point[], scale: number) {
@@ -21,12 +20,18 @@ function schedule(points: Point[], scale: number) {
   return at;
 }
 
-export function runSewing(o: { points: Point[]; scale: number; onStitch: (i: number) => void }) {
+export function runSewing(o: {
+  points: Point[];
+  scale: number;
+  wait: number; // 시작하기까지(초)
+  onStitch: (i: number) => void;
+  onEnd?: () => void;
+}) {
   const at = schedule(o.points, o.scale);
   const n = at.length;
   let frame = 0;
   let prev = 0;
-  let clock = -WAIT;
+  let clock = -o.wait;
   let beat = -1;
   let i = 0;
   const loop = (now: number) => {
@@ -38,6 +43,7 @@ export function runSewing(o: { points: Point[]; scale: number; onStitch: (i: num
       while (i < n && at[i] <= clock) o.onStitch(i++);
     }
     if (i < n) frame = requestAnimationFrame(loop);
+    else o.onEnd?.();
   };
   frame = requestAnimationFrame(loop);
   return () => cancelAnimationFrame(frame);

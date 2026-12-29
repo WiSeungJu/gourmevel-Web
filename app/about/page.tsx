@@ -46,7 +46,7 @@ export default function AboutPage() {
           <div className="max-w-screen-lg mx-auto grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-16 items-start">
             <FadeIn className="md:col-span-5">
               <div className="relative aspect-[4/5] overflow-hidden bg-ink/[0.05]">
-                <Image src="/profile-about.jpg" alt="Seungju Wi, Director of Gourmevel" fill sizes="(max-width: 768px) 100vw, 40vw" className="object-cover" />
+                <Image src="/seungju-wi.jpg" alt="Seungju Wi, Director of Gourmevel" fill sizes="(max-width: 768px) 100vw, 40vw" className="object-cover" />
               </div>
             </FadeIn>
 
