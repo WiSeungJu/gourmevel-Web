@@ -614,7 +614,7 @@ export default async function ReviewArticle({ id, lang }: { id: string; lang: An
 function LangSwitch({ id, lang, langs, note }: { id: string; lang: AnyLocale; langs: AnyLocale[]; note: string }) {
   const all: AnyLocale[] = ["ko", ...langs];
   return (
-    <div className="mb-12 md:mb-14 text-center">
+    <div className="mt-8 md:mt-0 mb-12 md:mb-14 text-center">
       <nav aria-label="Language" className="inline-flex flex-wrap justify-center gap-1 text-[12.5px]">
         {all.map((l) => (
           <Link
