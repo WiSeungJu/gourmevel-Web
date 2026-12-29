@@ -85,7 +85,7 @@ export default function HomeClient({
                 hrefLabel="All posts"
               />
               {/* 폰: 옆으로 넘겨 보는 한 줄 / 데스크톱: 3열 */}
-              <div className="-mx-6 px-6 flex gap-4 overflow-x-auto snap-x snap-mandatory scroll-px-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:px-0 md:grid md:grid-cols-3 md:gap-x-8 md:gap-y-14 md:overflow-visible">
+              <div className="-mx-6 px-6 flex gap-4 overflow-x-auto overflow-y-hidden overscroll-x-contain snap-x snap-mandatory scroll-px-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:px-0 md:grid md:grid-cols-3 md:gap-x-8 md:gap-y-14 md:overflow-visible">
                 {monthly.posts.slice(0, 6).map((post, i) => (
                   <div key={post.id} className="w-[76%] shrink-0 snap-start md:w-auto">
                     <NaverCard post={post} delay={(i % 3) * 0.1} />
