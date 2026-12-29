@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { adminConfigured, isAdmin } from "@/lib/admin/auth";
+import { redirect } from "next/navigation";
+import { adminConfigured, whoami } from "@/lib/admin/auth";
+import { listDrafts } from "@/lib/admin/drafts";
 import { CUSTOM_EVENTS, loadDashboard, type Dashboard, type Row, type Section } from "@/lib/admin/dashboard";
 import LoginForm from "./LoginForm";
 import { Card, Empty, Missing, n, pct } from "./ui";
@@ -16,10 +18,13 @@ const LANG_LABEL: Record<string, string> = { ko: "한국어", en: "English", ja:
 const mins = (sec: number) => (sec >= 60 ? `${Math.floor(sec / 60)}분 ${Math.round(sec % 60)}초` : `${Math.round(sec)}초`);
 
 export default async function AdminPage({ searchParams }: { searchParams: Promise<{ d?: string }> }) {
-  if (!(await isAdmin())) return <LoginForm configured={adminConfigured()} />;
+  const who = await whoami();
+  if (who === "contributor") redirect("/admin/submit");
+  if (!who) return <LoginForm configured={adminConfigured()} />;
   const { d } = await searchParams;
   const days = PERIODS.includes(Number(d)) ? Number(d) : 28;
-  const data = await loadDashboard(days);
+  const [data, drafts] = await Promise.all([loadDashboard(days), listDrafts().catch(() => [])]);
+  const waiting = drafts.filter((d) => d.status === "new");
 
   return (
     <div className="min-h-screen bg-paper text-ink">
@@ -37,6 +42,9 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
                 {p}일
               </Link>
             ))}
+            <Link href="/admin/submit" className="ml-2 px-3 py-1.5 text-ink/60 hover:text-ink">
+              초안{waiting.length > 0 && <span className="ml-1 text-green">{waiting.length}</span>}
+            </Link>
             <form action={logout}>
               <button className="ml-3 text-ink/45 hover:text-ink">로그아웃</button>
             </form>
@@ -46,6 +54,22 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
 
       <main className="max-w-[1280px] mx-auto px-5 md:px-8 py-8 md:py-10 space-y-6">
         {!data.cfg.ga && <Setup data={data} />}
+        {waiting.length > 0 && (
+          <Card title="들어온 초안" note="눌러서 보고, 블로그에 올리면 완료 표시">
+            <ul className="divide-y divide-ink/10 text-[14px]">
+              {waiting.map((d) => (
+                <li key={d.id} className="py-2.5 flex items-baseline gap-4">
+                  <Link href={`/admin/drafts/${d.id}`} className="flex-1 truncate hover:underline">
+                    {d.title}
+                  </Link>
+                  <span className="text-[12px] text-ink/50">{d.contributor}</span>
+                  <span className="text-[12px] text-ink/45 tabular-nums">사진 {d.photos.length}</span>
+                  <span className="text-[12px] text-ink/45 tabular-nums">{d.createdAt.slice(0, 10)}</span>
+                </li>
+              ))}
+            </ul>
+          </Card>
+        )}
         <Overview data={data} />
         <Summary data={data} />
         <div className="grid lg:grid-cols-3 gap-6">

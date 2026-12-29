@@ -120,8 +120,9 @@ export default function Header({ overlay = false }: { overlay?: boolean }) {
           <Link
             href="/"
             aria-label="Gourmevel 홈"
-            className={`block text-green transition-[width,opacity] duration-700 ease-calm hover:opacity-75 ${
-              scrolled ? "w-28 md:w-32" : "w-32 md:w-40"
+            // 폭을 애니메이션하면 매 프레임 로고를 다시 그려 끊긴다 → 크기는 고정하고 scale 로만 줄인다
+            className={`block w-32 md:w-40 text-green origin-center will-change-transform transition-[transform,opacity] duration-700 ease-calm hover:opacity-75 ${
+              scrolled ? "scale-[0.875] md:scale-[0.8]" : "scale-100"
             }`}
           >
             <span className="wordmark w-full" />

@@ -43,6 +43,40 @@ export async function isAdmin() {
 
 export const SESSION_MAX_AGE = MAX_AGE;
 
+// ---------- 기고자(우석이 형님 등): 초안 제출 화면만 들어갈 수 있다 ----------
+//   CONTRIBUTOR_PASSWORD : 기고자 비밀번호 (12자 이상, 대표님 비밀번호와 달라야 함)
+//   CONTRIBUTOR_NAME     : 초안에 남을 이름 (기본 "우석")
+export const CONTRIB_COOKIE = "gv_contrib";
+const contribPassword = () => process.env.CONTRIBUTOR_PASSWORD || "";
+export const contributorName = () => process.env.CONTRIBUTOR_NAME || "우석";
+export const contributorConfigured = () => contribPassword().length >= 12 && contribPassword() !== password();
+
+export function checkContributorPassword(input: string) {
+  return contributorConfigured() && safeEqual(sign(`cpw:${input}`), sign(`cpw:${contribPassword()}`));
+}
+
+export function contributorToken() {
+  const exp = Math.floor(Date.now() / 1000) + MAX_AGE;
+  // 기고자 비밀번호를 바꾸면 기존 기고자 로그인은 풀린다
+  return `${exp}.${sign(`contrib:${exp}:${sign(`cpw:${contribPassword()}`)}`)}`;
+}
+
+export async function isContributor() {
+  if (!contributorConfigured()) return false;
+  const token = (await cookies()).get(CONTRIB_COOKIE)?.value;
+  if (!token) return false;
+  const [exp, sig] = token.split(".");
+  if (!exp || !sig || Number(exp) < Date.now() / 1000) return false;
+  return safeEqual(sig, sign(`contrib:${exp}:${sign(`cpw:${contribPassword()}`)}`));
+}
+
+/** 누가 들어왔나: 대표님(admin) / 기고자(contributor) / 없음 */
+export async function whoami(): Promise<"admin" | "contributor" | null> {
+  if (await isAdmin()) return "admin";
+  if (await isContributor()) return "contributor";
+  return null;
+}
+
 // 비밀번호 무작위 대입 막기: 같은 IP에서 10분에 5번 틀리면 10분 동안 막는다 (서버 인스턴스 단위)
 const fails = new Map<string, { n: number; until: number }>();
 export function loginBlocked(ip: string) {

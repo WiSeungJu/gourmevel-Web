@@ -6,7 +6,10 @@ import {
   OWNER_COOKIE,
   SESSION_COOKIE,
   SESSION_MAX_AGE,
+  CONTRIB_COOKIE,
+  checkContributorPassword,
   checkPassword,
+  contributorToken,
   clearFails,
   loginBlocked,
   recordFail,
@@ -21,6 +24,13 @@ export async function login(_: LoginState, form: FormData): Promise<LoginState> 
   if (loginBlocked(ip)) return { error: "여러 번 틀려서 잠시 막혔어요. 10분 뒤에 다시 시도하세요." };
 
   const pw = String(form.get("password") ?? "");
+  const secure = process.env.NODE_ENV === "production";
+  if (!checkPassword(pw) && checkContributorPassword(pw)) {
+    // 기고자: 초안 제출 화면으로. GA 집계에서는 빼지 않는다
+    clearFails(ip);
+    (await cookies()).set(CONTRIB_COOKIE, contributorToken(), { httpOnly: true, secure, sameSite: "lax", path: "/", maxAge: SESSION_MAX_AGE });
+    redirect("/admin/submit");
+  }
   if (!checkPassword(pw)) {
     recordFail(ip);
     await new Promise((r) => setTimeout(r, 800));
@@ -28,7 +38,6 @@ export async function login(_: LoginState, form: FormData): Promise<LoginState> 
   }
   clearFails(ip);
   const jar = await cookies();
-  const secure = process.env.NODE_ENV === "production";
   jar.set(SESSION_COOKIE, sessionToken(), { httpOnly: true, secure, sameSite: "lax", path: "/", maxAge: SESSION_MAX_AGE });
   // 이 브라우저의 사이트 방문은 GA 집계에서 뺀다
   jar.set(OWNER_COOKIE, "1", { httpOnly: false, secure, sameSite: "lax", path: "/", maxAge: 60 * 60 * 24 * 365 });
@@ -36,6 +45,8 @@ export async function login(_: LoginState, form: FormData): Promise<LoginState> 
 }
 
 export async function logout() {
-  (await cookies()).delete(SESSION_COOKIE);
+  const jar = await cookies();
+  jar.delete(SESSION_COOKIE);
+  jar.delete(CONTRIB_COOKIE);
   redirect("/admin");
 }

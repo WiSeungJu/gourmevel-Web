@@ -12,6 +12,7 @@
     "@emailjs/browser": "^4.4.1",
     "@sanity/image-url": "^2.0.2",
     "@sanity/vision": "^4.21.1",
+    "@vercel/blob": "^3.0.1",
     "clsx": "^2.1.1",
     "framer-motion": "^12.23.26",
     "lenis": "^1.3.16",
