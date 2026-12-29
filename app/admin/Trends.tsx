@@ -9,7 +9,7 @@ const DAY_ORDER = [1, 2, 3, 4, 5, 6, 0]; // 월요일부터
 export function Summary({ data }: { data: Dashboard }) {
   const lines = buildSummary(data);
   return (
-    <Card title="한눈에 보기" note={`최근 ${data.days}일 · 자동 요약`}>
+    <Card title="한눈에 보기" note={`최근 ${data.days}일`}>
       {lines.length ? (
         <ul className="space-y-1.5 text-[14px] leading-relaxed">
           {lines.map((l) => (
@@ -20,7 +20,7 @@ export function Summary({ data }: { data: Dashboard }) {
           ))}
         </ul>
       ) : (
-        <p className="text-[13px] text-ink/40">데이터가 쌓이면 여기에 요약이 나와요</p>
+        <p className="text-[13px] text-ink/40">데이터 없음</p>
       )}
     </Card>
   );
@@ -32,14 +32,14 @@ export function TrendSections({ data }: { data: Dashboard }) {
     <>
       <div className="pt-4">
         <h2 className="font-display text-[22px]">추세</h2>
-        <p className="text-[13px] text-ink/50 mt-1">이번 {data.days}일과 바로 전 {data.days}일을 비교해요.</p>
+        <p className="text-[13px] text-ink/50 mt-1">이전 {data.days}일 대비</p>
       </div>
 
       <div className="grid lg:grid-cols-2 gap-6">
-        <Card title="뜨는 글" note="조회수가 가장 많이 늘어난 글">
+        <Card title="뜨는 글" note="조회수 증가">
           <Missing s={t.movers}>{(m) => <MoverList items={m.up} />}</Missing>
         </Card>
-        <Card title="지는 글" note="조회수가 가장 많이 줄어든 글">
+        <Card title="지는 글" note="조회수 감소">
           <Missing s={t.movers}>{(m) => <MoverList items={m.down} />}</Missing>
         </Card>
       </div>
@@ -47,7 +47,7 @@ export function TrendSections({ data }: { data: Dashboard }) {
       <Missing s={t.search}>
         {(s) => (
           <div className="grid lg:grid-cols-3 gap-6">
-            <Card title="새로 검색되는 검색어" note="이전 기간엔 없던 검색어">
+            <Card title="신규 검색어" note="이전 기간 대비 신규">
               <QueryList items={s.fresh} />
             </Card>
             <Card title="순위가 오른 검색어">
@@ -56,7 +56,7 @@ export function TrendSections({ data }: { data: Dashboard }) {
             <Card title="순위가 떨어진 검색어">
               <QueryList items={s.falling} move />
             </Card>
-            <Card title="제목·설명 손볼 후보" note="노출 10회 이상인데 클릭률 3% 미만" className="lg:col-span-3">
+            <Card title="클릭률 낮은 페이지" note="노출 10회 이상 · 클릭률 3% 미만" className="lg:col-span-3">
               {s.opportunities.length ? (
                 <table className="w-full text-[13px]">
                   <thead className="text-ink/45 text-left">
@@ -92,15 +92,15 @@ export function TrendSections({ data }: { data: Dashboard }) {
         )}
       </Missing>
 
-      <Card title="주별 흐름" note="최근 12주 · 이번 주는 진행 중">
+      <Card title="주별 흐름" note="최근 12주">
         <Missing s={t.weekly}>{(w) => <Weekly weeks={w.weeks} series={w.series} />}</Missing>
       </Card>
 
       <div className="grid lg:grid-cols-3 gap-6">
-        <Card title="요일·시간대" note="방문자 기준 · 진할수록 많음" className="lg:col-span-2">
+        <Card title="요일·시간대" note="방문자" className="lg:col-span-2">
           <Missing s={t.heatmap}>{(g) => <Heatmap g={g} />}</Missing>
         </Card>
-        <Card title="끝까지 읽은 비율" note="방문자 5명 이상인 글">
+        <Card title="끝까지 읽은 비율" note="방문자 5명 이상">
           {t.readRate.best.length ? (
             <div className="space-y-5">
               <RateList title="잘 읽히는 글" items={t.readRate.best} />

@@ -107,7 +107,7 @@ export default function SubmitForm({ categories }: { categories: { value: string
         formRef.current?.reset();
         photos.forEach((p) => URL.revokeObjectURL(p.preview));
         setPhotos([]);
-        setMsg({ ok: true, text: "보냈어요! 고메블이 확인하고 다듬을게요." });
+        setMsg({ ok: true, text: "전송 완료" });
         window.scrollTo({ top: 0, behavior: "smooth" });
       } else setMsg({ ok: false, text: r.error });
     });
@@ -124,11 +124,11 @@ export default function SubmitForm({ categories }: { categories: { value: string
       <div className="grid md:grid-cols-2 gap-5">
         <label className="block md:col-span-2">
           <span className="text-[13px] text-ink/60">식당·와인 이름 *</span>
-          <input name="title" required placeholder="예: 스시사카바 산" className={`${field} mt-1.5`} />
+          <input name="title" required placeholder="" className={`${field} mt-1.5`} />
         </label>
         <label className="block">
           <span className="text-[13px] text-ink/60">지역</span>
-          <input name="location" placeholder="예: 서울 신사" className={`${field} mt-1.5`} />
+          <input name="location" placeholder="" className={`${field} mt-1.5`} />
         </label>
         <label className="block">
           <span className="text-[13px] text-ink/60">방문일</span>
@@ -164,8 +164,8 @@ export default function SubmitForm({ categories }: { categories: { value: string
             drag ? "border-green bg-green/5" : "border-ink/25 hover:border-ink/50"
           }`}
         >
-          <p className="text-[15px]">사진을 여기로 끌어다 놓거나 눌러서 고르세요</p>
-          <p className="text-[12px] text-ink/45 mt-1.5">여러 장 한꺼번에 가능 · 순서는 아래에서 바꿀 수 있어요 · 첫 장이 대표 사진</p>
+          <p className="text-[15px]">사진 추가</p>
+          <p className="text-[12px] text-ink/45 mt-1.5">드래그 또는 클릭 · 첫 장이 대표 사진</p>
           <input
             ref={fileRef}
             type="file"
@@ -188,14 +188,14 @@ export default function SubmitForm({ categories }: { categories: { value: string
                   <img src={p.preview} alt="" className="w-full h-full object-cover" />
                   {i === 0 && <span className="absolute left-1 top-1 text-[10px] bg-ink text-paper px-1.5 py-0.5 rounded">대표</span>}
                   {p.state === "uploading" && (
-                    <span className="absolute inset-0 bg-paper/70 flex items-center justify-center text-[11px]">올리는 중…</span>
+                    <span className="absolute inset-0 bg-paper/70 flex items-center justify-center text-[11px]">업로드 중</span>
                   )}
                 </div>
                 <div className="flex-1 min-w-0">
                   <textarea
                     value={p.caption}
                     onChange={(e) => update(p.id, { caption: e.target.value })}
-                    placeholder="이 사진 설명 (요리 이름, 맛, 페어링 등 · 비워도 돼요)"
+                    placeholder="사진 설명"
                     rows={3}
                     className="w-full px-3 py-2 border border-ink/15 bg-transparent outline-none focus:border-ink text-[14px] resize-y"
                   />
@@ -227,18 +227,18 @@ export default function SubmitForm({ categories }: { categories: { value: string
       </div>
 
       <label className="block">
-        <span className="text-[13px] text-ink/60">글 초안</span>
+        <span className="text-[13px] text-ink/60">본문</span>
         <textarea
           name="text"
           rows={16}
-          placeholder={"자유롭게 적어주세요. 문단은 빈 줄로 나눠주면 돼요.\n\n분위기, 코스 흐름, 인상 깊었던 요리, 와인 페어링, 가격, 총평 등"}
+          placeholder="본문"
           className="mt-1.5 w-full px-4 py-3 border border-ink/20 bg-white/60 outline-none focus:border-ink text-[15px] leading-relaxed resize-y"
         />
       </label>
 
       <label className="block">
-        <span className="text-[13px] text-ink/60">고메블에게 메모 (사이트에 안 보여요)</span>
-        <textarea name="note" rows={3} placeholder="예약 팁, 같이 간 사람, 확인 필요한 내용 등" className="mt-1.5 w-full px-4 py-3 border border-ink/20 bg-white/60 outline-none focus:border-ink text-[14px] resize-y" />
+        <span className="text-[13px] text-ink/60">메모</span>
+        <textarea name="note" rows={3} placeholder="" className="mt-1.5 w-full px-4 py-3 border border-ink/20 bg-white/60 outline-none focus:border-ink text-[14px] resize-y" />
       </label>
 
       <div className="flex items-center gap-4">
@@ -247,9 +247,9 @@ export default function SubmitForm({ categories }: { categories: { value: string
           disabled={pending || uploading}
           className="h-12 px-8 bg-ink text-paper text-[14px] disabled:opacity-40"
         >
-          {pending ? "보내는 중…" : uploading ? "사진 올리는 중…" : "초안 보내기"}
+          {pending ? "전송 중…" : uploading ? "사진 업로드 중…" : "보내기"}
         </button>
-        {photos.some((p) => p.state === "error") && <p className="text-[12px] text-red-700">빨간 표시 사진은 빠진 채로 보내져요</p>}
+        {photos.some((p) => p.state === "error") && <p className="text-[12px] text-red-700">업로드 실패한 사진은 제외됨</p>}
       </div>
     </form>
   );

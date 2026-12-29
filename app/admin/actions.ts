@@ -26,10 +26,13 @@ export async function login(_: LoginState, form: FormData): Promise<LoginState> 
   const pw = String(form.get("password") ?? "");
   const secure = process.env.NODE_ENV === "production";
   if (!checkPassword(pw) && checkContributorPassword(pw)) {
-    // 기고자: 초안 제출 화면으로. GA 집계에서는 빼지 않는다
+    // 기고자: 대시보드(통계)와 초안 보내기만
     clearFails(ip);
-    (await cookies()).set(CONTRIB_COOKIE, contributorToken(), { httpOnly: true, secure, sameSite: "lax", path: "/", maxAge: SESSION_MAX_AGE });
-    redirect("/admin/submit");
+    const jar = await cookies();
+    jar.set(CONTRIB_COOKIE, contributorToken(), { httpOnly: true, secure, sameSite: "lax", path: "/", maxAge: SESSION_MAX_AGE });
+    // 같이 일하는 사람의 사이트 방문도 GA 집계에서 뺀다
+    jar.set(OWNER_COOKIE, "1", { httpOnly: false, secure, sameSite: "lax", path: "/", maxAge: 60 * 60 * 24 * 365 });
+    redirect("/admin");
   }
   if (!checkPassword(pw)) {
     recordFail(ip);

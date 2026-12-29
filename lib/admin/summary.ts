@@ -22,19 +22,19 @@ export function buildSummary(data: Dashboard): string[] {
 
   if (t.movers?.ok && t.movers.data.up[0]) {
     const m = t.movers.data.up[0];
-    out.push(`가장 많이 오른 글: ${m.title} (${n(m.prev)} → ${n(m.cur)}회)`);
+    out.push(`조회수 상승 1위: ${m.title} (${n(m.prev)} → ${n(m.cur)}회)`);
   }
 
   if (t.search?.ok) {
     const s = t.search.data;
-    if (s.fresh.length) out.push(`새로 검색되기 시작한 검색어 ${s.fresh.length}개 · 대표: "${s.fresh[0].q}" (노출 ${n(s.fresh[0].cur.impressions)})`);
+    if (s.fresh.length) out.push(`신규 검색어 ${s.fresh.length}개 · "${s.fresh[0].q}" (노출 ${n(s.fresh[0].cur.impressions)})`);
     if (s.climbing[0]) {
       const c = s.climbing[0];
-      out.push(`순위가 가장 많이 오른 검색어: "${c.q}" ${c.prev!.position.toFixed(1)}위 → ${c.cur.position.toFixed(1)}위`);
+      out.push(`순위 상승 1위: "${c.q}" ${c.prev!.position.toFixed(1)}위 → ${c.cur.position.toFixed(1)}위`);
     }
     if (s.opportunities[0]) {
       const o = s.opportunities[0];
-      out.push(`노출은 많은데 클릭이 적은 글: ${o.title} (노출 ${n(o.impressions)}, 클릭 ${n(o.clicks)}) → 제목·설명 손볼 후보`);
+      out.push(`클릭률 낮은 페이지: ${o.title} (노출 ${n(o.impressions)}, 클릭 ${n(o.clicks)})`);
     }
   }
 
@@ -53,10 +53,10 @@ export function buildSummary(data: Dashboard): string[] {
   if (t.heatmap?.ok) {
     let best = { d: 0, h: 0, v: 0 };
     t.heatmap.data.forEach((row, d) => row.forEach((v, h) => v > best.v && (best = { d, h, v })));
-    if (best.v) out.push(`가장 많이 보는 때: ${DAY[best.d]}요일 ${best.h}시대`);
+    if (best.v) out.push(`방문 많은 시간: ${DAY[best.d]}요일 ${best.h}시대`);
   }
 
-  if (t.readRate.best[0]) out.push(`끝까지 가장 많이 읽힌 글: ${t.readRate.best[0].title} (${(t.readRate.best[0].rate * 100).toFixed(0)}%)`);
+  if (t.readRate.best[0]) out.push(`완독률 1위: ${t.readRate.best[0].title} (${(t.readRate.best[0].rate * 100).toFixed(0)}%)`);
 
   return out;
 }

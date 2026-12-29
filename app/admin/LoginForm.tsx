@@ -32,8 +32,7 @@ export default function LoginForm({ configured }: { configured: boolean }) {
           </>
         ) : (
           <p className="text-[14px] leading-relaxed text-ink/70">
-            아직 어드민 비밀번호가 설정되지 않았어요. Vercel 환경 변수에 <code>ADMIN_PASSWORD</code>(12자 이상)를 넣고
-            다시 배포하면 열립니다.
+            ADMIN_PASSWORD 미설정
           </p>
         )}
       </form>

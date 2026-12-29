@@ -1,74 +1,62 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { redirect } from "next/navigation";
 import { adminConfigured, whoami } from "@/lib/admin/auth";
 import { listDrafts } from "@/lib/admin/drafts";
 import { CUSTOM_EVENTS, loadDashboard, type Dashboard, type Row, type Section } from "@/lib/admin/dashboard";
 import LoginForm from "./LoginForm";
+import AdminNav from "./AdminNav";
 import { Card, Empty, Missing, n, pct } from "./ui";
 import { TrendSections, Summary } from "./Trends";
-import { logout } from "./actions";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Admin | Gourmevel", robots: { index: false, follow: false } };
 
-const PERIODS = [7, 28, 90];
+const PERIODS = [7, 30, 90];
 const LANG_LABEL: Record<string, string> = { ko: "한국어", en: "English", ja: "日本語", zh: "中文" };
 
 const mins = (sec: number) => (sec >= 60 ? `${Math.floor(sec / 60)}분 ${Math.round(sec % 60)}초` : `${Math.round(sec)}초`);
 
 export default async function AdminPage({ searchParams }: { searchParams: Promise<{ d?: string }> }) {
   const who = await whoami();
-  if (who === "contributor") redirect("/admin/submit");
   if (!who) return <LoginForm configured={adminConfigured()} />;
+  const admin = who === "admin";
   const { d } = await searchParams;
-  const days = PERIODS.includes(Number(d)) ? Number(d) : 28;
-  const [data, drafts] = await Promise.all([loadDashboard(days), listDrafts().catch(() => [])]);
+  const days = PERIODS.includes(Number(d)) ? Number(d) : 30;
+  // 기고자도 통계는 같이 본다. 초안 관리는 대표님만
+  const [data, drafts] = await Promise.all([loadDashboard(days), admin ? listDrafts().catch(() => []) : Promise.resolve([])]);
   const waiting = drafts.filter((d) => d.status === "new");
 
   return (
     <div className="min-h-screen bg-paper text-ink">
-      <header className="sticky top-0 z-10 bg-paper/95 backdrop-blur border-b border-ink/10">
-        <div className="max-w-[1280px] mx-auto px-5 md:px-8 h-16 flex items-center gap-4">
-          <Link href="/" className="font-display text-[20px]">Gourmevel</Link>
-          <span className="kicker text-ink/45">Admin</span>
-          <nav className="ml-auto flex items-center gap-1 text-[13px]">
+      <AdminNav who={who} active="dashboard" waiting={waiting.length} />
+
+      <main className="max-w-[1280px] mx-auto px-5 md:px-8 py-8 md:py-10 space-y-6">
+        <div className="flex flex-wrap items-center justify-between gap-3 min-h-[42px]">
+          <h1 className="font-display text-[26px] md:text-[30px]">대시보드</h1>
+          <div className="flex items-center gap-1 text-[13px] bg-white/70 border border-ink/10 rounded-full p-1">
             {PERIODS.map((p) => (
               <Link
                 key={p}
                 href={`/admin?d=${p}`}
-                className={`px-3 py-1.5 rounded-full ${p === days ? "bg-ink text-paper" : "text-ink/60 hover:text-ink"}`}
+                className={`px-4 py-1.5 rounded-full ${p === days ? "bg-ink text-paper" : "text-ink/60 hover:text-ink"}`}
               >
                 {p}일
               </Link>
             ))}
-            <Link href="/admin/submit" className="ml-2 px-3 py-1.5 text-ink/60 hover:text-ink">
-              초안{waiting.length > 0 && <span className="ml-1 text-green">{waiting.length}</span>}
-            </Link>
-            <form action={logout}>
-              <button className="ml-3 text-ink/45 hover:text-ink">로그아웃</button>
-            </form>
-          </nav>
+          </div>
         </div>
-      </header>
-
-      <main className="max-w-[1280px] mx-auto px-5 md:px-8 py-8 md:py-10 space-y-6">
-        {!data.cfg.ga && <Setup data={data} />}
+        {admin && !data.cfg.ga && <Setup data={data} />}
         {waiting.length > 0 && (
-          <Card title="들어온 초안" note="눌러서 보고, 블로그에 올리면 완료 표시">
-            <ul className="divide-y divide-ink/10 text-[14px]">
-              {waiting.map((d) => (
-                <li key={d.id} className="py-2.5 flex items-baseline gap-4">
-                  <Link href={`/admin/drafts/${d.id}`} className="flex-1 truncate hover:underline">
-                    {d.title}
-                  </Link>
-                  <span className="text-[12px] text-ink/50">{d.contributor}</span>
-                  <span className="text-[12px] text-ink/45 tabular-nums">사진 {d.photos.length}</span>
-                  <span className="text-[12px] text-ink/45 tabular-nums">{d.createdAt.slice(0, 10)}</span>
-                </li>
-              ))}
-            </ul>
-          </Card>
+          <Link
+            href="/admin/submit"
+            className="flex items-center justify-between gap-3 rounded-xl border border-green/30 bg-green/5 px-5 py-3.5 text-[14px] hover:bg-green/10"
+          >
+            <span>
+              새 초안 <b className="tabular-nums">{waiting.length}</b> · {waiting[0].contributor} 「{waiting[0].title}」
+              {waiting.length > 1 && ` 외 ${waiting.length - 1}`}
+            </span>
+            <span className="text-green whitespace-nowrap">→</span>
+          </Link>
         )}
         <Overview data={data} />
         <Summary data={data} />
@@ -80,7 +68,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
             <Realtime s={data.realtime} />
           </Card>
         </div>
-        <Card title="많이 본 글" note="한국어·번역판 합산 · 끝까지 읽은 비율">
+        <Card title="많이 본 글" note="번역판 합산">
           <Posts data={data} />
         </Card>
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -101,7 +89,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
           <Events s={data.events} />
         </Card>
         <div className="grid lg:grid-cols-2 gap-6">
-          <Card title="구글 검색어" note="Search Console · 2~3일 늦게 반영">
+          <Card title="구글 검색어" note="Search Console · 2~3일 지연">
             <Queries s={data.queries} />
           </Card>
           <div className="space-y-6">
@@ -184,7 +172,7 @@ function Daily({ s }: { s: Section<Row[]> | null }) {
       {(rows) => {
         if (!rows.length) return <Empty />;
         const max = Math.max(...rows.map((r) => r.mets[0]), 1);
-        const W = 100 / rows.length;
+        const W = 100 / Math.max(rows.length, 14); // 데이터가 며칠뿐이어도 막대가 화면을 꽉 채우지 않게
         return (
           <div>
             <svg viewBox="0 0 100 40" preserveAspectRatio="none" className="w-full h-44">

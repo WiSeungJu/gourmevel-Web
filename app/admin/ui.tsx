@@ -17,9 +17,9 @@ export function Card({ title, note, className = "", children }: { title: string;
 }
 
 export function Missing<T>({ s, children }: { s: Section<T> | null; children: (d: T) => React.ReactNode }) {
-  if (!s) return <p className="text-[13px] text-ink/40">구글 연결 후 표시됩니다</p>;
-  if (!s.ok) return <p className="text-[13px] text-red-700 break-words">불러오지 못했어요: {s.error}</p>;
+  if (!s) return <p className="text-[13px] text-ink/40">구글 미연결</p>;
+  if (!s.ok) return <p className="text-[13px] text-red-700 break-words">불러오기 실패: {s.error}</p>;
   return <>{children(s.data)}</>;
 }
 
-export const Empty = () => <p className="text-[13px] text-ink/40">아직 데이터가 없어요</p>;
+export const Empty = () => <p className="text-[13px] text-ink/40">데이터 없음</p>;
