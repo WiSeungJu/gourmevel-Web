@@ -8,6 +8,8 @@ import Footer from "@/components/layout/Footer";
 import ReviewHero from "@/components/reviews/ReviewHero";
 import ReadComplete from "@/components/analytics/ReadComplete";
 import "@/components/reviews/review-hero.css";
+import DishReveal from "@/components/reviews/DishReveal";
+import "@/components/reviews/dish-reveal.css";
 import ReviewToc, { ReviewTocSheet, type TocItem } from "@/components/reviews/ReviewToc";
 import {
   fetchNaverArticle,
@@ -226,6 +228,7 @@ function DishCard({
   return (
     <div
       id={id}
+      data-dish=""
       className="scroll-mt-28 my-14 md:my-20 md:-mx-40 min-[1400px]:-mx-32 grid md:grid-cols-2 gap-7 md:gap-14 md:items-center"
     >
       <div className={`-mx-6 md:mx-0 ${flip ? "md:order-2" : ""}`}>
@@ -581,6 +584,7 @@ export default async function ReviewArticle({ id, lang }: { id: string; lang: An
           <article className="max-w-[680px] w-full mx-auto px-6 pt-16 md:pt-20 pb-20 md:pb-28">
             {langs.length > 0 && <LangSwitch id={id} lang={lang} langs={langs} note={ui.note} />}
             <Body a={a} ui={ui} />
+            <DishReveal key={`${lang}-${id}`} />
 
             <ReadComplete postId={id} lang={lang} title={a.title} />
             <div data-review-end className="mt-24 pt-10 border-t border-ink/10 flex flex-col sm:flex-row items-center justify-center gap-4">

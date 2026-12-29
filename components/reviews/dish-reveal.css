@@ -1,0 +1,7 @@
+/* 코스 카드 — 사진과 설명이 함께 스윽 올라온다. 상태는 DishReveal.tsx 가 붙인다 */
+@media screen and (prefers-reduced-motion: no-preference) {
+  [data-dish="wait"] > * { opacity: 0; transform: translateY(56px); }
+  [data-dish="in"] > * {
+    transition: opacity .7s var(--ease-soft), transform 1s var(--ease-soft);
+  }
+}
