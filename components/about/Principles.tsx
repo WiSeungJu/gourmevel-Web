@@ -10,12 +10,14 @@ type Lenis = {
   scrollTo: (y: number, o?: { duration?: number; easing?: (t: number) => number; lock?: boolean; force?: boolean }) => void;
 };
 const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+const HEADER = 64; // 스크롤된 뒤의 헤더 높이
 const MORPH = 1.2; // 한 단계 넘어가는 시간(초)
 
 /**
  * 세 원칙: 한 번 스크롤하면 한 단계씩 넘어가고 멈춘다. 마지막 단계에서 한 번 더 내리면 다음 구간으로.
  * 이 구간보다 위쪽도 한 번에 한 자리씩 멈춘다: 맨 위 → 이 구간.
  * [data-snap="fit"]은 첫 화면에 다 안 들어올 때만 그 끝이 보이는 자리를 하나 더 둔다.
+ * 아래쪽은 [data-snap="note"] → 푸터. 그 구간이 한 화면보다 길면(휴대폰) 맨 위에만 멈추고 나머지는 평소 스크롤.
  * 구간 높이는 화면 하나 + 여유 절반 (빠르게 튕겨 내려와도 지나치지 않게 잡아 두는 몫)
  */
 export default function Principles({ items }: { items: Principle[] }) {
@@ -102,9 +104,20 @@ export default function Principles({ items }: { items: Principle[] }) {
       }
       return stops.filter((v) => v >= 0 && v < top - 40).map(Math.round);
     };
+    /** 이 구간 아래쪽의 멈추는 자리: 다음 구간의 맨 위(헤더 바로 아래), 한 화면에 들어오면 푸터까지 */
+    const stopsBelow = () => {
+      const { y, vh, end } = box();
+      const max = document.documentElement.scrollHeight - vh;
+      const note = document.querySelector('[data-snap="note"]');
+      if (!note) return { note: Math.min(max, end + vh), foot: null };
+      const r = note.getBoundingClientRect();
+      const top = Math.round(r.top + y - HEADER);
+      const fits = r.height <= vh - HEADER + 8 && max - top <= vh;
+      return { note: Math.min(max, top), foot: fits ? max : null };
+    };
     /** 이 방향 입력을 여기서 처리해야 하면 할 일을, 평소 스크롤이면 null */
     const plan = (down: boolean): (() => void) | null => {
-      const { top, end, y, vh } = box();
+      const { top, end, y } = box();
       if (y >= top - 2 && y <= end + 2) {
         const next = stepRef.current + (down ? 1 : -1);
         if (next >= 0 && next <= last)
@@ -112,15 +125,18 @@ export default function Principles({ items }: { items: Principle[] }) {
             busyUntil = performance.now() + 850;
             go(next);
           };
-        return () => snap(down ? end + vh - 110 : (stopsAbove().at(-1) ?? 0));
+        return () => snap(down ? stopsBelow().note : (stopsAbove().at(-1) ?? 0));
       }
       if (y < top) {
         const stops = [...stopsAbove(), top];
         const to = down ? stops.find((v) => v > y + 2) : stops.findLast((v) => v < y - 2);
         return to === undefined ? null : () => snap(to);
       }
-      if (!down && y > end && y - end < vh * 0.9) return () => snap(end);
-      return null;
+      const { note, foot } = stopsBelow();
+      if (y < note - 2) return () => snap(down ? note : end);
+      if (y <= note + 2 && !down) return () => snap(end);
+      if (foot === null || (down && y >= foot - 2)) return null;
+      return () => snap(down ? foot : note);
     };
     const eat = (e: Event) => {
       if (e.cancelable) e.preventDefault();
@@ -144,7 +160,11 @@ export default function Principles({ items }: { items: Principle[] }) {
         eat(e);
         return;
       }
-      if (!act) return;
+      if (!act) {
+        // 막 멈춘 자리에서 남은 관성으로 밀려나지 않게
+        if (!fresh && used) eat(e);
+        return;
+      }
       eat(e);
       // 한 번 넘긴 스크롤의 남은 관성으로 또 넘어가지 않게
       if (!fresh && used) return;

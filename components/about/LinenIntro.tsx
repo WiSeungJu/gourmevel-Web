@@ -1,13 +1,11 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { Petit_Formal_Script } from "next/font/google";
 import { drawLinen, runFolds } from "@/components/about/linen";
 import { drawStitch, stitchLine, type Stitch } from "@/components/about/stitch";
+import { script } from "@/components/about/script";
 import { runSewing } from "@/components/about/sew";
 import "@/components/about/linen-intro.css";
-
-const script = Petit_Formal_Script({ weight: "400", subsets: ["latin"], display: "block" });
 
 const LETTERS = 2; // 눈앞에서 박히는 끝 글자 수
 
