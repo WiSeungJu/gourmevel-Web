@@ -1,10 +1,10 @@
 "use client";
 
-import Image from "next/image";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import { FadeIn } from "@/components/ui/editorial";
 import LinenIntro from "@/components/about/LinenIntro";
+import Polaroid from "@/components/about/Polaroid";
 import Principles from "@/components/about/Principles";
 import Signature from "@/components/about/Signature";
 import "@/components/about/note.css";
@@ -46,7 +46,7 @@ export default function AboutPage() {
         {/* Editor's Note */}
         <section className="note" data-snap="note">
           <div className="note-photo">
-            <Image src="/seungju-wi.jpg" alt="Seungju Wi, Director of Gourmevel" fill loading="eager" sizes="(max-width: 899px) 100vw, 60vw" />
+            <Polaroid src="/seungju-wi.jpg" alt="Seungju Wi, Director of Gourmevel" />
           </div>
           <FadeIn className="note-text">
             <p className="kicker text-green mb-5">Editor&apos;s Note</p>
