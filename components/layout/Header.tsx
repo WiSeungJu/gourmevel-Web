@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
+import ReadProgress from "@/components/layout/ReadProgress";
 import { EASE } from "@/components/ui/editorial";
 import { canGoBackInSite } from "@/lib/backNav";
 import { GOURMET, subHref } from "@/lib/categories";
@@ -167,6 +168,7 @@ export default function Header({ overlay = false, back = false }: { overlay?: bo
             </Link>
           </div>
         </div>
+        {back && <ReadProgress afterHero={overlay} />}
       </header>
 
       {/* Mobile side menu */}
