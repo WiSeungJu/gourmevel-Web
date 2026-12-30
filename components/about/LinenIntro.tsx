@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import { drawLinen, runFolds } from "@/components/about/linen";
 import { drawStitch, stitchLine, type Stitch } from "@/components/about/stitch";
 import { script } from "@/components/about/script";
+import { strokeOrder } from "@/components/about/path";
 import { runSewing } from "@/components/about/sew";
 import "@/components/about/linen-intro.css";
 
@@ -57,37 +58,20 @@ export default function LinenIntro() {
         down.push({ x: line.width / 2 + Math.sin(y * 1.7) * 0.4 * dpr, y: y * dpr, ux: 0.02 * Math.sin(y), uy: 1, a: 5.5 * dpr, b: 5.5 * dpr });
       const putDown = (i: number) => drawStitch(lineCtx, down[i], i, 2.1 * dpr);
 
+      const last = rows[rows.length - 1];
+      const [from, mid] = last.starts.slice(-LETTERS);
+      rows.forEach((r) => r.stitches.forEach((_, i) => (r !== last || i < from) && r.put(i)));
+      const order = strokeOrder(last.stitches, from, mid);
       if (!animate) {
-        rows.forEach((r) => r.stitches.forEach((_, i) => r.put(i)));
+        order.forEach(last.put);
         down.forEach((_, i) => putDown(i));
         return;
       }
-      const last = rows[rows.length - 1];
-      const from = last.starts[last.starts.length - LETTERS];
-      rows.forEach((r) => r.stitches.forEach((_, i) => (r !== last || i < from) && r.put(i)));
-
-      // 이어지는 획끼리 묶는다. 짧은 자투리는 따로 튀지 않게 가장 가까운 땀과 함께 놓는다
-      const at = (i: number) => ({ x: last.stitches[i].x / dpr, y: last.stitches[i].y / dpr });
-      const gap = (i: number, j: number) => Math.hypot(at(i).x - at(j).x, at(i).y - at(j).y);
-      const runs: number[][] = [];
-      for (let i = from; i < last.stitches.length; i++) {
-        if (i === from || last.starts.includes(i) || gap(i, i - 1) > size * 0.12) runs.push([]);
-        runs[runs.length - 1].push(i);
-      }
-      const main = runs.filter((run) => run.length >= 10).flat();
-      const groups = main.map((i) => [i]);
-      for (const i of runs.filter((run) => run.length < 10).flat()) {
-        let best = 0;
-        main.forEach((m, k) => {
-          if (gap(i, m) < gap(i, main[best])) best = k;
-        });
-        groups[best]?.push(i);
-      }
       stop = runSewing({
-        points: main.map(at),
+        points: order.map((i) => ({ x: last.stitches[i].x / dpr, y: last.stitches[i].y / dpr })),
         scale: Math.min(1.15, Math.max(0.72, size / 78)),
         wait: 0.6,
-        onStitch: (k) => groups[k].forEach(last.put),
+        onStitch: (k) => last.put(order[k]),
         onEnd: () => {
           stop = runSewing({ points: down.map((s) => ({ x: s.x / dpr, y: s.y / dpr })), scale: 1, wait: 0.15, onStitch: putDown });
         },
