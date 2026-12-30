@@ -93,20 +93,20 @@ export default async function ArticlePage({ params }: PageProps) {
       <Header back />
 
       <main>
-        <header className="px-6 pt-40 md:pt-48 pb-14 md:pb-16 text-center">
+        <header className="px-6 pt-24 md:pt-32 pb-8 md:pb-10 text-center">
           <p className="kicker text-ink/60 tabular-nums">
             <span className="text-green mr-3">{data.categories?.[0] || "Story"}</span>
             {dateLabel}
           </p>
-          <h1 className="font-display text-[36px] md:text-[54px] leading-[1.25] max-w-3xl mx-auto mt-6 text-balance break-keep">
+          <h1 className="font-display text-[28px] md:text-[40px] leading-[1.25] max-w-3xl mx-auto mt-3 md:mt-4 text-balance break-keep">
             {data.title}
           </h1>
           {data.subtitle && (
-            <p className="font-serif text-[17px] md:text-lg text-ink/65 leading-[1.9] max-w-xl mx-auto mt-6 break-keep">
+            <p className="font-serif text-[17px] md:text-lg text-ink/65 leading-[1.9] max-w-xl mx-auto mt-3 md:mt-4 break-keep">
               {data.subtitle}
             </p>
           )}
-          <p className="kicker text-ink/55 mt-10">By {data.author || "Gourmevel Editor"}</p>
+          <p className="kicker text-ink/55 mt-4 md:mt-5">By {data.author || "Gourmevel Editor"}</p>
         </header>
 
         <figure className="px-6 md:px-10">

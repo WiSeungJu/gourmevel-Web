@@ -55,11 +55,11 @@ export function SectionTitle({
 }) {
   const linkClass = "kicker text-ink/60 hover:text-green transition-colors duration-500 u-line";
   return (
-    <FadeIn className={`text-center mb-12 md:mb-16 ${className ?? ""}`}>
-      {kicker && <p className="kicker text-green mb-5">{kicker}</p>}
-      <h2 className="font-display text-[32px] md:text-[46px] leading-tight">{title}</h2>
+    <FadeIn className={`text-center mb-7 md:mb-10 ${className ?? ""}`}>
+      {kicker && <p className="kicker text-green mb-2 md:mb-3">{kicker}</p>}
+      <h2 className="font-display text-[24px] md:text-[32px] leading-tight">{title}</h2>
       {href && hrefLabel && (
-        <div className="mt-6">
+        <div className="mt-2 md:mt-3">
           {external ? (
             <a href={href} target="_blank" rel="noopener noreferrer" className={linkClass}>
               {hrefLabel}
@@ -75,34 +75,20 @@ export function SectionTitle({
   );
 }
 
-/** Centered page header for section pages. */
-export function PageHeader({
-  kicker,
-  title,
-  description,
-}: {
-  kicker: string;
-  title: string;
-  description?: ReactNode;
-}) {
+/** Centered page header for section pages. 첫 화면에 내용이 바로 보이도록 작게 둔다. */
+export function PageHeader({ title, description }: { title: string; description?: ReactNode }) {
   return (
-    <header className="px-6 pt-40 md:pt-48 pb-16 md:pb-20 text-center">
+    <header className="px-6 pt-24 md:pt-32 pb-6 md:pb-8 text-center">
       <FadeIn immediate>
-        <p className="kicker text-green mb-6">{kicker}</p>
-      </FadeIn>
-      <FadeIn immediate delay={0.1}>
-        <h1 className="font-display text-[44px] md:text-[72px] leading-[1.1]">{title}</h1>
+        <h1 className="font-display text-[28px] md:text-[40px] leading-[1.15]">{title}</h1>
       </FadeIn>
       {description && (
-        <FadeIn immediate delay={0.2}>
-          <p className="text-[16px] md:text-[17px] text-ink/70 leading-[1.9] max-w-xl mx-auto mt-8 break-keep">
+        <FadeIn immediate delay={0.1}>
+          <p className="text-[15px] md:text-[16px] text-ink/70 leading-[1.75] max-w-xl mx-auto mt-3 md:mt-4 break-keep">
             {description}
           </p>
         </FadeIn>
       )}
-      <FadeIn immediate delay={0.3}>
-        <div className="w-px h-12 bg-ink/20 mx-auto mt-12" />
-      </FadeIn>
     </header>
   );
 }

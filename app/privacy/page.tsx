@@ -9,15 +9,15 @@ export default function PrivacyPage() {
     <div className="min-h-screen flex flex-col bg-brand-beige ">
       <Header />
 
-      <main className="flex-grow pt-40 pb-32 px-6">
+      <main className="flex-grow pt-24 md:pt-32 pb-32 px-6">
         <div className="max-w-screen-md mx-auto">
           {/* Header Section */}
-          <div className="text-center mb-16">
+          <div className="text-center mb-8 md:mb-10">
             <motion.p
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8 }}
-              className="font-sans text-xs font-bold tracking-[0.3em] text-brand-secondary uppercase mb-6"
+              className="font-sans text-xs font-bold tracking-[0.3em] text-brand-secondary uppercase mb-3"
             >
               Privacy Policy
             </motion.p>
@@ -25,7 +25,7 @@ export default function PrivacyPage() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.2 }}
-              className="font-display text-4xl md:text-5xl text-brand-primary"
+              className="font-display text-[28px] md:text-[40px] text-brand-primary"
             >
               개인정보 처리방침
             </motion.h1>

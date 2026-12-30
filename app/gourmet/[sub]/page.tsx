@@ -22,5 +22,5 @@ export default async function GourmetSubPage({ params }: { params: Promise<{ sub
   const sub = findSub((await params).sub);
   if (!sub) notFound();
   const { tabs, posts } = await loadSection(GOURMET, sub);
-  return <CategoryClient kicker={GOURMET.label} title={sub.label} tabs={tabs} posts={posts} />;
+  return <CategoryClient title={sub.label} tabs={tabs} posts={posts} />;
 }

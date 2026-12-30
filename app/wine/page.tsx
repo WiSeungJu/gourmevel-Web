@@ -9,5 +9,5 @@ export const metadata: Metadata = { title: "Wine | Gourmevel" };
 
 export default async function WinePage() {
   const { posts } = await loadSection(WINE);
-  return <CategoryClient kicker="Category" title={WINE.label} posts={posts} />;
+  return <CategoryClient title={WINE.label} posts={posts} />;
 }

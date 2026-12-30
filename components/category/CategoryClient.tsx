@@ -20,12 +20,10 @@ export interface CategoryTab {
 }
 
 export default function CategoryClient({
-  kicker,
   title,
   tabs = [],
   posts,
 }: {
-  kicker: string;
   title: string;
   tabs?: CategoryTab[];
   posts: NaverPost[];
@@ -41,7 +39,7 @@ export default function CategoryClient({
       <Header />
 
       <main className="pb-32 md:pb-40">
-        <PageHeader kicker={kicker} title={title} />
+        <PageHeader title={title} />
 
         <section className="px-6 md:px-10">
           <div className="max-w-[1200px] mx-auto">
@@ -49,7 +47,7 @@ export default function CategoryClient({
               <FadeIn>
                 <nav
                   aria-label={`${title} 하위 카테고리`}
-                  className="flex flex-wrap justify-center gap-x-9 gap-y-3 pb-6 border-b border-ink/10"
+                  className="flex flex-wrap justify-center gap-x-9 gap-y-3 pb-4 border-b border-ink/10"
                 >
                   {tabs.map((t) => (
                     <Link
@@ -69,7 +67,7 @@ export default function CategoryClient({
               </FadeIn>
             )}
 
-            <p className="kicker text-ink/50 text-center mt-8 mb-14 md:mb-16 tabular-nums">
+            <p className="kicker text-ink/50 text-center mt-4 mb-6 md:mb-8 tabular-nums">
               {pad2(posts.length)} Posts
             </p>
 

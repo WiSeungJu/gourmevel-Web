@@ -48,15 +48,11 @@ export default function ReviewsClient({
       <Header />
 
       <main className="pb-32 md:pb-40">
-        <PageHeader
-          kicker="Dining Journal"
-          title="Reviews"
-          description="엄선된 다이닝 공간에서의 미식 경험. 공간과 코스, 페어링까지 한 편의 기록으로 담았습니다."
-        />
+        <PageHeader title="Reviews" />
 
         {/* Featured */}
         {featured.length > 0 && (
-          <section className="px-6 md:px-10 pb-28 md:pb-36">
+          <section className="px-6 md:px-10 pb-14 md:pb-20">
             <div className="max-w-[1200px] mx-auto">
               <SectionTitle kicker="Featured" title="Signature Tables" />
               <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-16">
@@ -93,10 +89,8 @@ export default function ReviewsClient({
         {/* Naver archive */}
         <section className="px-6 md:px-10">
           <div className="max-w-[1200px] mx-auto">
-            <SectionTitle kicker="From the Naver Journal" title="The Archive" href={NAVER_BLOG_URL} hrefLabel="Naver Blog" external />
-
             {categories.length > 0 && (
-              <FadeIn className="flex flex-wrap justify-center gap-x-8 gap-y-3 mb-14 md:mb-16 pb-6 border-b border-ink/10">
+              <FadeIn className="flex flex-wrap justify-center gap-x-8 gap-y-3 mb-6 md:mb-8 pb-4 border-b border-ink/10">
                 {filters.map((f) => {
                   const active = activeCategory === f.no;
                   return (
@@ -140,6 +134,19 @@ export default function ReviewsClient({
                   className="inline-block nav-label !text-[12px] border border-ink/25 px-9 py-4 hover:bg-ink hover:text-paper hover:border-ink transition-colors duration-700 ease-calm"
                 >
                   Visit Naver Blog
+                </a>
+              </div>
+            )}
+
+            {posts.length > 0 && (
+              <div className="mt-14 md:mt-20 text-center">
+                <a
+                  href={NAVER_BLOG_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="kicker text-ink/60 hover:text-green transition-colors duration-500 u-line"
+                >
+                  Naver Blog
                 </a>
               </div>
             )}

@@ -52,7 +52,6 @@ export default function ContactPage() {
 
       <main className="flex-grow pb-32 md:pb-40">
         <PageHeader
-          kicker="Get in Touch"
           title="Start a Conversation"
           description="숨겨진 맛집으로의 초대든, 창의적인 협업 제안이든 — 우리는 언제나 들을 준비가 되어 있습니다."
         />

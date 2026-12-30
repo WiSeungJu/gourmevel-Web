@@ -8,7 +8,7 @@ import Footer from "@/components/layout/Footer";
 import { NaverPost } from "@/sanity/lib/naver";
 import { Article, imageUrl } from "@/components/article/shared";
 import NumberedStories from "@/components/article/NumberedStories";
-import NaverCard from "@/components/reviews/NaverCard";
+import MonthlyPosts from "@/components/home/MonthlyPosts";
 import { FadeIn, SectionTitle } from "@/components/ui/editorial";
 import { GOURMET, subHref } from "@/lib/categories";
 
@@ -61,10 +61,10 @@ export default function HomeClient({
     <div data-home className="bg-paper text-ink min-h-screen">
       <Header />
 
-      <main className="pt-24 md:pt-28 pb-32 md:pb-40 [&>section:first-of-type]:pt-12 md:[&>section:first-of-type]:pt-16">
+      <main className="pt-24 md:pt-32 pb-32 md:pb-40 [&>section:first-of-type]:pt-0">
         {/* Latest stories — numbered contents */}
         {stories.length > 0 && (
-          <section className="px-6 md:px-10 pt-20 md:pt-36">
+          <section className="px-6 md:px-10 pt-14 md:pt-[88px]">
             <div className="max-w-screen-xl mx-auto">
               <SectionTitle kicker="Contents" title="Latest" href="/reviews" hrefLabel="View all" />
               <NumberedStories articles={stories} />
@@ -74,36 +74,20 @@ export default function HomeClient({
 
         {/* Monthly new posts — e.g. "Nov. New Post" */}
         {monthly && monthly.posts.length > 0 && (
-          <section className="px-6 md:px-10 pt-20 md:pt-36">
+          <section className="px-6 md:px-10 pt-14 md:pt-[88px]">
             <div className="max-w-screen-xl mx-auto">
-              {/* 왼쪽: 달·제목 / 오른쪽: 전체 보기 */}
-              <FadeIn className="mb-8 md:mb-12 flex items-end justify-between gap-4">
-                <div>
-                  <p className="kicker text-green">
-                    {FULL_MONTH[monthly.label] ?? monthly.label} {monthly.year}
-                  </p>
-                  <h2 className="font-display text-[28px] md:text-[40px] leading-tight mt-2 md:mt-3">New Post</h2>
-                </div>
-                <Link href="/reviews" className="kicker text-ink/60 hover:text-green transition-colors duration-500 u-line whitespace-nowrap mb-1.5 md:mb-2.5">
-                  All posts →
-                </Link>
-              </FadeIn>
-              {/* 폰: 옆으로 넘겨 보는 한 줄 / 데스크톱: 3열 */}
-              <div className="-mx-6 px-6 flex gap-4 overflow-x-auto overflow-y-hidden overscroll-x-contain snap-x snap-mandatory scroll-px-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:px-0 md:grid md:grid-cols-3 md:gap-x-8 md:gap-y-14 md:overflow-visible">
-                {monthly.posts.slice(0, 6).map((post, i) => (
-                  <div key={post.id} className="w-[76%] shrink-0 snap-start md:w-auto">
-                    <NaverCard post={post} delay={(i % 3) * 0.1} />
-                  </div>
-                ))}
-              </div>
+              <MonthlyPosts
+                kicker={`${FULL_MONTH[monthly.label] ?? monthly.label} ${monthly.year}`}
+                posts={monthly.posts}
+              />
               {/* About 배너와 구분하는 가는 선 */}
-              <div className="mt-14 md:mt-20 border-t border-ink/15" />
+              <div className="mt-10 md:mt-14 border-t border-ink/15" />
             </div>
           </section>
         )}
 
         {/* About banner */}
-        <section className="px-6 md:px-10 pt-20 md:pt-36">
+        <section className="px-6 md:px-10 pt-14 md:pt-[88px]">
           <FadeIn className="max-w-screen-xl mx-auto">
             <Link href="/about" className="group relative block aspect-[4/3] md:aspect-[16/5] overflow-hidden bg-ink">
               <Image src="/place.jpg" alt="About Gourmevel" fill sizes="(max-width: 1280px) 100vw, 1280px" className="object-cover opacity-80 img-soft" />
@@ -117,7 +101,7 @@ export default function HomeClient({
         </section>
 
         {/* Category */}
-        <section className="px-6 md:px-10 pt-20 md:pt-36">
+        <section className="px-6 md:px-10 pt-14 md:pt-[88px]">
           <div className="max-w-screen-xl mx-auto">
             <SectionTitle title="Magazine Category" />
             <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
@@ -144,7 +128,7 @@ export default function HomeClient({
 
         {/* Instagram */}
         {instaPosts.length > 0 && (
-          <section className="px-6 md:px-10 pt-20 md:pt-36">
+          <section className="px-6 md:px-10 pt-14 md:pt-[88px]">
             <div className="max-w-screen-xl mx-auto">
               <SectionTitle
                 kicker="Daily Cuts"

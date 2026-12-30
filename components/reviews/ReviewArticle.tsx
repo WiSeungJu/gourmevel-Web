@@ -562,12 +562,12 @@ export default async function ReviewArticle({ id, lang }: { id: string; lang: An
             place={a.place?.address}
           />
         ) : (
-          <header className="px-6 pt-36 md:pt-44 pb-4 text-center">
+          <header className="px-6 pt-24 md:pt-32 pb-4 text-center">
             <p className="kicker text-ink/60 tabular-nums">
               {a.category && <span className="text-green mr-3">{a.category}</span>}
               {date}
             </p>
-            <h1 className="font-display text-[32px] md:text-[48px] leading-[1.25] max-w-3xl mx-auto mt-6 text-balance break-keep">
+            <h1 className="font-display text-[28px] md:text-[40px] leading-[1.25] max-w-3xl mx-auto mt-3 md:mt-4 text-balance break-keep">
               {a.title}
             </h1>
           </header>
