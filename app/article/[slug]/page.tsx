@@ -90,7 +90,7 @@ export default async function ArticlePage({ params }: PageProps) {
 
   return (
     <div className="min-h-screen bg-paper text-ink">
-      <Header />
+      <Header back />
 
       <main>
         <header className="px-6 pt-40 md:pt-48 pb-14 md:pb-16 text-center">

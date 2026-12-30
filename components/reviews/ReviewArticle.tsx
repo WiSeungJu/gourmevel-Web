@@ -550,7 +550,7 @@ export default async function ReviewArticle({ id, lang }: { id: string; lang: An
           __html: JSON.stringify(jsonLd(a, lang)).replace(/</g, "\\u003c"),
         }}
       />
-      <Header overlay={!!a.cover} />
+      <Header overlay={!!a.cover} back />
       <main>
         {a.cover ? (
           <ReviewHero
@@ -624,6 +624,8 @@ function LangSwitch({ id, lang, langs, note }: { id: string; lang: AnyLocale; la
           <Link
             key={l}
             href={reviewPath(id, l)}
+            // 언어를 바꿔도 뒤로가기는 목록으로
+            replace
             data-ga="lang_switch"
             data-ga-from={lang}
             data-ga-to={l}

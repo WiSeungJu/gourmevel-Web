@@ -1,11 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import NaverCard from "@/components/reviews/NaverCard";
 import { NaverPost, NAVER_BLOG_URL } from "@/sanity/lib/naver";
+import { restoredView, saveView } from "@/lib/backNav";
 import { FadeIn, PageHeader, pad2 } from "@/components/ui/editorial";
 
 const PAGE = 12;
@@ -28,7 +30,10 @@ export default function CategoryClient({
   tabs?: CategoryTab[];
   posts: NaverPost[];
 }) {
-  const [shown, setShown] = useState(PAGE);
+  const pathname = usePathname();
+  // 글에서 뒤로 오면 펼쳐 둔 만큼 그대로
+  const [shown, setShown] = useState(() => restoredView(pathname, PAGE));
+  useEffect(() => saveView(pathname, shown), [pathname, shown]);
   const visible = posts.slice(0, shown);
 
   return (

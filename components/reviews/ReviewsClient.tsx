@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import Header from "@/components/layout/Header";
@@ -8,6 +9,7 @@ import Footer from "@/components/layout/Footer";
 import { NaverPost, NaverCategory, NAVER_BLOG_URL } from "@/sanity/lib/naver";
 import { Article, ArticleLink, imageUrl } from "@/components/article/shared";
 import NaverCard from "@/components/reviews/NaverCard";
+import { restoredView, saveView } from "@/lib/backNav";
 import { EASE, FadeIn, ImagePlaceholder, PageHeader, SectionTitle, fmtDate } from "@/components/ui/editorial";
 
 interface ReviewsClientProps {
@@ -21,8 +23,10 @@ export default function ReviewsClient({
   naverPosts = [],
   naverCategories = [],
 }: ReviewsClientProps) {
+  const pathname = usePathname();
   // 선택된 카테고리(null = 전체). 실제 글이 존재하는 카테고리만 필터로 노출.
-  const [activeCategory, setActiveCategory] = useState<number | null>(null);
+  const [activeCategory, setActiveCategory] = useState<number | null>(() => restoredView(pathname, null));
+  useEffect(() => saveView(pathname, activeCategory), [pathname, activeCategory]);
   const usedCategoryNos = new Set(
     naverPosts.map((p) => p.categoryNo).filter((n): n is number => typeof n === "number")
   );
