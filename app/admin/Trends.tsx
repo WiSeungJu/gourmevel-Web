@@ -1,10 +1,16 @@
 // 추세 분석 섹션
 import type { Dashboard, Mover, QueryMove, WeekSeries } from "@/lib/admin/dashboard";
 import { buildSummary } from "@/lib/admin/summary";
+import { BarChart, Heatmap } from "./Charts";
 import { Card, Empty, Missing, n, pct } from "./ui";
 
-const DAY = ["일", "월", "화", "수", "목", "금", "토"];
-const DAY_ORDER = [1, 2, 3, 4, 5, 6, 0]; // 월요일부터
+/** ISO 주 "202652" → 그 주 월요일 */
+function mondayOf(week: string) {
+  const d = new Date(Date.UTC(Number(week.slice(0, 4)), 0, 4));
+  d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7) + (Number(week.slice(4)) - 1) * 7);
+  return d;
+}
+const md = (d: Date) => `${d.getUTCMonth() + 1}/${d.getUTCDate()}`;
 
 export function Summary({ data }: { data: Dashboard }) {
   const lines = buildSummary(data);
@@ -98,7 +104,7 @@ export function TrendSections({ data }: { data: Dashboard }) {
 
       <div className="grid lg:grid-cols-3 gap-6">
         <Card title="요일·시간대" note="방문자" className="lg:col-span-2">
-          <Missing s={t.heatmap}>{(g) => <Heatmap g={g} />}</Missing>
+          <Missing s={t.heatmap}>{(g) => (g.flat().some(Boolean) ? <Heatmap g={g} /> : <Empty />)}</Missing>
         </Card>
         <Card title="끝까지 읽은 비율" note="방문자 5명 이상">
           {t.readRate.best.length ? (
@@ -168,7 +174,6 @@ function Weekly({ weeks, series }: { weeks: string[]; series: WeekSeries[] }) {
   return (
     <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-x-8 gap-y-6">
       {series.map((s) => {
-        const max = Math.max(...s.values, 1);
         const last = s.values.at(-2) ?? 0;
         const before = s.values.at(-3) ?? 0;
         const diff = before ? (last - before) / before : undefined;
@@ -189,58 +194,29 @@ function Weekly({ weeks, series }: { weeks: string[]; series: WeekSeries[] }) {
                 )}
               </p>
             </div>
-            <div className="flex items-end gap-[3px] h-16 mt-2">
-              {s.values.map((v, i) => (
-                <div
-                  key={weeks[i]}
-                  title={`${weeks[i].slice(0, 4)}년 ${Number(weeks[i].slice(4))}주차 · ${n(v)}`}
-                  className={`flex-1 rounded-sm ${i === s.values.length - 1 ? "bg-green/35" : "bg-green/75"}`}
-                  style={{ height: `${Math.max(2, (v / max) * 100)}%` }}
-                />
-              ))}
-            </div>
+            <BarChart
+              label={s.label}
+              height={84}
+              axis={false}
+              axisLabels={4}
+              bars={s.values.map((v, i) => {
+                const from = mondayOf(weeks[i]);
+                const to = new Date(from.getTime() + 6 * 86400e3);
+                const now = i === s.values.length - 1;
+                return {
+                  key: weeks[i],
+                  axis: md(from),
+                  title: `${md(from)}~${md(to)}${now ? " 집계 중" : ""}`,
+                  value: v,
+                  rows: [{ label: s.label.replace(/ \(.*\)/, ""), value: n(v) }],
+                  partial: now,
+                };
+              })}
+            />
           </div>
         );
       })}
     </div>
-  );
-}
-
-function Heatmap({ g }: { g: number[][] }) {
-  const max = Math.max(...g.flat(), 0);
-  if (!max) return <Empty />;
-  return (
-    <div className="overflow-x-auto">
-      <div className="min-w-[560px]">
-        <div className="grid grid-cols-[28px_repeat(24,1fr)] gap-[2px] text-[10px] text-ink/40">
-          <span />
-          {Array.from({ length: 24 }, (_, h) => (
-            <span key={h} className="text-center">
-              {h % 3 === 0 ? h : ""}
-            </span>
-          ))}
-          {DAY_ORDER.map((d) => (
-            <Row key={d} label={DAY[d]} values={g[d]} max={max} />
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function Row({ label, values, max }: { label: string; values: number[]; max: number }) {
-  return (
-    <>
-      <span className="text-[11px] text-ink/50 leading-[18px]">{label}</span>
-      {values.map((v, h) => (
-        <span
-          key={h}
-          title={`${label}요일 ${h}시 · ${n(v)}명`}
-          className="h-[18px] rounded-[2px] bg-green"
-          style={{ opacity: v ? 0.12 + (v / max) * 0.88 : 0.05 }}
-        />
-      ))}
-    </>
   );
 }
 

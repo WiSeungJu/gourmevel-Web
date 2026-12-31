@@ -5,6 +5,7 @@
 //   GSC_SITE                    : Search Console 속성 (기본 sc-domain:gourmevel.com)
 import "server-only";
 import { createSign } from "crypto";
+import { unstable_cache } from "next/cache";
 
 type ServiceAccount = { client_email: string; private_key: string };
 
@@ -48,9 +49,16 @@ const SCOPES = [
 ].join(" ");
 
 let cached: { token: string; exp: number } | null = null;
+let issuing: Promise<string> | null = null;
 
-async function accessToken(): Promise<string> {
-  if (cached && cached.exp > Date.now() + 60_000) return cached.token;
+/** 여러 요청이 한꺼번에 와도 토큰은 한 번만 받는다 */
+function accessToken(): Promise<string> {
+  if (cached && cached.exp > Date.now() + 60_000) return Promise.resolve(cached.token);
+  issuing ??= issueToken().finally(() => (issuing = null));
+  return issuing;
+}
+
+async function issueToken(): Promise<string> {
   const o = oauth();
   if (o) {
     const res = await fetch("https://oauth2.googleapis.com/token", {
@@ -103,6 +111,26 @@ async function call<T>(url: string, body: object): Promise<T> {
   return j as T;
 }
 
+/** GA4 는 속성마다 동시에 10개까지만 받아 준다. 기간을 미리 불러올 때 넘지 않게 줄을 세운다 */
+const GA_MAX = 8;
+let running = 0;
+const waiting: (() => void)[] = [];
+async function gaSlot<T>(f: () => Promise<T>): Promise<T> {
+  if (running >= GA_MAX) await new Promise<void>((go) => waiting.push(go));
+  else running++;
+  try {
+    return await f();
+  } finally {
+    const next = waiting.shift();
+    if (next) next(); // 자리를 그대로 넘긴다
+    else running--;
+  }
+}
+
+/** 같은 질문은 10분 동안 저장해 둔 답을 쓴다. 시각을 키에 넣어 한 시간 넘게 묵은 값은 나오지 않는다 */
+const hourKey = () => new Date().toISOString().slice(0, 13);
+const TTL = 600;
+
 // ---------- GA4 ----------
 
 export type Row = { dims: string[]; mets: number[] };
@@ -128,7 +156,10 @@ export type GaQuery = {
   eventNames?: string[];
 };
 
-export async function ga(q: GaQuery): Promise<Row[]> {
+const gaCached = unstable_cache(async (q: GaQuery, hour: string) => (void hour, gaSlot(() => gaFetch(q))), ["admin-ga"], { revalidate: TTL });
+export const ga = (q: GaQuery): Promise<Row[]> => gaCached(q, hourKey());
+
+async function gaFetch(q: GaQuery): Promise<Row[]> {
   const filter = q.eventName
     ? { filter: { fieldName: "eventName", stringFilter: { value: q.eventName } } }
     : q.eventNames
@@ -164,7 +195,15 @@ export async function gaRealtime(): Promise<Row[]> {
 
 export type GscRow = { keys: string[]; clicks: number; impressions: number; ctr: number; position: number };
 
-export async function gsc(dimensions: string[], start: string, end: string, rowLimit = 25): Promise<GscRow[]> {
+const gscCached = unstable_cache(
+  async (dimensions: string[], start: string, end: string, rowLimit: number, hour: string) => (void hour, gscFetch(dimensions, start, end, rowLimit)),
+  ["admin-gsc"],
+  { revalidate: TTL },
+);
+export const gsc = (dimensions: string[], start: string, end: string, rowLimit = 25): Promise<GscRow[]> =>
+  gscCached(dimensions, start, end, rowLimit, hourKey());
+
+async function gscFetch(dimensions: string[], start: string, end: string, rowLimit: number): Promise<GscRow[]> {
   const site = process.env.GSC_SITE || "sc-domain:gourmevel.com";
   const r = await call<{ rows?: GscRow[] }>(
     `https://www.googleapis.com/webmasters/v3/sites/${encodeURIComponent(site)}/searchAnalytics/query`,

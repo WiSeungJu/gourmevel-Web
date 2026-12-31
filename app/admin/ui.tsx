@@ -6,7 +6,7 @@ export const pct = (v: number) => `${(v * 100).toFixed(1)}%`;
 
 export function Card({ title, note, className = "", children }: { title: string; note?: string; className?: string; children: React.ReactNode }) {
   return (
-    <section className={`bg-white/70 border border-ink/10 rounded-xl p-5 md:p-6 ${className}`}>
+    <section className={`min-w-0 bg-white/70 border border-ink/10 rounded-xl p-5 md:p-6 ${className}`}>
       <div className="flex items-baseline justify-between gap-3 mb-4">
         <h2 className="text-[15px] font-medium">{title}</h2>
         {note && <p className="text-[12px] text-ink/45">{note}</p>}

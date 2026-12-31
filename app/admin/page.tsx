@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { connection } from "next/server";
 import { adminConfigured, whoami } from "@/lib/admin/auth";
 import { listDrafts } from "@/lib/admin/drafts";
 import { CUSTOM_EVENTS, loadDashboard, type Dashboard, type Row, type Section } from "@/lib/admin/dashboard";
 import LoginForm from "./LoginForm";
 import AdminNav from "./AdminNav";
+import { BarChart, type Bar } from "./Charts";
+import PeriodTabs from "./PeriodTabs";
 import { Card, Empty, Missing, n, pct } from "./ui";
 import { TrendSections, Summary } from "./Trends";
 
-export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Admin | Gourmevel", robots: { index: false, follow: false } };
 
 const PERIODS = [7, 30, 90];
@@ -17,6 +19,7 @@ const LANG_LABEL: Record<string, string> = { ko: "한국어", en: "English", ja:
 const mins = (sec: number) => (sec >= 60 ? `${Math.floor(sec / 60)}분 ${Math.round(sec % 60)}초` : `${Math.round(sec)}초`);
 
 export default async function AdminPage({ searchParams }: { searchParams: Promise<{ d?: string }> }) {
+  await connection(); // 요청마다 그린다 (force-dynamic 을 쓰면 구글 답 저장까지 꺼진다)
   const who = await whoami();
   if (!who) return <LoginForm configured={adminConfigured()} />;
   const admin = who === "admin";
@@ -30,21 +33,13 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
     <div className="min-h-screen bg-paper text-ink">
       <AdminNav who={who} active="dashboard" waiting={waiting.length} />
 
-      <main className="max-w-[1280px] mx-auto px-5 md:px-8 py-8 md:py-10 space-y-6">
-        <div className="flex flex-wrap items-center justify-between gap-3 min-h-[42px]">
+      <main className="group max-w-[1280px] mx-auto px-5 md:px-8 py-8 md:py-10">
+        <div className="flex flex-wrap items-center justify-between gap-3 min-h-[42px] mb-6">
           <h1 className="font-display text-[26px] md:text-[30px]">대시보드</h1>
-          <div className="flex items-center gap-1 text-[13px] bg-white/70 border border-ink/10 rounded-full p-1">
-            {PERIODS.map((p) => (
-              <Link
-                key={p}
-                href={`/admin?d=${p}`}
-                className={`px-4 py-1.5 rounded-full ${p === days ? "bg-ink text-paper" : "text-ink/60 hover:text-ink"}`}
-              >
-                {p}일
-              </Link>
-            ))}
-          </div>
+          <PeriodTabs periods={PERIODS} days={days} />
         </div>
+        {/* 다른 기간을 불러오는 동안 이전 숫자는 흐리게 남겨 둔다 */}
+        <div className="space-y-6 transition-opacity duration-200 group-has-[[data-pending]]:opacity-40">
         {admin && !data.cfg.ga && <Setup data={data} />}
         {waiting.length > 0 && (
           <Link
@@ -105,6 +100,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
         <Card title="번역 현황">
           <Translations data={data} />
         </Card>
+        </div>
       </main>
     </div>
   );
@@ -166,34 +162,38 @@ function Overview({ data }: { data: Dashboard }) {
   );
 }
 
+const WEEKDAY = ["일", "월", "화", "수", "목", "금", "토"];
+
+/** GA 는 방문자가 없던 날을 빼고 준다 → 첫 데이터부터 오늘까지 빈 날을 0으로 채운다 */
+function dailyBars(rows: Row[]): Bar[] {
+  const by = new Map(rows.map((r) => [r.dims[0], r.mets]));
+  const first = rows[0].dims[0];
+  const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10).replaceAll("-", "");
+  const out: Bar[] = [];
+  const d = new Date(`${first.slice(0, 4)}-${first.slice(4, 6)}-${first.slice(6)}T00:00:00Z`);
+  for (; out.length < 400; d.setUTCDate(d.getUTCDate() + 1)) {
+    const key = d.toISOString().slice(0, 10).replaceAll("-", "");
+    if (key > today) break;
+    const [users, views] = by.get(key) ?? [0, 0];
+    const md = `${d.getUTCMonth() + 1}/${d.getUTCDate()}`;
+    out.push({
+      key,
+      axis: md,
+      title: `${md} (${WEEKDAY[d.getUTCDay()]})${key === today ? " 집계 중" : ""}`,
+      value: users,
+      rows: [
+        { label: "방문자", value: `${n(users)}명` },
+        { label: "페이지뷰", value: `${n(views)}회` },
+      ],
+      partial: key === today,
+    });
+  }
+  return out;
+}
+
 function Daily({ s }: { s: Section<Row[]> | null }) {
   return (
-    <Missing s={s}>
-      {(rows) => {
-        if (!rows.length) return <Empty />;
-        const max = Math.max(...rows.map((r) => r.mets[0]), 1);
-        const W = 100 / Math.max(rows.length, 14); // 데이터가 며칠뿐이어도 막대가 화면을 꽉 채우지 않게
-        return (
-          <div>
-            <svg viewBox="0 0 100 40" preserveAspectRatio="none" className="w-full h-44">
-              {rows.map((r, i) => {
-                const h = (r.mets[0] / max) * 38;
-                return (
-                  <rect key={r.dims[0]} x={i * W + W * 0.15} y={40 - h} width={W * 0.7} height={h} className="fill-green/80">
-                    <title>{`${r.dims[0].slice(4, 6)}/${r.dims[0].slice(6)} · 방문자 ${n(r.mets[0])} · 페이지뷰 ${n(r.mets[1])}`}</title>
-                  </rect>
-                );
-              })}
-            </svg>
-            <div className="flex justify-between text-[11px] text-ink/40 mt-1 tabular-nums">
-              <span>{`${rows[0].dims[0].slice(4, 6)}/${rows[0].dims[0].slice(6)}`}</span>
-              <span>최대 {n(max)}명</span>
-              <span>{`${rows.at(-1)!.dims[0].slice(4, 6)}/${rows.at(-1)!.dims[0].slice(6)}`}</span>
-            </div>
-          </div>
-        );
-      }}
-    </Missing>
+    <Missing s={s}>{(rows) => (rows.length ? <BarChart bars={dailyBars(rows)} label="일별 방문자" minSlots={8} axisLabels={8} /> : <Empty />)}</Missing>
   );
 }
 

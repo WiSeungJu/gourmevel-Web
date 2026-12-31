@@ -50,6 +50,22 @@ export async function loadDashboard(days: number) {
 
   const KPI = ["activeUsers", "screenPageViews", "sessions", "userEngagementDuration", "newUsers"];
 
+  // Search Console (데이터가 2~3일 늦게 들어온다)
+  const gEnd = iso(1);
+  const gStart = iso(days);
+  const gscAll = cfg.gsc
+    ? Promise.all([
+        safe(() => gsc(["query"], gStart, gEnd, 30)),
+        safe(() => gsc(["page"], gStart, gEnd, 15)),
+        safe(() => gsc(["country"], gStart, gEnd, 10)),
+        safe(() => gsc(["date"], gStart, gEnd, 400)),
+      ])
+    : Promise.resolve([null, null, null, null] as const);
+
+  // 추세는 글 목록이 있어야 정리되지만, 구글에 묻는 것은 지금 같이 시작한다
+  let ready!: (v: { titles: Record<string, string>; posts: PostStat[] }) => void;
+  const trendsAll = loadTrends(days, cfg, new Promise((res) => (ready = res)));
+
   const [kpi, kpiPrev, daily, pages, reads, countries, sources, devices, events, realtime, postTitles] =
     await Promise.all([
       cfg.ga ? safe(() => ga({ metrics: KPI, start })) : null,
@@ -107,19 +123,8 @@ export async function loadDashboard(days: number) {
   const aiSources =
     sources && sources.ok ? sources.data.filter((r) => AI_SOURCE.test(r.dims[0])) : [];
 
-  // Search Console (데이터가 2~3일 늦게 들어온다)
-  const gEnd = iso(1);
-  const gStart = iso(days);
-  const [queries, gscPages, gscCountries, gscDaily] = cfg.gsc
-    ? await Promise.all([
-        safe(() => gsc(["query"], gStart, gEnd, 30)),
-        safe(() => gsc(["page"], gStart, gEnd, 15)),
-        safe(() => gsc(["country"], gStart, gEnd, 10)),
-        safe(() => gsc(["date"], gStart, gEnd, 400)),
-      ])
-    : [null, null, null, null];
-
-  const trends = await loadTrends(days, cfg, postTitles.ok ? postTitles.data : {}, posts && posts.ok ? posts.data.list : []);
+  ready({ titles: postTitles.ok ? postTitles.data : {}, posts: posts && posts.ok ? posts.data.list : [] });
+  const [[queries, gscPages, gscCountries, gscDaily], trends] = await Promise.all([gscAll, trendsAll]);
 
   const translated = {
     en: index.en.length,
@@ -183,11 +188,21 @@ export type WeekSeries = { label: string; hint?: string; values: number[] };
 async function loadTrends(
   days: number,
   cfg: ReturnType<typeof googleConfigured>,
-  titles: Record<string, string>,
-  posts: PostStat[],
+  base: Promise<{ titles: Record<string, string>; posts: PostStat[] }>,
 ) {
   const weeks = lastWeeks();
   const since = `${weeks.length * 7 - 1}daysAgo`;
+
+  const searchRows = cfg.gsc
+    ? safe(() =>
+        Promise.all([
+          gsc(["query"], iso(days), iso(1), 1000),
+          gsc(["query"], iso(days * 2), iso(days + 1), 1000),
+          gsc(["page"], iso(days), iso(1), 300),
+        ]),
+      )
+    : null;
+  const abroad = cfg.gsc ? safe(() => gsc(["date", "country"], iso(weeks.length * 7 - 1), iso(1), 25000)) : null;
 
   const [prevPages, heat, wkPages, wkSources, wkCountries] = await Promise.all([
     cfg.ga
@@ -198,6 +213,8 @@ async function loadTrends(
     cfg.ga ? safe(() => ga({ dimensions: ["isoYearIsoWeek", "sessionSource"], metrics: ["sessions"], start: since, limit: 5000 })) : null,
     cfg.ga ? safe(() => ga({ dimensions: ["isoYearIsoWeek", "country"], metrics: ["activeUsers"], start: since, limit: 5000 })) : null,
   ]);
+
+  const { titles, posts } = await base;
 
   // 1. 뜨는 글 / 지는 글
   const movers: Section<{ up: Mover[]; down: Mover[] }> | null =
@@ -225,13 +242,11 @@ async function loadTrends(
         : null;
 
   // 2. 검색어 추세 (Search Console 은 예전 데이터가 이미 있다)
-  const search = cfg.gsc
+  const search = searchRows
     ? await safe(async () => {
-        const [cur, prev, pagesCur] = await Promise.all([
-          gsc(["query"], iso(days), iso(1), 1000),
-          gsc(["query"], iso(days * 2), iso(days + 1), 1000),
-          gsc(["page"], iso(days), iso(1), 300),
-        ]);
+        const got = await searchRows;
+        if (!got.ok) throw new Error(got.error);
+        const [cur, prev, pagesCur] = got.data;
         const prevMap = new Map(prev.map((r) => [r.keys[0], r]));
         const fresh = cur
           .filter((r) => !prevMap.has(r.keys[0]))
@@ -305,8 +320,10 @@ async function loadTrends(
           }
           series.push({ label: "해외 방문자", values: v });
         }
-        if (cfg.gsc) {
-          const rows = await gsc(["date", "country"], iso(weeks.length * 7 - 1), iso(1), 25000);
+        if (abroad) {
+          const got = await abroad;
+          if (!got.ok) throw new Error(got.error);
+          const rows = got.data;
           const v = zero();
           for (const r of rows) {
             const i = idx.get(isoWeekKey(r.keys[0]));
