@@ -37,7 +37,6 @@ const COLS = [
     links: [
       { label: "개인정보처리방침", href: "/privacy" },
       { label: "이용약관", href: "/terms" },
-      { label: "Media Kit", href: "/files/Gourmevel-MediaKit.pdf", external: true },
     ],
   },
 ];

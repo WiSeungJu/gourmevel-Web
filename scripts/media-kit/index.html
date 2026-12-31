@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>Gourmevel Media Kit 2026</title>
+<!-- 미디어킷 원본. About 페이지와 같은 린넨·자수·점 그림을 쓴다. build.sh 로 PDF 를 만든다 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Petit+Formal+Script&display=block">
+<style>
+@font-face { font-family: Pretendard; font-weight: 45 920; src: url(/node_modules/pretendard/dist/web/variable/woff2/PretendardVariable.woff2); }
+@page { size: 297mm 210mm; margin: 0; }
+:root { --paper: #F2F1ED; --ink: #222220; --green: #23422B; }
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-family: Pretendard, sans-serif; color: var(--ink); background: var(--paper); word-break: keep-all; }
+section { position: relative; width: 297mm; height: 210mm; overflow: hidden; break-after: page; background: var(--paper); }
+section:last-of-type { break-after: auto; }
+.cloth { position: absolute; inset: 0; width: 100%; height: 100%; }
+.center { position: absolute; left: 0; right: 0; text-align: center; }
+.kicker { font-size: 8pt; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; color: var(--green); }
+h2 { font-size: 27pt; font-weight: 600; letter-spacing: -.025em; line-height: 1.25; }
+h3 { font-size: 18pt; font-weight: 500; letter-spacing: -.015em; line-height: 1.4; }
+p { font-size: 10.5pt; line-height: 1.9; }
+.soft { color: rgba(34,34,32,.7); }
+[data-sew] { display: inline-block; line-height: 0; white-space: nowrap; }
+[data-sew] canvas { max-width: none; vertical-align: top; filter: drop-shadow(0 1px .6px rgba(34,32,22,.5)) drop-shadow(1px 3px 3px rgba(50,45,32,.2)); }
+canvas.run { display: block; filter: drop-shadow(0 1px .6px rgba(34,32,22,.4)); }
+.tail { position: absolute; left: calc(50% - 10px); width: 20px; }
+.three { position: absolute; left: 24mm; right: 24mm; display: grid; grid-template-columns: repeat(3, 1fr); gap: 13mm; }
+.three > div { min-width: 0; }
+
+.polaroid { --w: 80mm; position: relative; width: var(--w); padding: calc(var(--w) * .055) calc(var(--w) * .055) calc(var(--w) * .2); transform: rotate(var(--r, -3deg)); transform-origin: 50% 0; }
+.polaroid-card { position: absolute; z-index: -1; }
+.photo { position: relative; aspect-ratio: 79 / 82; overflow: hidden; background: #d9d8d8; }
+.photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.polaroid-thread { position: absolute; top: -16px; left: calc(50% - 24px); width: 48px; height: 32px; filter: drop-shadow(0 1px .5px rgba(34,32,22,.4)); }
+.cap { position: absolute; left: 0; right: 0; bottom: 0; height: calc(var(--w) * .2); display: flex; flex-direction: column; justify-content: center; text-align: center; font-size: 7pt; line-height: 1.45; color: rgba(34,34,32,.6); }
+.cap b { font-size: 8.5pt; font-weight: 600; color: var(--ink); }
+
+.types li { list-style: none; font-size: 10.5pt; line-height: 1.5; margin-top: 3.4mm; }
+</style>
+</head>
+<body>
+
+<!-- 1 -->
+<section>
+  <img class="cloth" alt="">
+  <div class="center" style="top:56mm">
+    <p class="kicker">Media Kit 2026</p>
+    <div style="font-size:74px;margin-top:11mm"><span data-sew="Curating the Senses"></span></div>
+    <p style="font-size:14.5pt;font-weight:500;margin-top:14mm;line-height:1.85;color:#2c2b27">Gourmevel은 미식(Gourmet)과 여행(Travel)의 경계에서,<br>한 접시가 식탁에 오르기까지의 이야기를 따라갑니다.</p>
+  </div>
+  <canvas class="run tail" style="bottom:0;height:38mm"></canvas>
+</section>
+
+<!-- 2 -->
+<section>
+  <div class="polaroid" style="position:absolute;left:35mm;top:48mm;--w:93mm"><div class="photo"><img style="object-position:50% 0" src="img/editor.jpg" alt=""></div></div>
+  <div style="position:absolute;left:159mm;right:26mm;top:45mm">
+    <p class="kicker">Editor’s Note</p>
+    <h3 style="font-size:22pt;line-height:1.55;margin-top:5mm">미식은 오감으로 즐기는<br>가장 고차원적인 예술입니다.</h3>
+    <p class="soft" style="margin-top:7mm">고메블은 2021년에 시작한 파인다이닝·와인 매거진입니다. 기획과 취재, 촬영, 편집까지 에디터가 직접 합니다.</p>
+    <p class="soft" style="margin-top:4mm">겉으로만 화려한 유행을 좇지 않습니다. 대신 남들과는 다른 시선으로, 저만의 기준에서 진정으로 마음을 움직였던 경험들을 수집합니다.</p>
+    <p class="soft" style="margin-top:4mm;font-size:9.5pt">Instagram &nbsp;·&nbsp; 네이버 블로그 &nbsp;·&nbsp; gourmevel.com (한국어, English, 日本語, 中文)</p>
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:12mm"><span data-sew="Seungju Wi" style="font-size:44px"></span><span class="soft" style="font-size:9.5pt">위승주 &nbsp;<span class="kicker soft">Director</span></span></div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section>
+  <img class="cloth" alt="">
+  <div class="center" style="top:27mm">
+    <p class="kicker">Audience</p>
+    <div style="font-size:150px;margin-top:3mm"><span data-sew="124"></span><span data-sew="만" data-font="300 1px Pretendard" style="font-size:92px;margin-left:5mm;position:relative;top:7mm"></span></div>
+    <p style="font-size:14pt;font-weight:500;margin-top:4mm;color:#2c2b27">과장 없이 담백하게 만든 릴스의 최고 조회수</p>
+  </div>
+  <div class="three" style="top:142mm;text-align:center">
+    <div><p style="font-size:25pt;font-weight:600;letter-spacing:-.02em;line-height:1.3">10,800</p><h3 style="font-size:12pt;margin-top:1.5mm">팔로워</h3><p style="font-size:9.5pt;color:#4b4a43">유료 광고 없이</p></div>
+    <div><p style="font-size:25pt;font-weight:600;letter-spacing:-.02em;line-height:1.3">50+</p><h3 style="font-size:12pt;margin-top:1.5mm">브랜드 협업</h3><p style="font-size:9.5pt;color:#4b4a43">캐치테이블 6회 포함</p></div>
+    <div><p style="font-size:25pt;font-weight:600;letter-spacing:-.02em;line-height:1.3">5년</p><h3 style="font-size:12pt;margin-top:1.5mm">운영 기간</h3><p style="font-size:9.5pt;color:#4b4a43">2021년 11월부터</p></div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section>
+  <div style="position:absolute;left:26mm;width:84mm;top:47mm">
+    <p class="kicker">Case</p>
+    <div style="font-size:120px;margin-top:-4mm;margin-left:-2mm"><span data-sew="6"></span></div>
+    <h3 style="font-size:22pt;margin-top:3mm">캐치테이블과<br>여섯 번</h3>
+    <p class="soft" style="margin-top:5mm">국내 대표 레스토랑 예약 플랫폼과 함께 만든 릴스입니다. 기획안부터 촬영, 편집, 전달까지 직접 했고 다시 의뢰받아 여섯 번 이어졌습니다.</p>
+    <p style="margin-top:5mm;font-weight:600">최고 조회수 11.7만</p>
+  </div>
+  <div style="position:absolute;right:24mm;top:40mm;display:grid;grid-template-columns:repeat(3,44mm);column-gap:9mm;row-gap:17mm">
+    <div class="polaroid" style="--w:44mm;--r:-3deg"><div class="photo"><img src="img/ct1.jpg" alt=""></div></div>
+    <div class="polaroid" style="--w:44mm;--r:2deg"><div class="photo"><img src="img/ct2.jpg" alt=""></div></div>
+    <div class="polaroid" style="--w:44mm;--r:-1.5deg"><div class="photo"><img src="img/ct3.jpg" alt=""></div></div>
+    <div class="polaroid" style="--w:44mm;--r:2.2deg"><div class="photo"><img src="img/ct4.jpg" alt=""></div></div>
+    <div class="polaroid" style="--w:44mm;--r:-2.4deg"><div class="photo"><img src="img/ct5.jpg" alt=""></div></div>
+    <div class="polaroid" style="--w:44mm;--r:1.6deg"><div class="photo"><img src="img/ct6.jpg" alt=""></div></div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section>
+  <img class="cloth" alt="">
+  <div class="center" style="top:15mm"><p class="kicker">Reviews</p></div>
+  <div style="position:absolute;left:33mm;right:33mm;top:39mm;display:grid;grid-template-columns:repeat(4,47mm);justify-content:space-between;row-gap:20mm">
+    <div class="polaroid" style="--w:47mm;--r:-3deg"><div class="photo"><img referrerpolicy="no-referrer" src="https://mblogthumb-phinf.pstatic.net/MjAyNTA3MTBfMjE1/MDAxNzUyMTUxNTY3MDYz.KCleVX6GRdSGMu2HAxXGywnHFKGh0pg61yif06FyeJUg.zOSxU42XJ16yhBorUXGewIvPVyfln1_dBBf_aJiezQkg.JPEG/8P8A7945.JPG?type=w966" alt=""></div><p class="cap"><b>모수 서울</b>Seoul</p></div>
+    <div class="polaroid" style="--w:47mm;--r:2deg"><div class="photo"><img referrerpolicy="no-referrer" src="https://mblogthumb-phinf.pstatic.net/MjAyNjAyMTdfMjk3/MDAxNzcxMjYyNTM2NzIx.GmmXaQxbDNxP6nMPz8hB77rIyrfIhQ_diIVIszRrCwQg.u8m2oU2MjNRmVxjvymH-ir8Pk6bsjsonzMLoqg342sEg.JPEG/8P8A5788.JPG?type=w966" alt=""></div><p class="cap"><b>Per Se</b>New York</p></div>
+    <div class="polaroid" style="--w:47mm;--r:-1.5deg"><div class="photo"><img referrerpolicy="no-referrer" src="https://mblogthumb-phinf.pstatic.net/MjAyNjAyMDNfMjU4/MDAxNzcwMDUzNDkyNDI4.PmcXbuFDY5OuUiP2sssMkFeW5BfsZbHrRSJ2McDtxXog.oXoUnM1kk1gttrU6RfbyKUexleLHWnjeHOJRq7oJlIEg.JPEG/8P8A0146.JPG?type=w966" alt=""></div><p class="cap"><b>스시 마츠모토</b>Fukuoka</p></div>
+    <div class="polaroid" style="--w:47mm;--r:3deg"><div class="photo"><img referrerpolicy="no-referrer" src="https://mblogthumb-phinf.pstatic.net/MjAyNjExMjRfMjQg/MDAxNzk1NDc4MzY3MjA1.1wuZhxgP6WWplnSbEk6a6RICJr6EZvyH_eS96-OabKog.mPLjbVNpXM3eiHJPKKIcyK_PtW3-VsVskQpQRt1PYa8g.JPEG/IMG%A3%DF9502.JPG?type=w966" alt=""></div><p class="cap"><b>Prieuré Roch</b>Nuits-Saint-Georges</p></div>
+    <div class="polaroid" style="--w:47mm;--r:2.2deg"><div class="photo"><img referrerpolicy="no-referrer" src="https://mblogthumb-phinf.pstatic.net/MjAyNjExMjZfMSAg/MDAxNzk1Njk2NzYzODQw.6LopVCCi6Fx49I7K6EJUxsuczxTIkQ-K5TyvA3vJfWYg.TAdx4gVKin0bDH-XcsculzOQvH6ytkN9sHUDEJM3_Ssg.JPEG/IMG%A3%DF9413.JPG?type=w966" alt=""></div><p class="cap"><b>야키토리 토리센</b>Osaka</p></div>
+    <div class="polaroid" style="--w:47mm;--r:-2.4deg"><div class="photo"><img referrerpolicy="no-referrer" src="https://mblogthumb-phinf.pstatic.net/MjAyNjA3MTJfNzQg/MDAxNzgzODMyMDczMjcz.q5JwN_Utdcb1XyDnf1f8t0YzBnN2shwy6A32x87n8tYg.hFDL3VHycI0phN8F6ZncE4eVxLWHPlHGQb8c-Fj9YIEg.JPEG/8P8A7397.JPG?type=w966" alt=""></div><p class="cap"><b>온재</b>Seoul</p></div>
+    <div class="polaroid" style="--w:47mm;--r:1.4deg"><div class="photo"><img referrerpolicy="no-referrer" src="https://mblogthumb-phinf.pstatic.net/MjAyNjA4MTNfMTgy/MDAxNzg2NTk3OTc2Nzc2.W8u2AGTHiiccePk4QIWza4eFz7OR7Id8w-zpz4zQlvgg.e4wyVNIF8tS4ybtRBHgoClKZMgkyGOenKZQpiiSs2Uog.JPEG/output%A3%DF1540596550.jpg?type=w966" alt=""></div><p class="cap"><b>Krug</b>Grande Cuvée 170ème</p></div>
+    <div class="polaroid" style="--w:47mm;--r:-2deg"><div class="photo"><img referrerpolicy="no-referrer" src="https://mblogthumb-phinf.pstatic.net/MjAyNTA1MjNfMTQy/MDAxNzQ3OTc4NTYwOTI4.RTjS4p1lH-Q_epVbU9DJgTpcwXXnCwwbCwrXQJLmlWMg.hM2Xn6iI06hk0phQh0uPTE_Asgje_lfyEglgxN9vd5Ag.JPEG/8P8A6822.JPG?type=w966" alt=""></div><p class="cap"><b>Sonnet</b>Seoul</p></div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section>
+  <div class="center" style="top:29mm"><p class="kicker">Partnership</p><h2 style="margin-top:3.5mm">Collaboration</h2></div>
+  <div class="three types" style="top:68mm">
+    <div><canvas class="run" style="width:100%;height:12px"></canvas><h3 style="margin-top:6mm">브랜드 에세이</h3><p class="kicker soft" style="margin-top:1.5mm">Brand Essay</p><p class="soft" style="font-size:9.5pt;margin-top:4mm">소재 수령 → 보정 → 집필 → 발행</p><ul style="margin-top:5mm"><li>고메블 특유의 스토리텔링 원고</li><li>인스타그램 피드 업로드</li><li>Social SEO 및 타겟 키워드 세팅</li></ul></div>
+    <div><canvas class="run" style="width:100%;height:12px"></canvas><h3 style="margin-top:6mm">기획 취재</h3><p class="kicker soft" style="margin-top:1.5mm">Director’s Feature</p><p class="soft" style="font-size:9.5pt;margin-top:4mm">사전 기획 → 현장 방문 → 집필 → 발행</p><ul style="margin-top:5mm"><li>현장감을 살린 심층 기획 원고</li><li>에디터 직접 촬영 및 보정</li><li>인스타그램 스토리 업로드 (링크 포함)</li></ul></div>
+    <div><canvas class="run" style="width:100%;height:12px"></canvas><h3 style="margin-top:6mm">릴스 제작</h3><p class="kicker soft" style="margin-top:1.5mm">Reels Production</p><p class="soft" style="font-size:9.5pt;margin-top:4mm">기획 → 촬영 → 편집 → 발행</p><ul style="margin-top:5mm"><li>과장된 후킹 없이, 에디터의 실제 목소리로</li><li>현장 촬영, 편집, 자막 · 썸네일</li><li>인스타그램 릴스 1편 발행</li></ul></div>
+  </div>
+  <div class="center" style="bottom:27mm"><h3>견적은 문의주세요.</h3><p class="soft" style="margin-top:1.5mm;font-size:9.5pt">세금계산서 발행 가능</p></div>
+</section>
+
+<!-- 7 -->
+<section>
+  <img class="cloth" alt="">
+  <canvas class="run tail" style="top:0;height:34mm"></canvas>
+  <div class="center" style="top:56mm">
+    <div style="font-size:62px"><span data-sew="Let’s create"></span></div>
+    <div style="font-size:62px;margin-top:5mm"><span data-sew="something extraordinary"></span></div>
+    <p style="font-size:13.5pt;font-weight:500;margin-top:14mm;color:#2c2b27">진심을 담은 시선으로, 당신의 브랜드와 함께합니다.</p>
+    <p style="font-size:12pt;font-weight:600;margin-top:13mm">sean@gourmevel.com</p>
+    <p style="font-size:10pt;color:#5d5b53">gourmevel.com &nbsp;·&nbsp; @gourmevel</p>
+  </div>
+  <img class="wm" src="/public/logo.png" alt="Gourmevel" style="position:absolute;left:50%;bottom:13mm;width:36mm;transform:translateX(-50%)">
+</section>
+
+<script src="kit.js"></script>
+</body>
+</html>
