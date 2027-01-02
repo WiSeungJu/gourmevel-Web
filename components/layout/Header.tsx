@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import ReadProgress from "@/components/layout/ReadProgress";
+import ClubMark from "@/components/table/ClubMark";
 import { EASE } from "@/components/ui/editorial";
 import { canGoBackInSite } from "@/lib/backNav";
 import { GOURMET, subHref } from "@/lib/categories";
@@ -26,8 +27,9 @@ const TOP_MENU = MENU.flatMap((m) => m.children ?? [m]);
 /**
  * overlay: 글 첫 화면처럼 사진 위에 얹힐 때. 사진 구간에서는 투명 배경 + 밝은 글씨
  * back: 글 화면. 왼쪽에 뒤로 버튼
+ * club: 다이닝 클럽 화면. 로고가 Gourmevel Dining Club 으로
  */
-export default function Header({ overlay = false, back = false }: { overlay?: boolean; back?: boolean }) {
+export default function Header({ overlay = false, back = false, club = false }: { overlay?: boolean; back?: boolean; club?: boolean }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [overHero, setOverHero] = useState(overlay);
@@ -130,11 +132,11 @@ export default function Header({ overlay = false, back = false }: { overlay?: bo
             href="/"
             aria-label="Gourmevel 홈"
             // 폭을 애니메이션하면 매 프레임 로고를 다시 그려 끊긴다 → 크기는 고정하고 scale 로만 줄인다
-            className={`block w-32 md:w-40 text-green origin-center will-change-transform transition-[transform,opacity] duration-700 ease-calm hover:opacity-75 ${
+            className={`block ${club ? "w-max" : "w-32 md:w-40"} text-green origin-center will-change-transform transition-[transform,opacity] duration-700 ease-calm hover:opacity-75 ${
               scrolled ? "scale-[0.875] md:scale-[0.8]" : "scale-100"
             }`}
           >
-            <span className="wordmark w-full" />
+            {club ? <ClubMark /> : <span className="wordmark w-full" />}
           </Link>
 
           {/* Right */}

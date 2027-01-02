@@ -45,8 +45,8 @@ function distance(inside: Uint8Array, w: number, h: number) {
   return d;
 }
 
-/** 글자 하나하나를 순서대로 땀으로. 단위는 캔버스 픽셀 */
-export function stitchLine(text: string, font: string, size: number, spacing: number, tracking: number) {
+/** 글자 하나하나를 순서대로 땀으로. 단위는 캔버스 픽셀. joined: 마지막 낱말은 통째로 떠서 글자 사이 연결선까지 살린다 */
+export function stitchLine(text: string, font: string, size: number, spacing: number, tracking: number, joined = false) {
   const pad = Math.ceil(size * 0.5);
   const cv = document.createElement("canvas");
   const ctx = cv.getContext("2d", { willReadFrequently: true })!;
@@ -63,9 +63,12 @@ export function stitchLine(text: string, font: string, size: number, spacing: nu
   cv.width = width;
   cv.height = height;
   const out: Stitch[] = [];
-  const starts: number[] = []; // 글자마다 첫 땀의 번호
+  const starts: number[] = []; // 글자(joined 면 마지막 낱말은 통째로 하나)마다 첫 땀의 번호
 
-  [...text].forEach((ch, idx) => {
+  const split = joined ? text.lastIndexOf(" ") + 1 : text.length;
+  const units = [...text.slice(0, split)].map((ch, i) => [ch, i] as const);
+  if (joined) units.push([text.slice(split), split]);
+  units.forEach(([ch, idx]) => {
     if (ch === " ") return;
     starts.push(out.length);
     setup();
@@ -73,7 +76,7 @@ export function stitchLine(text: string, font: string, size: number, spacing: nu
     const left = pad + ctx.measureText(text.slice(0, idx)).width;
     ctx.fillText(ch, left, base);
     const x0 = Math.max(0, Math.floor(left - size * 0.4));
-    const bw = Math.min(width - x0, Math.ceil(size * 1.9));
+    const bw = Math.min(width - x0, Math.ceil(joined ? ctx.measureText(ch).width + size * 0.8 : size * 1.9));
     const img = ctx.getImageData(x0, 0, bw, height).data;
     const inside = new Uint8Array(bw * height);
     for (let i = 0; i < inside.length; i++) inside[i] = img[i * 4 + 3] > 110 ? 1 : 0;

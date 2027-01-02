@@ -1,0 +1,171 @@
+/* Gourmevel Table 시안 — About 의 린넨·자수·폴라로이드를 식탁으로 옮긴다 */
+.table-root { word-break: keep-all; --line: color-mix(in srgb, var(--color-ink) 16%, transparent); --soft: color-mix(in srgb, var(--color-ink) 70%, transparent); }
+.table-draft { position: fixed; right: 12px; bottom: 12px; z-index: 30; padding: 5px 9px; background: var(--color-ink); color: var(--color-paper); font-size: 11px; opacity: .8; pointer-events: none; }
+
+/* 자수 글씨: 캔버스에는 글자 둘레로 반 글자만큼 여백이 있다 */
+.club-mark { display: flex; flex-direction: column; align-items: center; gap: .3em; width: max-content; font-size: 17px; line-height: 1; }
+.club-mark .wordmark { flex: none; width: 7.5em; }
+.club-mark-name { font-family: var(--font-bodoni); font-size: .76em; font-weight: 500; letter-spacing: .01em; white-space: nowrap; }
+@media (min-width: 768px) { .club-mark { font-size: 21px; } }
+.embroidery { display: block; }
+.embroidery > span:last-child { display: block; line-height: 1; min-height: 1.25em; }
+.embroidery > span > span { display: block; position: relative; height: 1.25em; }
+.embroidery canvas { position: absolute; left: 50%; top: -.2em; max-width: none; transform: translateX(-50%); filter: drop-shadow(0 1px .6px rgba(34, 32, 22, .5)) drop-shadow(1px 4px 4px rgba(50, 45, 32, .2)); }
+
+.thread { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; filter: drop-shadow(0 1px .6px rgba(34, 32, 22, .4)); }
+
+/* 천에 꿰맨 라벨 같은 버튼 */
+.label-button { display: inline-block; padding: 17px 30px; background: var(--color-green); color: var(--color-paper); font-size: 15.5px; font-weight: 500; cursor: pointer; border-radius: 2px; outline: 1px dashed rgba(242, 241, 237, .5); outline-offset: -6px; box-shadow: 0 1px 2px rgba(50, 45, 32, .3), 0 6px 14px -4px rgba(50, 45, 32, .35); transition: background-color .5s var(--ease-calm); }
+.label-button:hover { background: #1a3321; }
+.label-button:focus-visible { outline: 2px solid var(--color-paper); outline-offset: -6px; }
+.label-button:disabled { background: #6f7c70; cursor: default; box-shadow: none; }
+.quiet-button { display: block; margin-top: 16px; font-size: 15px; cursor: pointer; text-decoration: underline; text-underline-offset: 5px; text-decoration-color: var(--line); }
+
+/* 종이 카드 */
+.letter, .reply-card, .menu-card, .place-card { background: linear-gradient(160deg, #fffefb, #faf8f2); border-radius: 2px; box-shadow: 0 0 0 .5px rgba(50, 45, 32, .1), 0 1px 2px rgba(50, 45, 32, .14), 0 14px 30px -8px rgba(50, 45, 32, .26); }
+
+/* ── 지난 모임 ── */
+.shared-body { position: relative; z-index: 1; width: 100%; text-align: center; }
+.shared-body h1 { font-size: min(15vw, 76px); letter-spacing: 0; }
+.shared-body > p { margin-top: 30px; font-size: 17px; font-weight: 500; line-height: 1.85; color: #2c2b27; }
+.place-card { display: inline-flex; flex-direction: column; gap: 6px; margin-top: 52px; padding: 24px 38px 26px; font-size: 14.5px; color: var(--soft); transform: rotate(-1.4deg); transition: transform .8s var(--ease-soft); }
+.place-card:hover { transform: rotate(0) translateY(-3px); }
+.place-card strong { font-size: 21px; font-weight: 600; letter-spacing: -.02em; color: var(--color-ink); }
+.place-card > :first-child { color: var(--color-green); font-weight: 500; }
+.album { position: relative; max-width: 1180px; margin-inline: auto; padding: 72px 24px 120px; }
+.past { position: relative; display: grid; gap: 44px; padding-left: 22px; }
+.past + .past { margin-top: 112px; }
+.past-photo { position: relative; display: grid; place-items: center; }
+.past .polaroid { --w: min(300px, 74vw); }
+.past .polaroid-photo img { object-position: 50% 62%; }
+.past:nth-of-type(even) .polaroid { transform: rotate(calc(2.2deg - var(--slack, 0deg))); }
+.past-pen { position: absolute; bottom: 10px; left: 50%; translate: -50% 0; rotate: -3deg; font-size: 23px; color: #34332e; }
+.past:nth-of-type(even) .past-pen { rotate: 2.2deg; }
+.past-date { font-size: 14.5px; font-weight: 500; color: var(--color-green); }
+.past h2 { margin-top: 10px; font-size: clamp(25px, 2.7vw, 34px); line-height: 1.4; font-weight: 500; letter-spacing: -.025em; }
+.past-note { margin-top: 18px; font-size: 16px; line-height: 2; color: color-mix(in srgb, var(--color-ink) 82%, transparent); }
+.past-menu { display: flex; gap: 48px; margin-top: 30px; font-size: 15px; line-height: 1.95; }
+.past-menu dt { font-size: 13px; color: var(--soft); }
+
+/* ── 예약: 위에서 내려다본 식탁 ── */
+.tabletop.linen { padding: 104px 16px 96px; }
+.tabletop-body { position: relative; z-index: 1; width: 100%; max-width: 980px; --seat: min(19vw, 84px); }
+.tabletop-row { display: grid; grid-template-columns: repeat(4, 1fr); justify-items: center; }
+.seat { position: relative; display: grid; place-items: center; width: var(--seat); height: var(--seat); border-radius: 50%; }
+.seat-free { cursor: pointer; }
+.seat-free:disabled { cursor: default; }
+.seat-ring { position: absolute; inset: 0; width: 100%; height: 100%; filter: drop-shadow(0 1px .6px rgba(34, 32, 22, .45)) drop-shadow(1px 3px 3px rgba(50, 45, 32, .18)); }
+.seat-name { position: relative; font-size: 13.5px; font-weight: 500; color: var(--color-green); }
+.seat-taken .seat-name { color: #77746a; font-weight: 400; }
+.seat-free .seat-name { font-weight: 600; }
+.seat-free[aria-pressed="true"] .seat-name { font-weight: 700; }
+.seat-free:hover .seat-name { text-decoration: underline; text-underline-offset: 5px; }
+.seat:focus-visible { outline-offset: 6px; }
+.tabletop-center { padding: 60px 0; text-align: center; }
+.tabletop-script { font-size: min(13vw, 68px); }
+.tabletop-center h1 { margin-top: 12px; font-size: 23px; font-weight: 600; letter-spacing: -.025em; }
+.tabletop-center h1 + p { margin-top: 8px; font-size: 16px; color: #45433c; }
+.tabletop-action { min-height: 60px; margin-top: 22px; display: grid; place-items: center; font-size: 15px; color: #45433c; }
+
+.booking { display: grid; gap: 64px; max-width: 1080px; margin-inline: auto; padding: 72px 24px 128px; }
+.menu-card { justify-self: center; width: min(100%, 380px); padding: 52px 34px 46px; text-align: center; transform: rotate(-1.6deg); }
+.menu-card h2 { font-size: 15px; font-weight: 500; letter-spacing: 0; color: var(--color-green); }
+.menu-card ul { margin-top: 26px; font-size: 17.5px; font-weight: 500; line-height: 1.5; letter-spacing: -.015em; }
+.menu-card li { padding: 11px 0; }
+.menu-card p { margin-top: 26px; font-size: 14px; line-height: 1.8; color: var(--soft); }
+.booking-text { align-self: center; font-size: 16px; line-height: 1.9; }
+.booking-intro { font-size: 18px; line-height: 1.95; }
+.booking-text dl { margin: 30px 0 26px; border-top: 1px dashed color-mix(in srgb, var(--color-green) 55%, transparent); }
+.booking-text dl div { display: grid; grid-template-columns: 76px 1fr; padding: 12px 0; border-bottom: 1px dashed color-mix(in srgb, var(--color-green) 55%, transparent); }
+.booking-text dt { color: var(--soft); }
+.booking-text h2 { font-size: 22px; margin-bottom: 8px; }
+.booking-rule { font-size: 14.5px; color: var(--soft); }
+.booking-account { margin-top: 16px; font-weight: 600; font-variant-numeric: tabular-nums; -webkit-user-select: text; user-select: text; }
+.booking .label-button { margin-top: 24px; }
+
+/* ── 초대장 ── */
+.invite { background: var(--color-paper); color: var(--color-ink); }
+.invite-logo { position: absolute; top: 34px; left: 50%; z-index: 1; translate: -50% 0; color: var(--color-green); }
+/* 자수가 준비되면 글까지 한꺼번에 보인다 */
+.invite-cover:not([data-ready]) .invite-body { visibility: hidden; }
+.invite-body { position: relative; z-index: 1; text-align: center; }
+.invite-body h1 { font-size: min(18vw, 76px); letter-spacing: 0; }
+.invite-body > p { margin-top: 12px; font-size: 15.5px; font-weight: 500; color: #45433c; }
+.invite-body .invite-only { margin-top: 22px; font-size: 14px; letter-spacing: .06em; color: var(--color-green); }
+.invite-body .invite-lead { margin-top: 34px; font-size: clamp(17px, 1.65vw, 24px); color: #2c2b27; }
+.invite-tail { position: absolute; bottom: 0; left: 50%; z-index: 1; width: 20px; height: 104px; translate: -50% 0; }
+/* 붙어 있는 거리는 padding 이 아니라 칸으로 (sticky 는 부모의 안쪽 여백에는 못 들어간다) */
+.pin::after { content: ""; display: block; height: calc(var(--hold) * 100svh); }
+.pin-stage { position: sticky; top: 0; display: flex; flex-direction: column; justify-content: center; min-height: 100svh; padding: 48px 24px; max-width: 1080px; margin-inline: auto; }
+@media (prefers-reduced-motion: reduce) { .pin::after { height: 0; } }
+.letter { position: relative; max-width: 620px; margin-inline: auto; padding: 56px 32px 44px; transform: rotate(-.8deg); font-size: 16.5px; line-height: 2.05; }
+.letter p + p { margin-top: 20px; }
+.letter-sign { display: flex; flex-direction: column; gap: 10px; margin-top: 40px; font-size: 14.5px; color: var(--soft); }
+.kinds { position: relative; padding-top: 56px; }
+.kinds-head { padding: 0 0 22px 34px; }
+.kinds-head h2 { font-size: clamp(25px, 2.9vw, 38px); line-height: 1.35; letter-spacing: -.035em; }
+.kinds-head p { margin-top: 10px; font-size: 16px; line-height: 1.8; color: var(--soft); }
+.kind { padding: 30px 0 30px 34px; }
+.kind .embroidery { width: max-content; font-size: 50px; }
+.kind .embroidery > span > span { width: max-content; }
+.kind .embroidery canvas { position: static; display: block; transform: none; margin: -.2em -.5em 0; }
+.kind h3 { margin-top: 12px; font-size: 19px; }
+.kind p { margin-top: 6px; font-size: 16px; line-height: 1.9; color: color-mix(in srgb, var(--color-ink) 82%, transparent); }
+.invite-reply.linen { padding-block: 104px 128px; }
+.invite-reply.linen::after { display: none; }
+.reply { position: relative; z-index: 1; width: 100%; max-width: 540px; }
+.reply-card h2 { font-size: 23px; letter-spacing: -.025em; margin-bottom: 18px; }
+.reply-card { padding: 44px 28px 48px; transform: rotate(.7deg); font-size: 16px; line-height: 1.9; }
+.reply-card h2:focus { outline: none; }
+/* 로그인 버튼 색은 카카오·구글이 정한 것을 따른다 */
+.login-buttons { display: grid; gap: 10px; margin-top: 32px; }
+.login-buttons button { display: flex; align-items: center; justify-content: center; gap: 9px; height: 54px; border-radius: 6px; font-size: 16px; font-weight: 600; cursor: pointer; transition: filter .3s; }
+.login-buttons button:hover { filter: brightness(.96); }
+.login-buttons svg { width: 19px; height: 19px; }
+.login-kakao { background: #fee500; color: #191919; }
+.login-google { background: #fff; color: #1f1f1f; border: 1px solid #c9c7bf; }
+.login-as { margin-top: 14px; font-size: 14px; color: var(--soft); }
+.login-as button { margin-left: 8px; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
+.reply-field { margin-top: 22px; }
+.reply-field label span { margin-left: 5px; font-size: 12.5px; }
+.reply-field label .reply-must { color: var(--color-green); font-weight: 600; }
+.reply-error { margin-top: 7px; font-size: 13.5px; color: #9a3324; }
+.reply-card [aria-invalid] { border-bottom-color: #9a3324; }
+.reply-card label { display: block; font-size: 14px; color: var(--soft); }
+.reply-card :is(input, textarea) { display: block; width: 100%; padding: 7px 0; background: transparent; border: 0; border-bottom: 1.5px dashed color-mix(in srgb, var(--color-green) 55%, transparent); border-radius: 0; font-size: 17px; line-height: 1.7; color: var(--color-ink); resize: none; }
+.reply-card :is(input, textarea)::placeholder { color: color-mix(in srgb, var(--color-ink) 58%, transparent); }
+.reply-card :is(input, textarea):focus { outline: none; border-bottom: 1.5px solid var(--color-green); }
+.reply-card .label-button { margin-top: 34px; }
+.invite-small { margin-top: 10px; font-size: 14px; color: var(--soft); }
+
+@media (min-width: 900px) {
+  .shared-body h1 { font-size: clamp(60px, 6.6vw, 104px); }
+  .album { padding: 110px 40px 180px; }
+  .past { grid-template-columns: 1fr 1fr; gap: 96px; align-items: center; padding: 0; }
+  .past + .past { margin-top: 150px; }
+  .past .polaroid { --w: min(400px, 33vw); }
+  .past-pen { bottom: 17px; font-size: 30px; }
+  .past:nth-of-type(even) .past-photo { order: 2; }
+  .past-text { max-width: 430px; padding: 22px 0; background: var(--color-paper); }
+  .past:nth-of-type(even) .past-text { justify-self: end; }
+
+  .tabletop.linen { padding: 112px 40px 84px; }
+  .tabletop-body { --seat: min(9vw, 16svh, 122px); }
+  .seat-name { font-size: 15px; }
+  .tabletop-center { padding: clamp(32px, 7svh, 76px) 0; }
+  .invite-body h1 { font-size: clamp(68px, 7.6vw, 120px); }
+  .tabletop-script { font-size: min(5.6vw, 10svh, 80px); }
+  .booking { grid-template-columns: 1fr 1.15fr; gap: 104px; padding: 96px 40px 168px; }
+
+  .letter { padding: 76px 76px 56px; font-size: 18px; }
+  .letter-sign { flex-direction: row; align-items: flex-end; justify-content: space-between; }
+  .pin-stage { padding-block: 40px; }
+  .kinds { padding-top: 0; }
+  .kinds-head { position: relative; width: max-content; margin: 0 auto 56px; padding: 26px 32px; text-align: center; }
+  .kind { display: grid; grid-template-columns: 1fr 1fr; gap: 128px; align-items: center; padding: 34px 0; }
+  .kind .embroidery { justify-self: end; font-size: 76px; }
+  .kind:nth-child(even) .embroidery { order: 2; justify-self: start; }
+  .kind:nth-child(even) > div { text-align: right; }
+  .kind h3 { margin: 0; }
+  .reply-card { padding: 60px 60px 64px; }
+}
