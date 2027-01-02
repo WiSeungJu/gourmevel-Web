@@ -289,18 +289,25 @@ const trimLines = (lines: Run[][]) => {
   while (out.length && !out[out.length - 1].length) out.pop();
   return out;
 };
-const LATIN = /^[A-Za-z0-9À-ÿ'’&.,\-\s]+$/;
 /** 요리 카드로 묶을 소제목 (메뉴판·위치 소개 섹션은 제외) */
 const TASTING = /(맛|음식|요리|메뉴)\s*리뷰|코스|Course|Tasting/i;
 export type Drink = "wine" | "beer" | "sake" | "spirits";
 /** 술 종류: 목차·카드 표시에 사용 */
 function drinkOf(t: string): Drink {
-  if (/맥주|비어|beer|ale\b|lager|IPA/i.test(t)) return "beer";
-  if (/사케|준마이|긴조|혼조조|니혼슈|日本酒|純米|吟醸|本醸造|sake/i.test(t)) return "sake";
-  if (/위스키|whisk|브랜디|코냑|cognac|진\b|gin\b|럼\b|rum\b|소주|칵테일|하이볼/i.test(t)) return "spirits";
+  if (/맥주|비어|\b(beer|ale|lager|IPA)\b/i.test(t)) return "beer";
+  if (/사케|준마이|긴조|혼조조|니혼슈|日本酒|純米|吟醸|本醸造|\bsake\b/i.test(t)) return "sake";
+  if (/위스키|\bwhisk|브랜디|[코꼬]냑|진토닉|\b(cognac|gin|rum)\b|소주|칵테일|하이볼/i.test(t)) return "spirits";
   return "wine";
 }
-const DRINK = /\b(19|20)\d{2}\b|\bNV\b|맥주|사케|준마이|긴조|샴페인|와인|위스키|칵테일|하이볼|소주|막걸리/;
+/**
+ * 술 이름에만 나오는 말. 외국어 이름이 붙었다는 것만으로는 술로 보지 않는다 (Antipasto, Steak Frites 도 외국어다).
+ * 여기 안 걸리는 술은 요리로 나오므로, 그런 술이 생기면 품종·산지를 더한다.
+ */
+const DRINK =
+  /\b(19|20)\d{2}\b|\bNV\b|맥주|사케|준마이|긴조|긴죠|샴페인|와인|위스키|칵테일|하이볼|소주|막걸리|크뤼|브뤼|샤르도네|샤도네이|피노\s*누아|리슬링|소비뇽|알바리뇨|토카이|\b(brut|cru|chardonnay|pinot|riesling|sauvignon|albari[nñ]o|tokaj|champagne)\b/i;
+/** 연도가 붙어도 술이 아닌 것 (수확 연도를 적은 올리브 오일) */
+const NOT_DRINK = /오일|\b(oil|olio)\b/i;
+const isDrink = (t: string) => DRINK.test(t) && !NOT_DRINK.test(t);
 
 /**
  * 사진 다음에 "굵은 첫 줄(요리명)"으로 시작하는 단락이 오면 하나의 요리 카드로 묶는다.
@@ -337,7 +344,7 @@ function groupDishes(blocks: Block[]): Block[] {
         }
         const dish: Extract<Block, { type: "dish" }> = {
           type: "dish",
-          kind: DRINK.test(`${name} ${sub ?? ""}`) || (!!sub && LATIN.test(sub)) ? "pairing" : "dish",
+          kind: isDrink(`${name} ${sub ?? ""}`) ? "pairing" : "dish",
           name,
           sub,
           images: [b.image],

@@ -41,6 +41,9 @@ const COLS = [
   },
 ];
 
+/** 서버(UTC)와 상관없이 한국 시간 기준 연도 */
+const thisYear = () => new Intl.DateTimeFormat("en", { timeZone: "Asia/Seoul", year: "numeric" }).format(new Date());
+
 export default function Footer() {
   return (
     <footer className="bg-green text-paper">
@@ -103,7 +106,7 @@ export default function Footer() {
             <p>CEO: Seungju WI</p>
             <p>Contact: sean@gourmevel.com</p>
           </div>
-          <p className="kicker !text-[10px]">© {new Date().getFullYear()} Gourmevel</p>
+          <p className="kicker !text-[10px]">© <span suppressHydrationWarning>{thisYear()}</span> Gourmevel</p>
         </div>
       </div>
     </footer>

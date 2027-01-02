@@ -110,7 +110,7 @@ export default function ReviewsClient({
             )}
 
             {posts.length > 0 ? (
-              <AnimatePresence mode="wait">
+              <AnimatePresence mode="wait" initial={false}>
                 <motion.div
                   key={activeCategory ?? "all"}
                   initial={{ opacity: 0 }}

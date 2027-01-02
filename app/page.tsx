@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { client } from "@/sanity/lib/client";
 import { projectId } from "@/sanity/env";
 import { fetchAllNaverPosts, fetchNaverCategories } from "@/sanity/lib/naver";
@@ -5,9 +6,12 @@ import { GOURMET, WINE, monthlyPosts, postsInSection, postsInSub } from "@/lib/c
 import HomeClient from "@/components/home/HomeClient";
 import Landing from "@/components/home/Landing";
 import { LANDING_SCRIPT } from "@/components/home/landingScript";
+import { SITE_JSON_LD, pageMetadata } from "@/lib/seo";
 
 // Revalidate data every hour
 export const revalidate = 3600;
+
+export const metadata: Metadata = pageMetadata("home");
 
 export default async function Home() {
   let recentArticle = null;
@@ -94,6 +98,10 @@ export default async function Home() {
   return (
     <>
       <script dangerouslySetInnerHTML={{ __html: LANDING_SCRIPT }} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(SITE_JSON_LD).replace(/</g, "\\u003c") }}
+      />
       {wall.length > 0 && <Landing images={wall} />}
       <HomeClient
       recentArticle={recentArticle}

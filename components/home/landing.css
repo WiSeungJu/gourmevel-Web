@@ -1,5 +1,7 @@
 /* Home landing: a slow wall of past posts, the wordmark draws in, click to enter */
 html.entered .landing { display: none; }
+/* JS 가 없으면 닫을 수 없으므로 띄우지 않는다 */
+@media (scripting: none) { .landing { display: none; } }
 
 .landing {
   position: fixed;

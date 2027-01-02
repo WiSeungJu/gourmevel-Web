@@ -62,6 +62,9 @@ export default function HomeClient({
       <Header />
 
       <main className="pt-24 md:pt-32 pb-32 md:pb-40 [&>section:first-of-type]:pt-0">
+        {/* 로고가 그림이라 글자로 된 제목이 없다. 화면 낭독기·검색엔진용 */}
+        <h1 className="sr-only">Gourmevel 고메블, 파인다이닝·오마카세·와인 리뷰</h1>
+
         {/* Latest stories — numbered contents */}
         {stories.length > 0 && (
           <section className="px-6 md:px-10 pt-14 md:pt-[88px]">

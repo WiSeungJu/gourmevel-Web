@@ -1,13 +1,15 @@
 "use client";
 
-import { ReactNode } from "react";
+import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
 
 /** Soft, slow ease used across the site. */
 export const EASE = [0.22, 1, 0.36, 1] as const;
 
-/** Quiet entrance: a gentle fade with a very short rise. */
+/**
+ * Quiet entrance: a gentle fade with a very short rise.
+ * 숨김은 globals.css 의 [data-reveal] 이 맡는다. 서버 HTML 에 opacity:0 을 적으면 크롤러가 본문을 숨은 글로 보고 버린다.
+ */
 export function FadeIn({
   children,
   delay = 0,
@@ -22,18 +24,39 @@ export function FadeIn({
   /** animate on mount instead of on scroll (above the fold) */
   immediate?: boolean;
 }) {
-  const trigger = immediate
-    ? { animate: { opacity: 1, y: 0 } }
-    : { whileInView: { opacity: 1, y: 0 }, viewport: { once: true, margin: "0px 0px -8% 0px" } };
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const show = () => void (el.dataset.reveal = "in");
+    if (immediate) {
+      // 숨은 상태를 한 번 계산시켜야 전환 효과가 걸린다
+      void getComputedStyle(el).opacity;
+      show();
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return;
+        show();
+        io.disconnect();
+      },
+      { rootMargin: "0px 0px -8% 0px" },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [immediate]);
+
   return (
-    <motion.div
+    <div
+      ref={ref}
+      data-reveal=""
       className={className}
-      initial={{ opacity: 0, y }}
-      {...trigger}
-      transition={{ duration: 1.2, delay, ease: EASE }}
+      style={{ "--reveal-y": `${y}px`, "--reveal-delay": `${delay}s` } as CSSProperties}
     >
       {children}
-    </motion.div>
+    </div>
   );
 }
 
@@ -106,7 +129,9 @@ export const fmtDate = (d?: string) => {
   if (!d) return "";
   const t = new Date(d);
   if (isNaN(t.getTime())) return "";
-  return `${t.getFullYear()}.${String(t.getMonth() + 1).padStart(2, "0")}.${String(t.getDate()).padStart(2, "0")}`;
+  // 서버(UTC)와 브라우저의 날짜가 어긋나지 않게 늘 한국 시간으로
+  const k = new Date(t.getTime() + 9 * 3600 * 1000);
+  return `${k.getUTCFullYear()}.${String(k.getUTCMonth() + 1).padStart(2, "0")}.${String(k.getUTCDate()).padStart(2, "0")}`;
 };
 
 export const pad2 = (n: number) => String(n).padStart(2, "0");

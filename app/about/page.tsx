@@ -1,5 +1,4 @@
-"use client";
-
+import type { Metadata } from "next";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import { FadeIn } from "@/components/ui/editorial";
@@ -7,7 +6,13 @@ import LinenIntro from "@/components/about/LinenIntro";
 import Polaroid from "@/components/about/Polaroid";
 import Principles from "@/components/about/Principles";
 import Signature from "@/components/about/Signature";
+import { pageMetadata } from "@/lib/seo";
 import "@/components/about/note.css";
+
+// 푸터 연도가 배포 시점에 굳지 않게 하루 한 번 새로 만든다
+export const revalidate = 86400;
+
+export const metadata: Metadata = pageMetadata("about");
 
 const PRINCIPLES = [
   {

@@ -1,8 +1,13 @@
-"use client";
-
-import { motion } from "framer-motion";
+import type { Metadata } from "next";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
+import { FadeIn } from "@/components/ui/editorial";
+import { pageMetadata } from "@/lib/seo";
+
+// 푸터 연도가 배포 시점에 굳지 않게 하루 한 번 새로 만든다
+export const revalidate = 86400;
+
+export const metadata: Metadata = pageMetadata("terms");
 
 export default function TermsPage() {
   return (
@@ -13,29 +18,19 @@ export default function TermsPage() {
         <div className="max-w-screen-md mx-auto">
           {/* Header Section */}
           <div className="text-center mb-8 md:mb-10">
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8 }}
-              className="font-sans text-xs font-bold tracking-[0.3em] text-brand-secondary uppercase mb-3"
-            >
-              Terms of Service
-            </motion.p>
-            <motion.h1
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.2 }}
-              className="font-display text-[28px] md:text-[40px] text-brand-primary"
-            >
-              이용약관
-            </motion.h1>
+            <FadeIn immediate y={20}>
+              <p className="font-sans text-xs font-bold tracking-[0.3em] text-brand-secondary uppercase mb-3">Terms of Service</p>
+            </FadeIn>
+            <FadeIn immediate y={20} delay={0.2}>
+              <h1 className="font-display text-[28px] md:text-[40px] text-brand-primary">이용약관</h1>
+            </FadeIn>
           </div>
 
           {/* Content Section */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.4 }}
+          <FadeIn
+            immediate
+            y={20}
+            delay={0.4}
             className="prose prose-stone prose-lg max-w-none font-serif text-brand-primary/80"
           >
             <div className="space-y-12">
@@ -90,7 +85,7 @@ export default function TermsPage() {
                 </p>
               </div>
             </div>
-          </motion.div>
+          </FadeIn>
         </div>
       </main>
 

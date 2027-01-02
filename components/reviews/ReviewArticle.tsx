@@ -26,8 +26,27 @@ import {
   type AnyLocale,
 } from "@/lib/articleI18n";
 import { reviewPath, translatedLangs } from "@/lib/reviewLangs";
+import { SITE } from "@/lib/seo";
 
-const SITE = "https://gourmevel.com";
+/** 와인 글인지: 블로그 와인 게시판의 글. "[12월 …행사]" 처럼 한 병을 다루지 않는 글은 뺀다 */
+const isWineReview = (a: NaverArticle) =>
+  /^(wine|red|white|ros[eé]|sparkling|champagne|sweet|dessert|fortified)\b/i.test(a.category ?? "") && !a.title.startsWith("[");
+
+/** 리뷰한 와인. schema.org 에 와인 유형이 없어 Product 로 적는다 */
+function wineLd(a: NaverArticle) {
+  const spec = a.blocks.find((b): b is Extract<Block, { type: "spec" }> => b.type === "spec");
+  return {
+    "@type": "Product",
+    name: a.title,
+    category: "Wine",
+    image: a.cover,
+    additionalProperty: spec?.rows.map(([name, value]) => ({
+      "@type": "PropertyValue",
+      name: name.replace(/^[•·\s]+/, ""),
+      value,
+    })),
+  };
+}
 
 /** 글 화면에 쓰는 고정 문구 */
 const UI = {
@@ -99,8 +118,9 @@ function jsonLd(a: NaverArticle, lang: AnyLocale) {
     articleSection: a.category,
     keywords: a.tags.length ? a.tags.join(", ") : undefined,
   };
-  if (!a.place) return { "@context": "https://schema.org", ...post };
+  const wine = isWineReview(a);
   const p = a.place;
+  if (!wine && !p) return { "@context": "https://schema.org", ...post };
   return {
     "@context": "https://schema.org",
     "@graph": [
@@ -115,7 +135,7 @@ function jsonLd(a: NaverArticle, lang: AnyLocale) {
         author: org,
         publisher: org,
         inLanguage,
-        itemReviewed: {
+        itemReviewed: wine || !p ? wineLd(a) : {
           "@type": "Restaurant",
           name: p.name,
           address: p.address,

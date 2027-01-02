@@ -171,3 +171,17 @@
   line-break: strict;
   overflow-wrap: anywhere;
 }
+
+/* 등장 효과 (components/ui/PageTransition, FadeIn). JS 가 없으면 숨기지 않는다 */
+.page-in { animation: page-in 0.9s var(--ease-calm); }
+@keyframes page-in { from { opacity: 0; } }
+
+@media (scripting: enabled) {
+  [data-reveal] {
+    transition: opacity 1.2s var(--ease-soft) var(--reveal-delay, 0s), transform 1.2s var(--ease-soft) var(--reveal-delay, 0s);
+  }
+  [data-reveal=""] { opacity: 0; transform: translateY(var(--reveal-y, 12px)); }
+}
+@media (scripting: enabled) and (prefers-reduced-motion: reduce) {
+  [data-reveal=""] { transform: none; }
+}
